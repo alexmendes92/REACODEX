@@ -1,6 +1,6 @@
 {
   "project": "REACODEX",
-  "generated_at": "2026-12-17T01:25:30-03:00",
+  "generated_at": "2026-12-17T01:59:00-03:00",
   "rea_mcp_server": "rea-forensics-kit_rea",
   "ai_memory_scope": {
     "workspace": "default",
@@ -17,7 +17,8 @@
         "ev_51267b03c1ec81932c4bf7550b00255e57474f72fdcdda5b8fa47bcf55b893c5",
         "ev_78c1d1b8ae7cb626a03a95954bcc960b0cd7d2943e13d39c20496641812ed533",
         "ev_b6ab42112eddbcc039132b309211c28e4db6116c403f2ea54d5496ed5ce96a21",
-        "ev_45d8a66057ca82f282a26be3cb2c0a93f057136991e64fa142511eb18a7fb6df"
+        "ev_45d8a66057ca82f282a26be3cb2c0a93f057136991e64fa142511eb18a7fb6df",
+        "ev_366d3501eec84ac4026a7f2a35391864468e42cf2ef4a19d0335c5f4d20d5197"
       ]
     },
     {
@@ -58,7 +59,8 @@
       "rea_evidence_ids": [
         "ev_704bf16058fd223a2b61b4d62f498a6c752483314b2efdcf2130669b4c60d4f3",
         "ev_3099927a88ec5950bf09090808dbde30e20006f62d56c4aefff7d1246fad6c7d",
-        "ev_ec2a10f711f2869e20159a2512bbc16492b078680322932d6245b4eff2c72776"
+        "ev_ec2a10f711f2869e20159a2512bbc16492b078680322932d6245b4eff2c72776",
+        "ev_37fc0128380dab61c8b5345cbc1ceefd0fef5d2190bf431b9313b8ca9357b5c2"
       ]
     },
     {
@@ -133,7 +135,8 @@
         "ev_0bba57ba782314273ea2a927feeeb02fc5502f9538ddc13c033effb95f7bc097",
         "ev_d4256d97d4b638657dc35a56b6888f8f069389f2ad37ec5319f8e2f5f9d2f084",
         "ev_293c9d41a174e1ad4c8ef193ee3fd59c9014cdb78673729ee348c11ee09a59e6",
-        "ev_16d72d8b11aac19666f5fd9771de1b38c03bb8060572cefa0b20924225880b8e"
+        "ev_16d72d8b11aac19666f5fd9771de1b38c03bb8060572cefa0b20924225880b8e",
+        "ev_db6cfb73aca56892bcf815b160ffbc570997311d290273ca3d350f913ca2c1cc"
       ]
     },
     {
@@ -211,7 +214,8 @@
       "sha256": "c67683f2ef91943aba313afe058307b2b5c921430d723ea51c0a803e44165598",
       "rea_evidence_ids": [
         "ev_6be000de4c4f2ad8bf500ab86df82e88b4a489a6918f91b947c2c1802eb790d7",
-        "ev_e1d6d19602814826435c50d89ab385f9c48f90bc64919543a2f672c7f1536187"
+        "ev_e1d6d19602814826435c50d89ab385f9c48f90bc64919543a2f672c7f1536187",
+        "ev_3994277dc3d1f1d6498d42cb3b08ebe141a51d9b03b14111ccb6a0bc4b63a3be"
       ]
     },
     {
@@ -242,6 +246,54 @@
       "rea_evidence_ids": [
         "ev_4c0b68dae700aa3658afceef48affcfa36e9c36e98e7c51a851d6fab7e713a97",
         "ev_09d0bd5b288aa2059b3d34f0813d7eceb93a4ca9c4b194d620778438b2a8b4df"
+      ]
+    },
+    {
+      "name": "extension-host.exe (Chrome Native Messaging Host com.openai.codexextension)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\plugins\\openai-bundled\\plugins\\chrome\\extension-host\\windows\\x64\\extension-host.exe",
+      "bytes": 630064,
+      "sha256": "151af5036de4f9c229980fbec985c32f96fa35ade6df9e37bbc4ad015315d86c",
+      "imphash": "7c3ad32967653034d81a44ce0e9912ca",
+      "rea_evidence_ids": [
+        "ev_811fef387603e23220655ac72ed55d4d01b65ccaf871258e191f3f4fd68da3e5",
+        "ev_c2f047cb2eace288c932f64de7581e44611ddbf360ece8af6a7f223adf930b6b",
+        "ev_6eaa302596e125504482e128db7a1eed66edd36d13a04b8962b5c717f6cae1c0"
+      ]
+    },
+    {
+      "name": "webview.asar (Codex Desktop Renderer + 35 Embedded WebAssembly Modules)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\webview.asar",
+      "bytes": 437013672,
+      "sha256": "e40eeadcdb710dd4539e6dba7d788191008dccb8251019291da2c30e8db407da",
+      "rea_evidence_ids": []
+    },
+    {
+      "name": "Walnut.venhprgt6g.wasm (webview.asar .NET Webcil Office-to-Protobuf Engine)",
+      "path": "webview.asar!Walnut.venhprgt6g.wasm",
+      "bytes": 4121881,
+      "sha256": "c7d53054d17133f1075e0c2d88a6e09b89a1eea4519a01676a9e414e1ff58ea2",
+      "rea_evidence_ids": [
+        "ev_2dea3004ca0859003a1207aede9ed6628a3f7ff3dd8fd005c29104fb3b236cc0",
+        "ev_db720aa8202f09a4b616f9037805ee8fa4b289fb09df090ff46984d2df7a3329"
+      ]
+    },
+    {
+      "name": "dotnet.native.rf71e0m1ig.wasm (webview.asar .NET WebAssembly CLR Runtime)",
+      "path": "webview.asar!dotnet.native.rf71e0m1ig.wasm",
+      "bytes": 1524201,
+      "sha256": "e749f3da710504463f07f3608b8ea1a7db525639d70b36864c6f2fae9d1ab6da",
+      "rea_evidence_ids": [
+        "ev_20424f86a6c4d7b4239759aefadb38d2ff6b7b2d3554fd70b887d9c2022daf9a"
+      ]
+    },
+    {
+      "name": "orbit-characters.wasm (webview.asar Emscripten WebGL2 Work Pets Renderer)",
+      "path": "webview.asar!orbit-characters.wasm",
+      "bytes": 6425015,
+      "sha256": "7ec3a34b6905343bd33fe5c51fbb0ded30d4c0efd079a29c01ecbbd77ac8bb3e",
+      "rea_evidence_ids": [
+        "ev_7ff5a309da338d5ae3539705088668f6d38a722dd6643feb0024f618d689cb4e",
+        "ev_2ddbcfe76f5cf548333820b4ebe0640b5042cd3a141fcd6be68b7a493f279945"
       ]
     },
     {
