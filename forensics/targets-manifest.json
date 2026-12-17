@@ -1,6 +1,6 @@
 {
   "project": "REACODEX",
-  "generated_at": "2026-12-17T01:59:00-03:00",
+  "generated_at": "2026-12-17T03:25:00-03:00",
   "rea_mcp_server": "rea-forensics-kit_rea",
   "ai_memory_scope": {
     "workspace": "default",
@@ -310,6 +310,89 @@
         "ev_c4a72c8ac4466c1ed7901032e6c0e72a7b928f05aa0e3807b265956256095499",
         "ev_5e448dd0aee7efbe419db1e2d920e649c67a30f251744604f09a56b401e2f343",
         "ev_1e4ea269d936a915be19d590d534b0ca6f65fa3a394ac2121026a696b58d8482"
+      ]
+    },
+    {
+      "name": "OpenAI.CodexPrimaryRuntime.v26-1215-218-0 (MSIX Framework Package)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-218-0_26.1215.218.0_x64__3k8sg7r9htsxt",
+      "sha256": "a86d53050b25d610b016aa02ff942fb6365650b4f1c1f98ba3f0f69eaeeae06b",
+      "rea_evidence_ids": [
+        "ev_b33cd44f31a455c5959e7c0924aad988157e433669f090cf80750cf679c84676",
+        "ev_cb901dd136beff814e14da73b87580f9a72b8164b8fe19e6b86c4a0d44a1f301"
+      ]
+    },
+    {
+      "name": "Walnut.venhprgt6g.wasm (webview.asar Webcil ECMA-335 + 20 Reflection classes)",
+      "path": "webview.asar!Walnut.venhprgt6g.wasm",
+      "bytes": 4121881,
+      "sha256": "c7d53054d17133f1075e0c2d88a6e09b89a1eea4519a01676a9e414e1ff58ea2",
+      "rea_evidence_ids": []
+    },
+    {
+      "name": "browser-accessibility.wasm (webview.asar SwiftWasm decompressed)",
+      "path": "webview.asar!browser-accessibility.wasm.br",
+      "bytes": 13238421,
+      "sha256": "b5077ac28135eb313e0bf43a52d2203ca1b9e701df0f47ea117dfb900fdcbe7c",
+      "rea_evidence_ids": [
+        "ev_ee14f295c8cc9ad31db01f04f7b01adeb5fa04c1de7e1c0d821bc167ec4be789"
+      ]
+    },
+    {
+      "name": "zxing_reader.wasm (bundled browser plugin WASM)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\plugins\\openai-bundled\\plugins\\browser\\scripts\\zxing_reader.wasm",
+      "bytes": 1065866,
+      "sha256": "0e8d688d71932ebb6b8b33f700d43d3cb997f59ed9cab3c05102d7f10288a392",
+      "rea_evidence_ids": [
+        "ev_310ebfeb13a88abc6b34aeb34b01a9a10627a10b218d7c0e6f31f324213c2da6",
+        "ev_3f025ff9a13673e706908ad52f37156abf7d27bcf51d4421c4e1e552804ae5db"
+      ]
+    },
+    {
+      "name": "codex-computer-use.exe (@oai/sky Windows CUA helper)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\457f63b81aec9053\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe",
+      "bytes": 1588016,
+      "sha256": "c581c4f16a5a4dccb4160f78391d662c611052668e5b250c1303fc4cde0733f4",
+      "rea_evidence_ids": [
+        "ev_e279f4ad51c6b2fef5e476c12a44ee3e81ddb8be76a43c3acb917c3d8536b96e",
+        "ev_729414cf2e33c17f24054417bd2e894c39dd242422af401e24abd03935168ebb",
+        "ev_4ae2e8f087c82f460278bced6078efc799b1625295e50f8ce3f7945185a18795"
+      ]
+    },
+    {
+      "name": "codex-command-runner.exe",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-command-runner.exe",
+      "bytes": 2282288,
+      "sha256": "5207cad67c7abe3e14caa5a36ab3c81109adf0f1d5085a1bc0debead70092607",
+      "rea_evidence_ids": [
+        "ev_df781f2f644fc346fc1853e8e697f6c3dbb97daf1ed64e1e12fc122c15f1e8e3"
+      ]
+    },
+    {
+      "name": "codex-windows-sandbox-setup.exe",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-setup.exe",
+      "bytes": 8751920,
+      "sha256": "6450402d85b8e1665f0081aab67897345eabf160f50101035f39a4f3b510abea",
+      "rea_evidence_ids": [
+        "ev_9b6d7474c3593f85a21b64b2498399f58221abc59eb61881d0590d3d5b6fd57e"
+      ]
+    },
+    {
+      "name": "isolated profile SQLite DBs (conta2 schema-only E0)",
+      "path": "C:\\Users\\conta\\.codex-profiles\\conta2\\codex-home",
+      "rea_evidence_ids": [
+        "ev_d14732c4247638bb2531f80da45fd0ca3a81aab81ac2880984c8cb0ef0ef7750",
+        "ev_2d74b208cf1c4add1b1d50872693d4179f54f876a3021e67c4fbe3727722f044",
+        "ev_e71967f057276b0e2801a44a83078adb4673257e1686438553292fbd34bf66b2",
+        "ev_2400fcbe90d4771200b33a467ed0fd7fb63397f2fcc15554acc99ae9c76faa6c",
+        "ev_800b7d72ce862d790beb31b862a77a032774b985f65a9333b06bd2c730f21ea2"
+      ]
+    },
+    {
+      "name": "REA Residual Unknowns Ledger (Phase 2)",
+      "unknown_ids": [
+        "unk_8069b348488b8616e01adc8ceca509269c60f3dc868bb308ce0f0b2c0cc4f76d",
+        "unk_0af7ca6fbc9f3f96a408fd8b8cfd2b29d7ce3dcf205c32c6547ea6a0c3e1dbf0",
+        "unk_13a28bd92660d7ee8b920421646b12417bf9424f1347b06e80cc7ef500445be9"
       ]
     }
   ]
