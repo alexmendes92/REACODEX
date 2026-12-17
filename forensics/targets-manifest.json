@@ -1,0 +1,53 @@
+{
+  "project": "REACODEX",
+  "generated_at": "2026-12-16T23:48:00-03:00",
+  "rea_mcp_server": "rea-forensics-kit_rea",
+  "ai_memory_scope": {
+    "workspace": "default",
+    "project": "reacodex"
+  },
+  "targets": [
+    {
+      "name": "ChatGPT.exe (Electron 159.0.8154.59)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
+      "bytes": 5079856,
+      "sha256": "c570339ed2962e0dcfbe51483433ec67b007b919c9490debb8ce2066e5d1571f",
+      "rea_evidence_ids": [
+        "ev_a292c4929c2e8e3dcbec2acf4b3eba233b592f9b65a8c23207d8d6d6900eb6a5",
+        "ev_51267b03c1ec81932c4bf7550b00255e57474f72fdcdda5b8fa47bcf55b893c5",
+        "ev_78c1d1b8ae7cb626a03a95954bcc960b0cd7d2943e13d39c20496641812ed533"
+      ]
+    },
+    {
+      "name": "codex.exe (0.178.0-alpha.5 Rust x86_64 PE)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\bin\\fda7808cfaebb6d9\\codex.exe",
+      "bytes": 400557360,
+      "sha256": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+      "rea_evidence_ids": [
+        "ev_0bba57ba782314273ea2a927feeeb02fc5502f9538ddc13c033effb95f7bc097",
+        "ev_d4256d97d4b638657dc35a56b6888f8f069389f2ad37ec5319f8e2f5f9d2f084"
+      ]
+    },
+    {
+      "name": "codex-code-mode-host.exe (V8 Isolate Host)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\bin\\fda7808cfaebb6d9\\codex-code-mode-host.exe",
+      "bytes": 67983664,
+      "sha256": "f5443948d96afbd8522a8b4992786bd2ec1bfde25702abea882e177ad3c93d29"
+    },
+    {
+      "name": "gpt.exe v1.7.0.0 (.NET x86_64 Isolated UI/UX Launcher)",
+      "path": "c:\\Users\\conta\\.codex\\tools\\gpt.exe",
+      "deployed_copies": [
+        "c:\\Users\\conta\\.codex\\tools\\gpt.exe",
+        "C:\\Users\\conta\\AppData\\Local\\agy\\bin\\gpt.exe",
+        "C:\\Users\\conta\\Desktop\\gpt.exe"
+      ],
+      "bytes": 118784,
+      "sha256": "684844b5ca44ca85ddfa0341fb4081a4c556824746dbe750676b36a5a54d9e49",
+      "rea_evidence_ids": [
+        "ev_c4a72c8ac4466c1ed7901032e6c0e72a7b928f05aa0e3807b265956256095499",
+        "ev_5e448dd0aee7efbe419db1e2d920e649c67a30f251744604f09a56b401e2f343"
+      ]
+    }
+  ]
+}

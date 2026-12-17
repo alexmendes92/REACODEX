@@ -1,0 +1,18 @@
+# REACODEX
+
+Laboratório de engenharia reversa, análise de protocolo e otimização extrema de tokens e desempenho do **OpenAI Codex / ChatGPT Desktop** no Windows, integrado ao **REA Forensics Kit** (`rea-forensics-kit`) e ao **ai-memory** (`workspace = "default"`, `project = "reacodex"`).
+
+## Conteúdo do Repositório
+
+- **[AGENTS.md](./AGENTS.md) & [GEMINI.md](./GEMINI.md):** regras operacionais, proteção somente-leitura da Conta 1 e roteamento canônico do `ai-memory`.
+- **[.ai-memory.toml](./.ai-memory.toml) & [.agents/skills/](./.agents/skills/):** escopo `default/reacodex` e Agent Skills gerenciadas do `ai-memory`.
+- **[mcp.json](./mcp.json):** configuração dos servidores MCP `rea` (`rea-forensics-kit`) e `ai-memory`.
+- **[docs/01-mapa-arquivos-conta1-vs-isolado.md](./docs/01-mapa-arquivos-conta1-vs-isolado.md):** referência completa dos arquivos originais intocados da Conta 1 vs perfis isolados.
+- **[docs/02-dossie-reducao-90pct-tokens-codex.md](./docs/02-dossie-reducao-90pct-tokens-codex.md):** dossiê técnico auditado (`26` fontes `T1/T2`).
+- **[docs/03-relatorio-teste-profundo-wire.md](./docs/03-relatorio-teste-profundo-wire.md):** benchmarks E2E no fio HTTP `/responses`.
+- **[docs/04-rea-codex-internals-forensics.md](./docs/04-rea-codex-internals-forensics.md):** engenharia reversa de `ChatGPT.exe`, `app.asar` e `codex.exe`.
+- **[docs/05-ranking-consumo-tools-codex.md](./docs/05-ranking-consumo-tools-codex.md):** ranking exato (`o200k_base`) de consumo fixo e acumulado `O(N^2)` das tools.
+- **[src/launcher/gpt_launcher.cs](./src/launcher/gpt_launcher.cs) & [src/launcher/build.ps1](./src/launcher/build.ps1):** código-fonte C# (`v1.7.0.0`) e build/deploy automatizado.
+- **[src/runtime-tools/](./src/runtime-tools/):** `cx-read.js`, `cx-ui.js`, `cx-slim.js` e `codex_token_guard.js`.
+- **[forensics/targets-manifest.json](./forensics/targets-manifest.json):** hashes SHA-256 e `evidence_id`s REA verificados.
+- **[scripts/rea-inspect-codex.ps1](./scripts/rea-inspect-codex.ps1):** script de auditoria somente-leitura.

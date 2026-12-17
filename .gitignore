@@ -1,0 +1,27 @@
+# Security & Account Isolation (NEVER commit credentials or live state)
+*auth*.json
+*.pem
+*.key
+*.cookie*
+.env
+.env.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+.codex-global-state*
+user-data/
+sessions/
+*.jsonl
+
+# Caches, temporary outputs & OS metadata
+dist/
+.node-compile-cache/
+node_modules/
+scratch/
+tmp/
+*.bak*
+*.log
+Thumbs.db
+.DS_Store

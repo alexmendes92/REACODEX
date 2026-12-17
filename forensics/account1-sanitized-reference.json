@@ -1,0 +1,12 @@
+{
+  "description": "Referencia estrutural SOMENTE-LEITURA da Conta 1 original (zero credenciais copiadas).",
+  "policy": "READ_ONLY_NEVER_MODIFY",
+  "paths": {
+    "codex_home": "C:/Users/conta/.codex",
+    "config_toml": "C:/Users/conta/.codex/config.toml",
+    "agents_md": "C:/Users/conta/.codex/AGENTS.md",
+    "ui_global_state_sqlite": "C:/Users/conta/.codex/.codex-global-state.sqlite",
+    "electron_user_data": "C:/Users/conta/AppData/Roaming/Codex",
+    "windows_store_alias": "C:/Users/conta/AppData/Local/Microsoft/WindowsApps/chatgpt-desktop.exe"
+  }
+}

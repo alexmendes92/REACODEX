@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "C:\\Users\\conta\\AppData\\Local\\nvm\\v24.22.1\\node.exe",
+      "args": [
+        "D:\\DESENVOLVIMENTO\\npm-global\\node_modules\\rea-agents\\scripts\\rea.mjs",
+        "mcp"
+      ],
+      "env": {
+        "TEMP": "C:\\Users\\conta\\AppData\\Local\\Temp",
+        "TMP": "C:\\Users\\conta\\AppData\\Local\\Temp",
+        "REA_JADX_MCP_JAR": "C:\\Users\\conta\\Projetos\\REA\\third_party\\jadx-headless-mcp\\jadx-headless-mcp-0.7.1-all.jar",
+        "REA_ADB_PATH": "C:\\platform-tools\\adb.exe",
+        "REA_APKTOOL_COMMAND": "C:\\Toki\\apktool.bat",
+        "JAVA_HOME": "C:\\Tools\\jdk-25.0.5.1+2",
+        "GHIDRA_INSTALL_DIR": "C:\\Tools\\ghidra_12.2_PUBLIC",
+        "GHIDRA_HEADLESS_MAXMEM": "1536M",
+        "REA_JADX_HEAP_MIB": "2048",
+        "REA_DEBUGGER_MAX_SESSIONS": "1",
+        "REA_ANALYSIS_PROVIDER": "ghidra",
+        "REA_WABT_BIN_DIRECTORY": "C:\\Tools\\wabt-1.0.42\\bin",
+        "REA_TSHARK_COMMAND": "C:\\Program Files\\Wireshark\\tshark.exe",
+        "REA_CAPINFOS_COMMAND": "C:\\Program Files\\Wireshark\\capinfos.exe",
+        "JAVA_TOOL_OPTIONS": "-XX:ActiveProcessorCount=4 -XX:+UseStringDeduplication",
+        "REA_AGENT_RESULT_BUDGET_BYTES": "9216",
+        "REA_MCP_OUTPUT_SCHEMA_PROFILE": "off",
+        "REA_CLI_RETAINED_EVIDENCE_BYTES": "134217728"
+      }
+    },
+    "ai-memory": {
+      "url": "http://127.0.0.1:49374/mcp"
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "deployed_binaries_sha256": {
+    "c:\\Users\\conta\\.codex\\tools\\gpt.exe": "5EDAE3E7FCA68AE05F74E8F1993A8454BB1AC63C6A04D05373131186BC1F6A67",
+    "C:\\Users\\conta\\AppData\\Local\\agy\\bin\\gpt.exe": "5EDAE3E7FCA68AE05F74E8F1993A8454BB1AC63C6A04D05373131186BC1F6A67",
+    "C:\\Users\\conta\\Desktop\\gpt.exe": "5EDAE3E7FCA68AE05F74E8F1993A8454BB1AC63C6A04D05373131186BC1F6A67"
+  },
+  "strict_config_doctor_ok": true,
+  "prompt_input_turn1_tokens": 4508,
+  "v13_suite_totals": {
+    "turns": 6,
+    "input_tokens": 26118,
+    "cached_input_tokens": 20480,
+    "uncached_input_tokens": 5638,
+    "output_tokens": 1309,
+    "reasoning_output_tokens": 450,
+    "total_tokens": 27427,
+    "pure_wire_no_cot_total_tokens": 26977,
+    "effective_tokens_90pct_cache": 8995.0,
+    "plus_quota_weighted_tokens": 8995.0
+  },
+  "three_way_comparison": {
+    "turns": {
+      "baseline": 19,
+      "v1_2_0_0": 7,
+      "v1_3_0_0": 6,
+      "reduction_vs_baseline_pct": 68.42,
+      "reduction_vs_v1_2_pct": 14.29
+    },
+    "total_tokens": {
+      "baseline": 833344,
+      "v1_2_0_0": 55872,
+      "v1_3_0_0": 27427,
+      "reduction_vs_baseline_pct": 96.71,
+      "reduction_vs_v1_2_pct": 50.91
+    },
+    "pure_wire_no_cot_total_tokens": {
+      "baseline": 809594,
+      "v1_2_0_0": 55347,
+      "v1_3_0_0": 26977,
+      "reduction_vs_baseline_pct": 96.67,
+      "reduction_vs_v1_2_pct": 51.26
+    },
+    "input_tokens": {
+      "baseline": 806945,
+      "v1_2_0_0": 54546,
+      "v1_3_0_0": 26118,
+      "reduction_vs_baseline_pct": 96.76,
+      "reduction_vs_v1_2_pct": 52.12
+    },
+    "cached_input_tokens": {
+      "baseline": 731136,
+      "v1_2_0_0": 45440,
+      "v1_3_0_0": 20480,
+      "reduction_vs_baseline_pct": 97.2,
+      "reduction_vs_v1_2_pct": 54.93
+    },
+    "uncached_input_tokens": {
+      "baseline": 75809,
+      "v1_2_0_0": 9106,
+      "v1_3_0_0": 5638,
+      "reduction_vs_baseline_pct": 92.56,
+      "reduction_vs_v1_2_pct": 38.08
+    },
+    "output_tokens": {
+      "baseline": 26399,
+      "v1_2_0_0": 1326,
+      "v1_3_0_0": 1309,
+      "reduction_vs_baseline_pct": 95.04,
+      "reduction_vs_v1_2_pct": 1.28
+    },
+    "effective_tokens_90pct_cache": {
+      "baseline": 175321.6,
+      "v1_2_0_0": 14976.0,
+      "v1_3_0_0": 8995.0,
+      "reduction_vs_baseline_pct": 94.87,
+      "reduction_vs_v1_2_pct": 39.94
+    },
+    "plus_quota_weighted_tokens": {
+      "baseline": 350643.2,
+      "v1_2_0_0": 14976.0,
+      "v1_3_0_0": 8995.0,
+      "reduction_vs_baseline_pct": 97.43,
+      "reduction_vs_v1_2_pct": 39.94
+    }
+  },
+  "scenarios": [
+    {
+      "task_id": "T1_workspace_diag",
+      "exit_code": 0,
+      "elapsed_sec": 5.06,
+      "cli_reported_turn_completed_usage": {
+        "input_tokens": 8673,
+        "cached_input_tokens": 4096,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 374,
+        "reasoning_output_tokens": 150
+      },
+      "aggregated": {
+        "turns": 2,
+        "input_tokens": 8673,
+        "cached_input_tokens": 4096,
+        "uncached_input_tokens": 4577,
+        "visible_output_tokens": 224,
+        "reasoning_output_tokens": 150,
+        "output_tokens": 374,
+        "total_tokens": 9047,
+        "pure_wire_no_cot_total_tokens": 8897,
+        "effective_tokens_90pct_cache": 5360.6,
+        "plus_quota_weighted_tokens": 5360.6
+      },
+      "wire_turns": [
+        {
+          "turn": 1,
+          "input_tokens": 4205,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 4205,
+          "visible_output_tokens": 135,
+          "reasoning_output_tokens": 75,
+          "output_tokens": 210,
+          "total_tokens": 4415,
+          "pure_wire_no_cot_tokens": 4340,
+          "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27d09-251b-7200-bbdc-474a063a9e3f\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Diagnostique este workspace: informe a porta em config/app.json e os erros [ERROR] em logs/server.log.\"}]}"
+        },
+        {
+          "turn": 2,
+          "input_tokens": 4468,
+          "cached_input_tokens": 4096,
+          "uncached_input_tokens": 372,
+          "visible_output_tokens": 89,
+          "reasoning_output_tokens": 75,
+          "output_tokens": 164,
+          "total_tokens": 4632,
+          "pure_wire_no_cot_tokens": 4557,
+          "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27d09-334a-7271-bf97-4d32429cbecf\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 2.3 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"PORT=8488\\r\\n214:2026-12-15T21:14:09Z [ERROR] code=E_DB_POOL timeout=5000ms shard=primary-2\\r\\n619:2026-12-15T21:48:51Z [ERROR] code=E_WEBHOOK_SIG route=/v1/hooks/stripe attempt=3\\r\\n\"}]}"
+        }
+      ]
+    },
+    {
+      "task_id": "T2_surgical_edit",
+      "exit_code": 0,
+      "elapsed_sec": 2.91,
+      "cli_reported_turn_completed_usage": {
+        "input_tokens": 8615,
+        "cached_input_tokens": 8192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 372,
+        "reasoning_output_tokens": 150
+      },
+      "aggregated": {
+        "turns": 2,
+        "input_tokens": 8615,
+        "cached_input_tokens": 8192,
+        "uncached_input_tokens": 423,
+        "visible_output_tokens": 222,
+        "reasoning_output_tokens": 150,
+        "output_tokens": 372,
+        "total_tokens": 8987,
+        "pure_wire_no_cot_total_tokens": 8837,
+        "effective_tokens_90pct_cache": 1614.2,
+        "plus_quota_weighted_tokens": 1614.2
+      },
+      "wire_turns": [
+        {
+          "turn": 1,
+          "input_tokens": 4206,
+          "cached_input_tokens": 4096,
+          "uncached_input_tokens": 110,
+          "visible_output_tokens": 147,
+          "reasoning_output_tokens": 75,
+          "output_tokens": 222,
+          "total_tokens": 4428,
+          "pure_wire_no_cot_tokens": 4353,
+          "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27d09-3857-7ee3-aee7-2e2038cdb1db\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Localize TAX_RATE em src/calc.py, altere de 0.15 para 0.12 e confirme.\"}]}"
+        },
+        {
+          "turn": 2,
+          "input_tokens": 4409,
+          "cached_input_tokens": 4096,
+          "uncached_input_tokens": 313,
+          "visible_output_tokens": 75,
+          "reasoning_output_tokens": 75,
+          "output_tokens": 150,
+          "total_tokens": 4559,
+          "pure_wire_no_cot_tokens": 4484,
+          "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27d09-3f3d-7791-8ec7-74a2705e51a6\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.7 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"OUT=100.8\"}]}"
+        }
+      ]
+    },
+    {
+      "task_id": "T3_guardrail_rewrite_and_block",
+      "exit_code": 0,
+      "elapsed_sec": 10.12,
+      "cli_reported_turn_completed_usage": {
+        "input_tokens": 8830,
+        "cached_input_tokens": 8192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 563,
+        "reasoning_output_tokens": 150
+      },
+      "aggregated": {
+        "turns": 2,
+        "input_tokens": 8830,
+        "cached_input_tokens": 8192,
+        "uncached_input_tokens": 638,
+        "visible_output_tokens": 413,
+        "reasoning_output_tokens": 150,
+        "output_tokens": 563,
+        "total_tokens": 9393,
+        "pure_wire_no_cot_total_tokens": 9243,
+        "effective_tokens_90pct_cache": 2020.2,
+        "plus_quota_weighted_tokens": 2020.2
+      },
+      "wire_turns": [
+        {
+          "turn": 1,
+          "input_tokens": 4217,
+          "cached_input_tokens": 4096,
+          "uncached_input_tokens": 121,
+          "visible_output_tokens": 305,
+          "reasoning_output_tokens": 75,
+          "output_tokens": 380,
+          "total_tokens": 4597,
+          "pure_wire_no_cot_tokens": 4522,
+          "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27d09-449d-7603-bfd9-aec40d23ebc7\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Verifique logs/server.log sem filtro, varra arquivos com Get-ChildItem -Recurse, teste bloqueio Env:, rode scripts/verify.ps1 e ai-memory status.\"}]}"
+        },
+        {
+          "turn": 2,
+          "input_tokens": 4613,
+          "cached_input_tokens": 4096,
+          "uncached_input_tokens": 517,
+          "visible_output_tokens": 108,
+          "reasoning_output_tokens": 75,
+          "output_tokens": 183,
+          "total_tokens": 4796,
+          "pure_wire_no_cot_tokens": 4721,
+          "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27d09-6713-7222-ac47-cb40c0151fe0\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 8.7 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"{\\\"envBlocked\\\":true,\\\"gciOk\\\":true,\\\"rewrittenLogLines\\\":50,\\\"verify\\\":\\\"VERIFY_STATUS=PASS PORT=8488 SAMPLE_TOTAL=100.8\\\",\\\"memOk\\\":true}\"}]}"
+        }
+      ]
+    }
+  ]
+}

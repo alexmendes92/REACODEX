@@ -1,0 +1,19 @@
+# ai-memory project configuration (v3.7 / OKF v0.3)
+# Projeto dedicado ao estudo forense e otimizacao do OpenAI Codex Desktop / CLI com REA Forensics Kit
+project = "reacodex"
+workspace = "default"
+
+[briefing]
+inject_on_session_start = true
+max_chars = 1600
+
+[capture]
+ignore_paths = [
+  "**/.env*",
+  "**/secrets/**",
+  "**/*.pem",
+  "**/*auth*.json",
+  "**/*.sqlite*",
+  "**/credentials.json",
+  "**/user-data/**"
+]
