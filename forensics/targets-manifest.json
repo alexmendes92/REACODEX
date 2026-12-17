@@ -1,6 +1,6 @@
 {
   "project": "REACODEX",
-  "generated_at": "2026-12-17T00:35:30-03:00",
+  "generated_at": "2026-12-17T01:25:30-03:00",
   "rea_mcp_server": "rea-forensics-kit_rea",
   "ai_memory_scope": {
     "workspace": "default",
@@ -137,13 +137,20 @@
       ]
     },
     {
-      "name": "codex-code-mode-host.exe (V8 Isolate Host)",
+      "name": "codex-code-mode-host.exe (V8 Isolate gRPC+stdio Host)",
       "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\bin\\fda7808cfaebb6d9\\codex-code-mode-host.exe",
       "bytes": 67983664,
       "sha256": "f5443948d96afbd8522a8b4992786bd2ec1bfde25702abea882e177ad3c93d29",
       "rea_evidence_ids": [
         "ev_4d05b2976f431d89c8d5b5f8469636f371e518a383e8fb912ebfb0d6c0be63c1",
-        "ev_b6b6e537774d062b075ad50fb65a8132dcfb8ca6b165d494b838dcf4f19c41b0"
+        "ev_d49d928c1ef99dcded508537166de8a554f09f1968b325a812bbabea84bfd4b5",
+        "ev_b6b6e537774d062b075ad50fb65a8132dcfb8ca6b165d494b838dcf4f19c41b0",
+        "ev_1119971485e31c1853ef00cac821c1fef6a67124219dd17a6102b422bb151f36",
+        "ev_11a9635a3fefe9869e6052cd479801dcce11aa3bae81d226a29db7e7d70824fe",
+        "ev_018f81300f0444e561ad06d668796a3b1b0c28dca63d27562f13e16bd3175155",
+        "ev_60e2c7fe539133e408c685cecd797a122dbbe79f8ebec51cd872505118f3033e",
+        "ev_ea6333682f9570653d7fac7a9c0eeb82abc39a5aebc436253f0fc0686a86e558",
+        "ev_1d6aac2c583921b3f61d82a18671e715f77d79bbf86b0b7528459287465c315b"
       ]
     },
     {
@@ -152,7 +159,20 @@
       "bytes": 58330928,
       "sha256": "2d8af9adbdf79f205fe987029a3c27c16a2915a33f2980014b09a90488ebac98",
       "rea_evidence_ids": [
-        "ev_eb294b087eb166859676a38d84199cc2eee69d1294aff51807b63a7e1b9ff829"
+        "ev_eb294b087eb166859676a38d84199cc2eee69d1294aff51807b63a7e1b9ff829",
+        "ev_d7d4b74c18625273ab099f0facfef763999ca31110bee6e8a5c5747249ad1262",
+        "ev_07ca515f43f8af5b93ddd697a48c1bfd5597cdb74d24637030acd0a9a498ca5e",
+        "ev_a81a7a2ec624dafca516257782d34acbbd56405f0779ba7872bbad8959b2cc33"
+      ]
+    },
+    {
+      "name": "codex-windows-sandbox-setup.exe (Windows Sandbox Provisioner)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-setup.exe",
+      "bytes": 8751920,
+      "sha256": "6450402d85b8e1665f0081aab67897345eabf160f50101035f39a4f3b510abea",
+      "rea_evidence_ids": [
+        "ev_e2ef32e161ab67764695b3bb5f54519bd5c138b0d9c7abf62cc7109b70d261ca",
+        "ev_abc762275b6802a1a4585f2513c695ac4c1623cb4d72c476364e8b056ee547f1"
       ]
     },
     {
@@ -162,6 +182,66 @@
       "sha256": "5207cad67c7abe3e14caa5a36ab3c81109adf0f1d5085a1bc0debead70092607",
       "rea_evidence_ids": [
         "ev_afa28142ae9feaf2eacedcdb3f49a0a3d0bfb9c614065eaf8d9bf842ac06b789"
+      ]
+    },
+    {
+      "name": "node_repl.exe (cua_node Node 24.24.0-cua.1 Persistent REPL Host)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_repl.exe",
+      "bytes": 28983600,
+      "sha256": "e93974cbfcb725cbc918953c6eec3238a5a8195e6402b97b9ab8eb886703eb61",
+      "rea_evidence_ids": [
+        "ev_912859d2158fda1c1f1fc3f71ab0e4960864915d2dc0a62d203973e6e83336e5",
+        "ev_49c2a7d6f716b8adde5a1f6a1d876e707b1f5e20cc4ae4febb05e0bd825d7ad0"
+      ]
+    },
+    {
+      "name": "node_repl.exe (Standalone CLI Cache 34ab3e1324cc55b5)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\bin\\34ab3e1324cc55b5\\node_repl.exe",
+      "bytes": 13573120,
+      "sha256": "cd5855513159366c6d2a9c9aca0a2fded24f79f6347a19254a109a119d310f08",
+      "rea_evidence_ids": [
+        "ev_bf0921787f1dd6191bdb869abbd298485e3a86d7bd84bdd575c5cfe088c0b261",
+        "ev_44039880e6c0d90bde9885eb1e5c232352f8a0699e79432ae342bd07fac211be"
+      ]
+    },
+    {
+      "name": "codex-computer-use-swift.exe (@oai/sky Windows x64 Swift Desktop Helper)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\457f63b81aec9053\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe",
+      "bytes": 56674608,
+      "sha256": "c67683f2ef91943aba313afe058307b2b5c921430d723ea51c0a803e44165598",
+      "rea_evidence_ids": [
+        "ev_6be000de4c4f2ad8bf500ab86df82e88b4a489a6918f91b947c2c1802eb790d7",
+        "ev_e1d6d19602814826435c50d89ab385f9c48f90bc64919543a2f672c7f1536187"
+      ]
+    },
+    {
+      "name": "codex-computer-use.exe (@oai/sky Windows UIAutomation & D3D11 Helper)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\457f63b81aec9053\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe",
+      "bytes": 1588016,
+      "sha256": "c581c4f16a5a4dccb4160f78391d662c611052668e5b250c1303fc4cde0733f4",
+      "rea_evidence_ids": [
+        "ev_86019a1629adf27fa2c516ff30a4df48d8e93d34b6ad49b2391ac0949fe1d6e4",
+        "ev_2aeb639813bfe039e13dbb1160ad9a53ab294c6c96887d58aa476e8f491c3fd3"
+      ]
+    },
+    {
+      "name": "sharp-win32-x64-0.35.6.node (cua_node libvips Image Processor)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\457f63b81aec9053\\bin\\node_modules\\@img\\sharp-win32-x64\\lib\\sharp-win32-x64-0.35.6.node",
+      "bytes": 459568,
+      "sha256": "eb610e41a7e64f2a4e3a34dcf4c2e7efdc90e13dab341784b90408b84951dc5e",
+      "rea_evidence_ids": [
+        "ev_b359faddf5b7f71ca68382409c4a51f3a252f643a1076bbe552b20d567270f47",
+        "ev_b41bdbc6b9cdf9788b8507460be8325d82122f66f04f384b6a27daf388f31dfb"
+      ]
+    },
+    {
+      "name": "classic-level.node (cua_node LevelDB N-API Addon)",
+      "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\457f63b81aec9053\\bin\\node_modules\\classic-level\\prebuilds\\win32-x64\\classic-level.node",
+      "bytes": 557360,
+      "sha256": "461ffad0a88c011f7bdecf2811df66c98bbf264aff46de9be6110976907cb765",
+      "rea_evidence_ids": [
+        "ev_4c0b68dae700aa3658afceef48affcfa36e9c36e98e7c51a851d6fab7e713a97",
+        "ev_09d0bd5b288aa2059b3d34f0813d7eceb93a4ca9c4b194d620778438b2a8b4df"
       ]
     },
     {
