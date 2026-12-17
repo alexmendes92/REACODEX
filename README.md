@@ -12,6 +12,7 @@ Laboratório de engenharia reversa, análise de protocolo e otimização extrema
 - **[docs/03-relatorio-teste-profundo-wire.md](./docs/03-relatorio-teste-profundo-wire.md):** benchmarks E2E no fio HTTP `/responses`.
 - **[docs/04-rea-codex-internals-forensics.md](./docs/04-rea-codex-internals-forensics.md):** engenharia reversa de `ChatGPT.exe`, `app.asar` e `codex.exe`.
 - **[docs/05-ranking-consumo-tools-codex.md](./docs/05-ranking-consumo-tools-codex.md):** ranking exato (`o200k_base`) de consumo fixo e acumulado `O(N^2)` das tools.
+- **[docs/06-engenharia-reversa-codex-desktop.md](./docs/06-engenharia-reversa-codex-desktop.md):** dissecação completa do Codex Desktop (`26.1212.4238.0` / runtime `"Owl"`), fuses em `chrome.dll`, `10` workers, `5` preloads, `8` addons `.node`, `20` tabelas SQLite, `137` métodos JSON-RPC do `app-server` e `webview.asar`.
 - **[src/launcher/gpt_launcher.cs](./src/launcher/gpt_launcher.cs) & [src/launcher/build.ps1](./src/launcher/build.ps1):** código-fonte C# (`v1.7.0.0`) e build/deploy automatizado.
 - **[src/runtime-tools/](./src/runtime-tools/):** `cx-read.js`, `cx-ui.js`, `cx-slim.js` e `codex_token_guard.js`.
 - **[forensics/targets-manifest.json](./forensics/targets-manifest.json):** hashes SHA-256 e `evidence_id`s REA verificados.

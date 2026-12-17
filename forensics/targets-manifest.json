@@ -1,6 +1,6 @@
 {
   "project": "REACODEX",
-  "generated_at": "2026-12-16T23:48:00-03:00",
+  "generated_at": "2026-12-17T00:35:30-03:00",
   "rea_mcp_server": "rea-forensics-kit_rea",
   "ai_memory_scope": {
     "workspace": "default",
@@ -8,14 +8,120 @@
   },
   "targets": [
     {
-      "name": "ChatGPT.exe (Electron 159.0.8154.59)",
+      "name": "ChatGPT.exe (Owl / Electron 159.0.8154.59 Launcher)",
       "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
       "bytes": 5079856,
       "sha256": "c570339ed2962e0dcfbe51483433ec67b007b919c9490debb8ce2066e5d1571f",
       "rea_evidence_ids": [
         "ev_a292c4929c2e8e3dcbec2acf4b3eba233b592f9b65a8c23207d8d6d6900eb6a5",
         "ev_51267b03c1ec81932c4bf7550b00255e57474f72fdcdda5b8fa47bcf55b893c5",
-        "ev_78c1d1b8ae7cb626a03a95954bcc960b0cd7d2943e13d39c20496641812ed533"
+        "ev_78c1d1b8ae7cb626a03a95954bcc960b0cd7d2943e13d39c20496641812ed533",
+        "ev_b6ab42112eddbcc039132b309211c28e4db6116c403f2ea54d5496ed5ce96a21",
+        "ev_45d8a66057ca82f282a26be3cb2c0a93f057136991e64fa142511eb18a7fb6df"
+      ]
+    },
+    {
+      "name": "chrome.dll (Owl Runtime Core + Electron Fuses v1 @ 298360424 + N-API Host)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\chrome.dll",
+      "bytes": 346843952,
+      "sha256": "f315e2241fe6c4017a146ba4436651b2a012bba7cdf02f2a06213a9a3111998a",
+      "rea_evidence_ids": [
+        "ev_365f7d54f4c019960930e64d223fab9bac77c402209ca18ace2b7bf3703660f6"
+      ]
+    },
+    {
+      "name": "Codex.exe (MSIX WinRT Auxiliary Stub)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\Codex.exe",
+      "bytes": 20272,
+      "sha256": "42f2b12381372000fafc1f5ec08a13f1b16e02d208122011e454c4824eff5dad",
+      "rea_evidence_ids": [
+        "ev_4cdd73d4f04a7fd53966ab8ee094203645b97d6c2a2b9993cd5ddd75d102aa9f"
+      ]
+    },
+    {
+      "name": "app.asar (openai-codex-electron 26.1212.32238 Main/Workers/Preloads)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\app.asar",
+      "bytes": 29280957,
+      "sha256": "3037e1c0b361f13e5150af8fc0d64c103a85c821971f241eaa36a46a83ef8023",
+      "rea_evidence_ids": [
+        "ev_9a7ae4d3c4466bd41f6f10e2f3bb66d2f8435a0dae1d14ec489d6aae8f613a05",
+        "ev_62ad9ce456c358b1b9f2526c553cb0ee769c33b5917219c27df47633a5fc8880",
+        "ev_9f68a7a3538d109be1d806aa4fa95eff838fd949c6403ff9be57ebaecfc5a5ae",
+        "ev_6020333c446cf5a8298d37c914202da788d90b182f7b1eb1b3786d5f9a5c02a0"
+      ]
+    },
+    {
+      "name": "windows-account.node (Hybrid N-API + COM Surrogate Explorer OpenProjectInCodex)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\windows-account.node",
+      "bytes": 1263408,
+      "sha256": "65d44b8a283c52c663648dd2d98da49381f8aa6d4649125436c9c321aff39461",
+      "rea_evidence_ids": [
+        "ev_704bf16058fd223a2b61b4d62f498a6c752483314b2efdcf2130669b4c60d4f3",
+        "ev_3099927a88ec5950bf09090808dbde30e20006f62d56c4aefff7d1246fad6c7d",
+        "ev_ec2a10f711f2869e20159a2512bbc16492b078680322932d6245b4eff2c72776"
+      ]
+    },
+    {
+      "name": "windows-updater.node",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\windows-updater.node",
+      "bytes": 1653040,
+      "sha256": "cfbe5e099d9252b3dec2e1afa27e42cbc004976305eef419a84a8fca1ce835dc",
+      "rea_evidence_ids": [
+        "ev_c77e53c0624e765054f867723c01da4a7130ed64276e0b40d8bf34308768dab8"
+      ]
+    },
+    {
+      "name": "hid-topology-watcher.node",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\hid-topology-watcher.node",
+      "bytes": 966448,
+      "sha256": "ecf012f74317782a947faeed9f639c56a7033320a52707a96d8ef6630f96bb48",
+      "rea_evidence_ids": [
+        "ev_a9dc8b15679af6003f0131c94a591aa042d8cbd89f2ab9f30143b8944e0a3832"
+      ]
+    },
+    {
+      "name": "remote-control-device-key.node (Windows CNG / ncrypt.dll Key Binding)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\remote-control-device-key.node",
+      "bytes": 959280,
+      "sha256": "26ddf4e5469b0a32fe787a4648ad688efadfe408aab0cf5ae96c6e14b73711e6",
+      "rea_evidence_ids": [
+        "ev_ea1bbb59eb00e58e6f053cb8c9a2c0863223a5f7e52be9c0270006eb77dc87de"
+      ]
+    },
+    {
+      "name": "shared-texture.node (Zero-Copy GPU Texture Bridge)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\shared-texture.node",
+      "bytes": 787760,
+      "sha256": "c4faab91c351c2500833476ee6d73dcdd6385a3e38ae1044faec3a16c63440e3",
+      "rea_evidence_ids": [
+        "ev_f9351626bbe7a987d79ab11a17c251d556852faca2e12794191a09e4c0e2e096"
+      ]
+    },
+    {
+      "name": "browser-use-peer-authorization.node",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\browser-use-peer-authorization.node",
+      "bytes": 767280,
+      "sha256": "ef914e159f50fb4ac9d5b57dc1ea1d5c784c7ff4628ba66678557bbc9a7bacb3",
+      "rea_evidence_ids": [
+        "ev_c07b529ca474b1010d4ab451e1ae32be9ab672b29c85534c1a25a1cad15f821f"
+      ]
+    },
+    {
+      "name": "computer-use-app-icons.node",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\computer-use-app-icons.node",
+      "bytes": 178480,
+      "sha256": "53d5c8858204b563b5bd7d0a3ddcdacdf0674a1d6508c880ebf3a0871232d60b",
+      "rea_evidence_ids": [
+        "ev_902180d809b4b44ae4267d9316e40e99c96968178851523356fea3651fcdd08d"
+      ]
+    },
+    {
+      "name": "dictation-ducking.exe",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\native\\dictation-ducking.exe",
+      "bytes": 145200,
+      "sha256": "f6a9dc1c2d77cc32fdb429ff5a64237b4b45605b9f6e1655fbc5fd64e836c5d2",
+      "rea_evidence_ids": [
+        "ev_d5f23d12d958cdd5b5f4badfe7ed13a5564aec394c6503182619029030a592aa"
       ]
     },
     {
@@ -25,14 +131,38 @@
       "sha256": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
       "rea_evidence_ids": [
         "ev_0bba57ba782314273ea2a927feeeb02fc5502f9538ddc13c033effb95f7bc097",
-        "ev_d4256d97d4b638657dc35a56b6888f8f069389f2ad37ec5319f8e2f5f9d2f084"
+        "ev_d4256d97d4b638657dc35a56b6888f8f069389f2ad37ec5319f8e2f5f9d2f084",
+        "ev_293c9d41a174e1ad4c8ef193ee3fd59c9014cdb78673729ee348c11ee09a59e6",
+        "ev_16d72d8b11aac19666f5fd9771de1b38c03bb8060572cefa0b20924225880b8e"
       ]
     },
     {
       "name": "codex-code-mode-host.exe (V8 Isolate Host)",
       "path": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\bin\\fda7808cfaebb6d9\\codex-code-mode-host.exe",
       "bytes": 67983664,
-      "sha256": "f5443948d96afbd8522a8b4992786bd2ec1bfde25702abea882e177ad3c93d29"
+      "sha256": "f5443948d96afbd8522a8b4992786bd2ec1bfde25702abea882e177ad3c93d29",
+      "rea_evidence_ids": [
+        "ev_4d05b2976f431d89c8d5b5f8469636f371e518a383e8fb912ebfb0d6c0be63c1",
+        "ev_b6b6e537774d062b075ad50fb65a8132dcfb8ca6b165d494b838dcf4f19c41b0"
+      ]
+    },
+    {
+      "name": "codex-windows-sandbox-service.exe (LocalSystem WFP + Starlark Sandbox Service)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe",
+      "bytes": 58330928,
+      "sha256": "2d8af9adbdf79f205fe987029a3c27c16a2915a33f2980014b09a90488ebac98",
+      "rea_evidence_ids": [
+        "ev_eb294b087eb166859676a38d84199cc2eee69d1294aff51807b63a7e1b9ff829"
+      ]
+    },
+    {
+      "name": "codex-command-runner.exe (Sandboxed PTY Runner)",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-command-runner.exe",
+      "bytes": 2282288,
+      "sha256": "5207cad67c7abe3e14caa5a36ab3c81109adf0f1d5085a1bc0debead70092607",
+      "rea_evidence_ids": [
+        "ev_afa28142ae9feaf2eacedcdb3f49a0a3d0bfb9c614065eaf8d9bf842ac06b789"
+      ]
     },
     {
       "name": "gpt.exe v1.7.0.0 (.NET x86_64 Isolated UI/UX Launcher)",
@@ -46,7 +176,8 @@
       "sha256": "684844b5ca44ca85ddfa0341fb4081a4c556824746dbe750676b36a5a54d9e49",
       "rea_evidence_ids": [
         "ev_c4a72c8ac4466c1ed7901032e6c0e72a7b928f05aa0e3807b265956256095499",
-        "ev_5e448dd0aee7efbe419db1e2d920e649c67a30f251744604f09a56b401e2f343"
+        "ev_5e448dd0aee7efbe419db1e2d920e649c67a30f251744604f09a56b401e2f343",
+        "ev_1e4ea269d936a915be19d590d534b0ca6f65fa3a394ac2121026a696b58d8482"
       ]
     }
   ]
