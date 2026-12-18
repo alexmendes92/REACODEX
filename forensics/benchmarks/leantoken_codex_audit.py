@@ -158,12 +158,12 @@ def build_wire_report_v2(arm_v24: dict, arm_raw: dict) -> dict:
     return {
         "schema_version": 2,
         "input_schema_version": 2,
-        "trace_id": "reacodex-v25-morluto-zero-mcp-episode",
+        "trace_id": "reacodex-v26-morluto-zero-mcp-episode",
         "trace_file_blake3": fake_hash_a,
         "trace_content_blake3": fake_hash_b,
         "declared_trace_content_blake3": fake_hash_b,
-        "host": "reacodex-gpt-launcher-v2.5.0.0",
-        "host_version": "2.5.0.0",
+        "host": "reacodex-gpt-launcher-v2.6.0.0",
+        "host_version": "2.6.0.0",
         "model": "gpt-6.3-astra",
         "provider": "openai-codex-offline-bench",
         "repository": {
@@ -397,14 +397,30 @@ def main() -> int:
         if "[UNCHANGED_JSON sha256=" not in t4_v25_repeat:
             raise RuntimeError(f"Esperado [UNCHANGED_JSON ...] na releitura JSON v2.5, obtido: {t4_v25_repeat[:160]}")
 
-        # Verifica Regra 2c do codex_token_guard.js v2.5 (interceptacao 0-retry-turn de Get-Content em codigo >18KiB)
+        # Verifica Regra 2c do codex_token_guard.js v2.5/v2.6 (interceptacao 0-retry-turn de Get-Content em codigo >18KiB)
         guard_large = run_token_guard("Get-Content src/launcher/gpt_launcher.cs")
         rewritten_cmd = guard_large.get("hookSpecificOutput", {}).get("updatedInput", {}).get("cmd", "")
         if "cx-read.js" not in rewritten_cmd:
-            raise RuntimeError(f"codex_token_guard v2.5 nao reescreveu Get-Content grande: {guard_large}")
+            raise RuntimeError(f"codex_token_guard v2.6 nao reescreveu Get-Content grande: {guard_large}")
         guarded_launcher_out = run_cx_read(["src/launcher/gpt_launcher.cs"], store_v24, ast_cache)
         guard_large_raw_tokens = tok(launcher_txt)
         guard_large_rewritten_tokens = tok(guarded_launcher_out)
+
+        # Verifica 3 novas regras do codex_token_guard.js v2.6 (multiline + $var, rg -n '^', ReadAllText)
+        guard_v26_multiline = run_token_guard('$src = "src/launcher"\nGet-Content -Raw "$src/gpt_launcher.cs"')
+        v26_ml_cmd = guard_v26_multiline.get("hookSpecificOutput", {}).get("updatedInput", {}).get("cmd", "")
+        if "cx-read.js" not in v26_ml_cmd:
+            raise RuntimeError(f"codex_token_guard v2.6 nao reescreveu multiline+$var: {guard_v26_multiline}")
+
+        guard_v26_rg = run_token_guard("rg -n '^' src/launcher/gpt_launcher.cs")
+        v26_rg_cmd = guard_v26_rg.get("hookSpecificOutput", {}).get("updatedInput", {}).get("cmd", "")
+        if "cx-read.js" not in v26_rg_cmd:
+            raise RuntimeError(f"codex_token_guard v2.6 nao reescreveu rg -n '^': {guard_v26_rg}")
+
+        guard_v26_rat = run_token_guard("[System.IO.File]::ReadAllText('src/launcher/gpt_launcher.cs')")
+        v26_rat_cmd = guard_v26_rat.get("hookSpecificOutput", {}).get("updatedInput", {}).get("cmd", "")
+        if "cx-read.js" not in v26_rat_cmd:
+            raise RuntimeError(f"codex_token_guard v2.6 nao reescreveu ReadAllText: {guard_v26_rat}")
 
         if "[UNCHANGED sha256=" not in t3_v24:
             raise RuntimeError(f"Esperado recibo [UNCHANGED sha256=...] no T3 v2.4, obtido: {t3_v24[:160]}")
@@ -500,6 +516,11 @@ def main() -> int:
             "v25_guard_large_code_raw_tokens": guard_large_raw_tokens,
             "v25_guard_large_code_rewritten_tokens": guard_large_rewritten_tokens,
             "v25_guard_large_code_saved_pct": pct_saved(guard_large_rewritten_tokens, guard_large_raw_tokens),
+            "v26_guard_assertions": {
+                "multiline_var_rewritten": "cx-read.js" in v26_ml_cmd,
+                "rg_caret_dump_rewritten": "cx-read.js" in v26_rg_cmd,
+                "readalltext_rewritten": "cx-read.js" in v26_rat_cmd,
+            },
         },
         "leantoken_episode_audit": episode_audit_json,
     }
@@ -527,6 +548,9 @@ def main() -> int:
     print(
         f"V25_GUARD_2C     | raw_gpt_launcher={guard_large_raw_tokens}t -> rewritten={guard_large_rewritten_tokens}t "
         f"(-{result['savings']['v25_guard_large_code_saved_pct']}%) | json_repeat_receipt={result['savings']['v25_json_repeat_receipt_tokens']}t"
+    )
+    print(
+        "V26_GUARD_3_OF_3 | multiline_var=OK | rg_caret_dump=OK | readalltext=OK"
     )
     print(f"EPISODE_AUDIT_OK | saved={OUTPUT_JSON}")
     return 0

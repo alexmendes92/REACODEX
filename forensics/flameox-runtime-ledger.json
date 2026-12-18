@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T18:35:22.799750+00:00",
+  "generated_at": "2026-12-18T21:06:36.376686+00:00",
   "cwd": "C:\\Users\\conta\\Projetos\\REACODEX",
   "tool": "flameox",
   "flameox_version": "0.2.10",
@@ -12,7 +12,7 @@
   "paid_llm_tokens": 0,
   "account1_untouched": true,
   "gpt_exe_path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
-  "gpt_exe_sha256": "32ea38032218390f38e08f993801e5ca3c9f08ba0e9793c0abe304e034349d75",
+  "gpt_exe_sha256": "d575181d1d10be2b6823cfeed3c35d172b980586487dde6705a62c415cd9db9b",
   "v24_baseline": {
     "gpt_dry_run_default": {
       "cold_ms": 917.47,
@@ -42,24 +42,24 @@
         "-p",
         "flameox_probe"
       ],
-      "executable_sha256": "32ea38032218390f38e08f993801e5ca3c9f08ba0e9793c0abe304e034349d75",
+      "executable_sha256": "d575181d1d10be2b6823cfeed3c35d172b980586487dde6705a62c415cd9db9b",
       "exit_code": 0,
-      "cold_ms": 8090.37,
+      "cold_ms": 516.47,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        865.36,
-        108.2,
-        138.17
+        131.75,
+        73.33,
+        70.37
       ],
-      "warm_median_ms": 138.17,
-      "warm_mean_ms": 370.58,
+      "warm_median_ms": 73.33,
+      "warm_mean_ms": 91.82,
       "v24_baseline_cold_ms": 917.47,
       "v24_baseline_warm_median_ms": 141.17,
-      "speedup_cold_vs_v24_pct": -781.81,
-      "speedup_warm_vs_v24_pct": 2.13,
-      "stdout_bytes": 1494,
-      "stdout_sha256": "b6ba2dfa16a3c656e567e9e91345edac614768b5b77cad4a7ac0b641dcd21ff3",
-      "evidence_id": "fx_direct_9ae65ae75d5d2bcc9dfaf785786634cd"
+      "speedup_cold_vs_v24_pct": 43.71,
+      "speedup_warm_vs_v24_pct": 48.06,
+      "stdout_bytes": 1541,
+      "stdout_sha256": "9d7fd563d74354de5f1b6316c55ad3a26dab3f4e416da8c04ca3440536da20d3",
+      "evidence_id": "fx_direct_8a8a2528b755341a05c26d12d82038fd"
     },
     {
       "target": "gpt_dry_run_fast",
@@ -72,24 +72,24 @@
         "-p",
         "flameox_probe_fast"
       ],
-      "executable_sha256": "32ea38032218390f38e08f993801e5ca3c9f08ba0e9793c0abe304e034349d75",
+      "executable_sha256": "d575181d1d10be2b6823cfeed3c35d172b980586487dde6705a62c415cd9db9b",
       "exit_code": 0,
-      "cold_ms": 3286.45,
+      "cold_ms": 447.23,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        522.14,
-        78.06,
-        96.05
+        149.59,
+        78.47,
+        87.9
       ],
-      "warm_median_ms": 96.05,
-      "warm_mean_ms": 232.08,
+      "warm_median_ms": 87.9,
+      "warm_mean_ms": 105.32,
       "v24_baseline_cold_ms": null,
       "v24_baseline_warm_median_ms": null,
       "speedup_cold_vs_v24_pct": null,
       "speedup_warm_vs_v24_pct": null,
-      "stdout_bytes": 1523,
-      "stdout_sha256": "c9f508b96009a46e411f9f727da5a099659af6af98558e85fc53dd6586a2a9e2",
-      "evidence_id": "fx_direct_2b453852fc929b778ba60789b9564889"
+      "stdout_bytes": 1570,
+      "stdout_sha256": "85c16b9a576aa95aac6609f3612e135f6b35f336fae94e7685efc66f30f87ab0",
+      "evidence_id": "fx_direct_f513acd420623959105a97ad7f908f1c"
     },
     {
       "target": "gpt_doctor",
@@ -101,24 +101,24 @@
         "-p",
         "flameox_probe"
       ],
-      "executable_sha256": "32ea38032218390f38e08f993801e5ca3c9f08ba0e9793c0abe304e034349d75",
+      "executable_sha256": "d575181d1d10be2b6823cfeed3c35d172b980586487dde6705a62c415cd9db9b",
       "exit_code": 0,
-      "cold_ms": 100.74,
+      "cold_ms": 95.32,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        85.04,
-        98.38,
-        95.98
+        81.34,
+        79.82,
+        76.96
       ],
-      "warm_median_ms": 95.98,
-      "warm_mean_ms": 93.13,
+      "warm_median_ms": 79.82,
+      "warm_mean_ms": 79.37,
       "v24_baseline_cold_ms": null,
       "v24_baseline_warm_median_ms": null,
       "speedup_cold_vs_v24_pct": null,
       "speedup_warm_vs_v24_pct": null,
       "stdout_bytes": 330,
-      "stdout_sha256": "bd6e965c83f95b34ca33c1661a3556ae90a3bb15a0900a08b9af22d8ea279e12",
-      "evidence_id": "fx_direct_a79c884c8e3722a07a38b7959ecda76a"
+      "stdout_sha256": "ea72124c3bcf0101df013c9d4d385e62d268dd17c360306570aeff96723cd70e",
+      "evidence_id": "fx_direct_ab9860e04ef9c9b77d7b7ec3a0c50e0d"
     },
     {
       "target": "cx_read_outline_default",
@@ -132,22 +132,22 @@
       ],
       "executable_sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
       "exit_code": 0,
-      "cold_ms": 720.8,
+      "cold_ms": 853.34,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        83.07,
-        120.11,
-        139.13
+        93.95,
+        121.55,
+        98.38
       ],
-      "warm_median_ms": 120.11,
-      "warm_mean_ms": 114.1,
+      "warm_median_ms": 98.38,
+      "warm_mean_ms": 104.63,
       "v24_baseline_cold_ms": null,
       "v24_baseline_warm_median_ms": null,
       "speedup_cold_vs_v24_pct": null,
       "speedup_warm_vs_v24_pct": null,
-      "stdout_bytes": 7638,
-      "stdout_sha256": "d0e0eece9392cdac8bfc67cb388176d12356b664071b83a1ee07f5983c8d3238",
-      "evidence_id": "fx_direct_2ea6ff6980615ee63cd2842b4a5b0643"
+      "stdout_bytes": 7749,
+      "stdout_sha256": "15522ce2f8ad55fcb4d03b7fbe386f2e5021f74871463399d97a287fedb542af",
+      "evidence_id": "fx_direct_ee63840391c735cd10df6e5789b0ed23"
     },
     {
       "target": "cx_read_ast_outline",
@@ -161,22 +161,22 @@
       ],
       "executable_sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
       "exit_code": 0,
-      "cold_ms": 2028.22,
+      "cold_ms": 551.11,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        81.1,
-        80.5,
-        86.84
+        92.48,
+        65.94,
+        66.47
       ],
-      "warm_median_ms": 81.1,
-      "warm_mean_ms": 82.81,
+      "warm_median_ms": 66.47,
+      "warm_mean_ms": 74.96,
       "v24_baseline_cold_ms": 916.31,
       "v24_baseline_warm_median_ms": 627.71,
-      "speedup_cold_vs_v24_pct": -121.35,
-      "speedup_warm_vs_v24_pct": 87.08,
-      "stdout_bytes": 7638,
-      "stdout_sha256": "d0e0eece9392cdac8bfc67cb388176d12356b664071b83a1ee07f5983c8d3238",
-      "evidence_id": "fx_direct_35530bc70453eb8b36602b565bd4eb41"
+      "speedup_cold_vs_v24_pct": 39.86,
+      "speedup_warm_vs_v24_pct": 89.41,
+      "stdout_bytes": 7749,
+      "stdout_sha256": "15522ce2f8ad55fcb4d03b7fbe386f2e5021f74871463399d97a287fedb542af",
+      "evidence_id": "fx_direct_216cf55f67a189ac9dd34e6b336abb2b"
     },
     {
       "target": "cx_read_symbol_2fn",
@@ -192,22 +192,22 @@
       ],
       "executable_sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
       "exit_code": 0,
-      "cold_ms": 651.63,
+      "cold_ms": 412.95,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        79.68,
-        84.75,
-        77.9
+        68.4,
+        63.48,
+        60.58
       ],
-      "warm_median_ms": 79.68,
-      "warm_mean_ms": 80.78,
+      "warm_median_ms": 63.48,
+      "warm_mean_ms": 64.15,
       "v24_baseline_cold_ms": 1221.62,
       "v24_baseline_warm_median_ms": 1154.74,
-      "speedup_cold_vs_v24_pct": 46.66,
-      "speedup_warm_vs_v24_pct": 93.1,
-      "stdout_bytes": 9724,
-      "stdout_sha256": "a3f9dcbfc675f3933885f6114e1a681c7c724b4bc07b439aec1ea16d6c739a3d",
-      "evidence_id": "fx_direct_41b102a1080b2ee15192c1cf2f70d683"
+      "speedup_cold_vs_v24_pct": 66.2,
+      "speedup_warm_vs_v24_pct": 94.5,
+      "stdout_bytes": 11867,
+      "stdout_sha256": "8974ec68079b0a5607e39ea9fa904aabdfb201359fba53dce54b2cfa05839f6e",
+      "evidence_id": "fx_direct_e2d741f813b88aee496b91217af42f09"
     },
     {
       "target": "cx_read_json_query",
@@ -222,22 +222,22 @@
       ],
       "executable_sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
       "exit_code": 0,
-      "cold_ms": 77.04,
+      "cold_ms": 73.57,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        71.73,
-        70.24,
-        88.2
+        80.32,
+        70.12,
+        61.72
       ],
-      "warm_median_ms": 71.73,
-      "warm_mean_ms": 76.72,
+      "warm_median_ms": 70.12,
+      "warm_mean_ms": 70.72,
       "v24_baseline_cold_ms": 805.89,
       "v24_baseline_warm_median_ms": 607.98,
-      "speedup_cold_vs_v24_pct": 90.44,
-      "speedup_warm_vs_v24_pct": 88.2,
+      "speedup_cold_vs_v24_pct": 90.87,
+      "speedup_warm_vs_v24_pct": 88.47,
       "stdout_bytes": 508,
-      "stdout_sha256": "83bc2285e4b3e217ae678cd7e535bb7bfc96847efbcc658124dafb90466e06e8",
-      "evidence_id": "fx_direct_7f2be934ca7d85c4eb92f4633bb24fca"
+      "stdout_sha256": "3e15da1cd0b93823c89673d99e239e1abdd0c314fbfdc62153f49f4dba5fe913",
+      "evidence_id": "fx_direct_5deed0f63d65b6da43a02f4748c0af36"
     },
     {
       "target": "cx_slim_fast_path",
@@ -252,22 +252,22 @@
       ],
       "executable_sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
       "exit_code": 0,
-      "cold_ms": 142.79,
+      "cold_ms": 144.25,
       "warm_samples_count": 3,
       "warm_ms_samples": [
-        137.42,
-        133.83,
-        133.05
+        168.91,
+        161.18,
+        146.42
       ],
-      "warm_median_ms": 133.83,
-      "warm_mean_ms": 134.77,
+      "warm_median_ms": 161.18,
+      "warm_mean_ms": 158.84,
       "v24_baseline_cold_ms": null,
       "v24_baseline_warm_median_ms": null,
       "speedup_cold_vs_v24_pct": null,
       "speedup_warm_vs_v24_pct": null,
-      "stdout_bytes": 846,
-      "stdout_sha256": "da5e0dc7ba4976e25f346dfa3dec4eb66d478ab7546785e07d20224b6c7f781c",
-      "evidence_id": "fx_direct_5b0475782d8ecbc5d616e2ef30753038"
+      "stdout_bytes": 549,
+      "stdout_sha256": "ba5d698d6b17ddaa6037b39715d6f8cce5834a69f6197ea09b99bdfeb398135f",
+      "evidence_id": "fx_direct_45c0c153baa92fe75db85f289eb95ca9"
     }
   ],
   "all_succeeded": true

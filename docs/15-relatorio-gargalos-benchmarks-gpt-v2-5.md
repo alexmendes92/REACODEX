@@ -1,7 +1,7 @@
 # Relatório Consolidado de Gargalos, Benchmarks (`7/7` Scripts) e Evolução `gpt.exe v2.5.0.0`
 
 > [!NOTE]
-> **Auditoria Determinística (`0` tokens pagos, `/rea-orchestrator` `E0`, `flameox` *cold* vs *warm*):** Este relatório consolida a execução integral dos **7 scripts** do REACODEX, o diagnóstico causal dos **8 gargalos** encontrados no `gpt.exe v2.4.0.0` / runtime-tools, as correções implementadas na release **`v2.5.0.0`** (implantada globalmente com paridade `4/4`) e as medições verificadas antes vs depois.
+> **Auditoria Determinística (`0` tokens pagos, `/rea-orchestrator` `E0`, `flameox` *cold* vs *warm*):** Este relatório consolida a execução integral dos **7 scripts** do REACODEX, o diagnóstico causal dos **8 gargalos** encontrados no `gpt.exe v2.4.0.0` / runtime-tools, as correções implementadas na release **`v2.5.0.0`** (implantada globalmente com paridade `4/4`) e as medições verificadas antes vs depois. Para a evolução subsequente **`v2.6.0.0`** baseada na auditoria forense de `19` threads reais (`conta2`), consulte [16-auditoria-forense-19-threads-e-gpt-v2-6.md](./16-auditoria-forense-19-threads-e-gpt-v2-6.md).
 
 ---
 

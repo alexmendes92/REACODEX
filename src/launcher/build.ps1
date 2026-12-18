@@ -1,4 +1,4 @@
-# Compila src/launcher/gpt_launcher.cs v2.5.0.0 com recursos embarcados (cx-read v2.5, cx-ui v2.5, cx-slim v2.5, codex_token_guard v2.5)
+# Compila src/launcher/gpt_launcher.cs v2.6.0.0 com recursos embarcados (cx-read v2.6, cx-ui v2.6, cx-slim v2.6, codex_token_guard v2.6)
 # e gera C:\Users\conta\Projetos\REACODEX\gpt.exe (+ dist\gpt.exe), preservando Conta 1 (C:\Users\conta\.codex) 100% intocada.
 param(
     [switch]$DeployGlobal
@@ -64,12 +64,12 @@ $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao csc.exe ($LASTEXITCODE)" }
 
 $hash = (Get-FileHash -LiteralPath $builtExe -Algorithm SHA256).Hash
-Write-Output ("BUILT_OK=v2.5.0.0 | " + $builtExe + " | SHA256=" + $hash)
+Write-Output ("BUILT_OK=v2.6.0.0 | " + $builtExe + " | SHA256=" + $hash)
 
 Copy-Item -LiteralPath $builtExe -Destination $rootExe -Force
 $rootHash = (Get-FileHash -LiteralPath $rootExe -Algorithm SHA256).Hash
 if ($rootHash -ne $hash) { throw "Divergencia de hash em $rootExe" }
-Write-Output ("ROOT_EXE_OK=v2.5.0.0 | " + $rootExe + " | SHA256=" + $rootHash)
+Write-Output ("ROOT_EXE_OK=v2.6.0.0 | " + $rootExe + " | SHA256=" + $rootHash)
 
 if ($DeployGlobal) {
     # Nota: Jamais escreve em C:\Users\conta\.codex (Conta 1 somente-leitura estrita conforme AGENTS.md)

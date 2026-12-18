@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.5.0.0
+// gpt-launcher-version: 2.6.0.0
 "use strict";
 const { spawnSync } = require("child_process");
 const ANSI_RE = /\x1B\[[0-9;?]*[ -/]*[@-~]/g;

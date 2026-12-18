@@ -371,6 +371,23 @@
       ]
     },
     {
+      "name": "gpt.exe v2.6.0.0 (.NET x86_64 Astra 6.3 Extra-Alto + Sentinel-45s Multi-Wave, Self-Healing Boot Fingerprint, Universal compact_prompt, Tool Cap 4500/4000, Anti-Bypass Multiline/$var/rg-dump/ReadAllText Guard, Anti-Polling/Anti-Screenshot-Flood)",
+      "path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+      "deployed_copies": [
+        "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+        "C:\\Users\\conta\\Projetos\\REACODEX\\dist\\gpt.exe",
+        "C:\\Users\\conta\\AppData\\Local\\agy\\bin\\gpt.exe",
+        "C:\\Users\\conta\\Desktop\\gpt.exe"
+      ],
+      "bytes": 301056,
+      "mvid": "47c4924b-b5d3-4181-bbac-9a972182e9be",
+      "sha256": "d575181d1d10be2b6823cfeed3c35d172b980586487dde6705a62c415cd9db9b",
+      "rea_evidence_ids": [
+        "ev_d3b7d42ce7ddf8a9eacc42a9c572a695832c8ff546ae370eb55ae3557fda7c1f",
+        "ev_9b406468d6b273f639eba84cc581c8e54489f134d1c9115a0d1192a2b8949c32"
+      ]
+    },
+    {
       "name": "OpenAI.CodexPrimaryRuntime.v26-1215-218-0 (MSIX Framework Package)",
       "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-218-0_26.1215.218.0_x64__3k8sg7r9htsxt",
       "sha256": "a86d53050b25d610b016aa02ff942fb6365650b4f1c1f98ba3f0f69eaeeae06b",

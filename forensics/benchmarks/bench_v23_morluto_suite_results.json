@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T18:35:55.379051+00:00",
+  "generated_at": "2026-12-18T21:06:06.935188+00:00",
   "tokenizer": "o200k_base",
   "paid_llm_tokens": 0,
   "base_prefix_tokens": 4580,
@@ -16,34 +16,34 @@
         {
           "turn": 1,
           "label": "T1: raw Get-Content gpt_launcher.cs",
-          "tool_output_o200k": 31411,
-          "wire_input_o200k": 35991,
-          "chars": 150791
+          "tool_output_o200k": 32087,
+          "wire_input_o200k": 36667,
+          "chars": 153993
         },
         {
           "turn": 2,
           "label": "T2: raw Get-Content codex_token_guard.js",
-          "tool_output_o200k": 4125,
-          "wire_input_o200k": 40116,
-          "chars": 12111
+          "tool_output_o200k": 5636,
+          "wire_input_o200k": 42303,
+          "chars": 16451
         },
         {
           "turn": 3,
           "label": "T3: raw re-read codex_token_guard.js",
-          "tool_output_o200k": 4125,
-          "wire_input_o200k": 44241,
-          "chars": 12111
+          "tool_output_o200k": 5636,
+          "wire_input_o200k": 47939,
+          "chars": 16451
         },
         {
           "turn": 4,
           "label": "T4: raw Get-Content targets-manifest.json",
-          "tool_output_o200k": 9711,
-          "wire_input_o200k": 53952,
-          "chars": 22533
+          "tool_output_o200k": 10069,
+          "wire_input_o200k": 58008,
+          "chars": 23419
         }
       ],
-      "total_tool_output_o200k": 49372,
-      "cumulative_wire_input_o200k": 174300
+      "total_tool_output_o200k": 53428,
+      "cumulative_wire_input_o200k": 184917
     },
     "cx_read_v22_no_dedup": {
       "turn_count": 4,
@@ -51,34 +51,34 @@
         {
           "turn": 1,
           "label": "T1: cx-read v2.2 large file gpt_launcher.cs",
-          "tool_output_o200k": 3204,
-          "wire_input_o200k": 7784,
-          "chars": 11633
+          "tool_output_o200k": 3317,
+          "wire_input_o200k": 7897,
+          "chars": 12009
         },
         {
           "turn": 2,
           "label": "T2: cx-read v2.2 full codex_token_guard.js",
-          "tool_output_o200k": 4656,
-          "wire_input_o200k": 12440,
-          "chars": 13283
+          "tool_output_o200k": 6359,
+          "wire_input_o200k": 14256,
+          "chars": 18093
         },
         {
           "turn": 3,
           "label": "T3: cx-read v2.2 re-read codex_token_guard.js (no dedup)",
-          "tool_output_o200k": 4656,
-          "wire_input_o200k": 17096,
-          "chars": 13283
+          "tool_output_o200k": 6359,
+          "wire_input_o200k": 20615,
+          "chars": 18093
         },
         {
           "turn": 4,
           "label": "T4: cx-read v2.2 large file targets-manifest.json",
           "tool_output_o200k": 2055,
-          "wire_input_o200k": 19151,
+          "wire_input_o200k": 22670,
           "chars": 4720
         }
       ],
-      "total_tool_output_o200k": 14571,
-      "cumulative_wire_input_o200k": 56471
+      "total_tool_output_o200k": 18090,
+      "cumulative_wire_input_o200k": 65438
     },
     "cx_read_v23_numbered": {
       "turn_count": 4,
@@ -86,34 +86,34 @@
         {
           "turn": 1,
           "label": "T1: v2.3-style --numbered --context (budget 1600)",
-          "tool_output_o200k": 1304,
-          "wire_input_o200k": 5884,
-          "chars": 4097
+          "tool_output_o200k": 1196,
+          "wire_input_o200k": 5776,
+          "chars": 3663
         },
         {
           "turn": 2,
           "label": "T2: v2.3-style --numbered full codex_token_guard.js",
-          "tool_output_o200k": 4656,
-          "wire_input_o200k": 10540,
-          "chars": 13283
+          "tool_output_o200k": 6359,
+          "wire_input_o200k": 12135,
+          "chars": 18093
         },
         {
           "turn": 3,
           "label": "T3: v2.3-style re-read codex_token_guard.js (SHA-256 UNCHANGED)",
-          "tool_output_o200k": 31,
-          "wire_input_o200k": 10571,
+          "tool_output_o200k": 28,
+          "wire_input_o200k": 12163,
           "chars": 92
         },
         {
           "turn": 4,
           "label": "T4: v2.3-style --json-query targets-manifest.json",
           "tool_output_o200k": 183,
-          "wire_input_o200k": 10754,
+          "wire_input_o200k": 12346,
           "chars": 506
         }
       ],
-      "total_tool_output_o200k": 6174,
-      "cumulative_wire_input_o200k": 37749
+      "total_tool_output_o200k": 7766,
+      "cumulative_wire_input_o200k": 42420
     },
     "cx_read_v24_4turn": {
       "turn_count": 4,
@@ -121,34 +121,34 @@
         {
           "turn": 1,
           "label": "T1: cx-read v2.5 --context (noise-filtered, true budget 1600)",
-          "tool_output_o200k": 1198,
-          "wire_input_o200k": 5778,
-          "chars": 3875
+          "tool_output_o200k": 1078,
+          "wire_input_o200k": 5658,
+          "chars": 3414
         },
         {
           "turn": 2,
           "label": "T2: cx-read v2.5 --symbol (AST cache SHA-256)",
-          "tool_output_o200k": 3400,
-          "wire_input_o200k": 9178,
-          "chars": 9724
+          "tool_output_o200k": 4147,
+          "wire_input_o200k": 9805,
+          "chars": 11867
         },
         {
           "turn": 3,
           "label": "T3: cx-read v2.5 re-read --symbol (SHA-256 UNCHANGED receipt)",
-          "tool_output_o200k": 61,
-          "wire_input_o200k": 9239,
-          "chars": 195
+          "tool_output_o200k": 55,
+          "wire_input_o200k": 9860,
+          "chars": 196
         },
         {
           "turn": 4,
           "label": "T4: cx-read v2.5 --json-query (V8 native fast-path)",
           "tool_output_o200k": 183,
-          "wire_input_o200k": 9422,
+          "wire_input_o200k": 10043,
           "chars": 506
         }
       ],
-      "total_tool_output_o200k": 4842,
-      "cumulative_wire_input_o200k": 33617
+      "total_tool_output_o200k": 5463,
+      "cumulative_wire_input_o200k": 35366
     },
     "cx_read_v24_v8_batched_2turn": {
       "turn_count": 2,
@@ -156,37 +156,42 @@
         {
           "turn": 1,
           "label": "T1 (V8 Promise.all batch): context + symbol + json-query",
-          "tool_output_o200k": 4782,
-          "wire_input_o200k": 9362,
-          "chars": 14109
+          "tool_output_o200k": 5408,
+          "wire_input_o200k": 9988,
+          "chars": 15791
         },
         {
           "turn": 2,
           "label": "T2 (dedup check): --symbol + --json-query SHA-256 UNCHANGED",
-          "tool_output_o200k": 87,
-          "wire_input_o200k": 9449,
-          "chars": 279
+          "tool_output_o200k": 83,
+          "wire_input_o200k": 10071,
+          "chars": 280
         }
       ],
-      "total_tool_output_o200k": 4869,
-      "cumulative_wire_input_o200k": 18811
+      "total_tool_output_o200k": 5491,
+      "cumulative_wire_input_o200k": 20059
     }
   },
   "savings": {
-    "tool_output_v24_vs_raw_pct": 90.19,
-    "tool_output_v24_vs_v22_pct": 66.77,
-    "tool_output_v24_vs_v23_numbered_pct": 21.57,
-    "tool_output_v24_vs_v23_historical_pct": 33.79,
-    "cumulative_wire_v24_4turn_vs_raw_pct": 80.71,
-    "cumulative_wire_v24_4turn_vs_v23_historical_pct": 17.38,
-    "cumulative_wire_v24_v8_2turn_vs_raw_pct": 89.21,
-    "cumulative_wire_v24_v8_2turn_vs_v23_historical_pct": 53.77,
-    "cumulative_wire_v24_v8_2turn_vs_v24_4turn_pct": 44.04,
-    "turn3_reread_dedup_saved_tokens": 4595,
-    "v25_json_repeat_receipt_tokens": 26,
-    "v25_guard_large_code_raw_tokens": 31411,
-    "v25_guard_large_code_rewritten_tokens": 3021,
-    "v25_guard_large_code_saved_pct": 90.38
+    "tool_output_v24_vs_raw_pct": 89.78,
+    "tool_output_v24_vs_v22_pct": 69.8,
+    "tool_output_v24_vs_v23_numbered_pct": 29.65,
+    "tool_output_v24_vs_v23_historical_pct": 25.3,
+    "cumulative_wire_v24_4turn_vs_raw_pct": 80.87,
+    "cumulative_wire_v24_4turn_vs_v23_historical_pct": 13.08,
+    "cumulative_wire_v24_v8_2turn_vs_raw_pct": 89.15,
+    "cumulative_wire_v24_v8_2turn_vs_v23_historical_pct": 50.7,
+    "cumulative_wire_v24_v8_2turn_vs_v24_4turn_pct": 43.28,
+    "turn3_reread_dedup_saved_tokens": 6304,
+    "v25_json_repeat_receipt_tokens": 28,
+    "v25_guard_large_code_raw_tokens": 32087,
+    "v25_guard_large_code_rewritten_tokens": 3163,
+    "v25_guard_large_code_saved_pct": 90.14,
+    "v26_guard_assertions": {
+      "multiline_var_rewritten": true,
+      "rg_caret_dump_rewritten": true,
+      "readalltext_rewritten": true
+    }
   },
   "leantoken_episode_audit": {
     "schema_version": 1,
@@ -198,7 +203,7 @@
       "input_schema_version": 2
     },
     "source": {
-      "input_blake3": "75bd0fe673bb74fb52e1476977a3229f4a291757390199837c8905a2a6a69c67",
+      "input_blake3": "96e85cdf9842529e37a82cb4d1e98fbb74d9ad68bb15a44257e1a58695d1f2c4",
       "artifact_bindings": [
         {
           "kind": "trace_content",
@@ -235,7 +240,7 @@
         "coverage": "complete"
       },
       "provider_input_tokens": {
-        "value": 33617,
+        "value": 35366,
         "coverage": "complete"
       },
       "mcp_result_bytes": {
@@ -243,7 +248,7 @@
         "coverage": "unavailable"
       },
       "mcp_source_tokens": {
-        "value": 1198,
+        "value": 1078,
         "coverage": "complete"
       },
       "tool_output_tokens": {
@@ -251,7 +256,7 @@
         "coverage": "unavailable"
       },
       "mcp_wire_tokens": {
-        "value": 4842,
+        "value": 5463,
         "coverage": "complete"
       },
       "duplicated_result_tokens": {

@@ -15,17 +15,18 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Instancia isolada GPT-6.3-Astra (xhigh / Extra Alto) com >90% reducao de tokens, suite UX/UI/Frontend zero-MCP, Eco-RAM (-1.48 GiB) e cota 1x")]
 [assembly: AssemblyCompany("REACODEX Local Tools")]
 [assembly: AssemblyProduct("REACODEX Personalized Launcher — Astra 6.3 Extra-Alto UX/UI Edition (gpt.exe)")]
-[assembly: AssemblyVersion("2.5.0.0")]
-[assembly: AssemblyFileVersion("2.5.0.0")]
+[assembly: AssemblyVersion("2.6.0.0")]
+[assembly: AssemblyFileVersion("2.6.0.0")]
 
 namespace GptMultiLauncher
 {
     internal static class Program
     {
-        private const string CurrentVersionNumber = "2.5.0.0";
-        private const string LauncherVersionStamp = "gpt-launcher-version: 2.5.0.0";
+        private const string CurrentVersionNumber = "2.6.0.0";
+        private const string LauncherVersionStamp = "gpt-launcher-version: 2.6.0.0";
         private const string DefaultModelSlug = "gpt-6.3-astra";
         private const string DefaultReasoningEffort = "xhigh";
+        private const string UniversalCompactPromptToml = "\"Preserve obrigatoriamente: (1) objetivo exato e restricoes; (2) mapa de arquivos ja lidos/editados com faixas de linhas, simbolos e invariantes (proibido reler); (3) chaves ativas em store() na RAM V8; (4) estado de build/testes/deploy/SSH/portas e decisoes UX/WCAG/arquitetura validadas; (5) proximo passo. Omita logs brutos, diffs longos e base64.\"";
 
         private static readonly string[] DisabledSystemSkillNames = new string[]
         {
@@ -308,8 +309,8 @@ namespace GptMultiLauncher
             {
                 string helpText =
                     "Uso: gpt.exe [opcoes] [argumentos extras]\r\n\r\n" +
-                    "Edicao Personalizada REACODEX v2.5 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend + LeanToken Zero-MCP AST-Cache/V8-FastPath (>90% reducao de tokens, boot zero-wait):\r\n" +
-                    "  (sem argumentos)       Abre instancia isolada (perfil: conta2, modelo: gpt-6.3-astra, effort: xhigh / Extra alto, compact 48k/80%, tool 6000, cota 1x, Eco-RAM)\r\n" +
+                    "Edicao Personalizada REACODEX v2.6 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend + Anti-Polling/Anti-Bypass/Sentinel-45s (>90% reducao de tokens, boot zero-wait):\r\n" +
+                    "  (sem argumentos)       Abre instancia isolada (perfil: conta2, modelo: gpt-6.3-astra, effort: xhigh / Extra alto, compact 48k/80%, tool 4500, cota 1x, Eco-RAM)\r\n" +
                     "  <numero>               Atalho rapido de perfil isolado (ex.: 'gpt 3' -> conta3; Conta 1 jamais e tocada)\r\n" +
                     "  -p, --profile <nome>   Define o nome do perfil isolado (ex.: ux, trabalho, conta3)\r\n" +
                     "  --xhigh                Raciocinio Extra Alto (padrao desta edicao) com Chain-of-Draft V8 e 0 MCP bloat\r\n" +
@@ -327,7 +328,7 @@ namespace GptMultiLauncher
                     "  --fast-priority        Permite service_tier=\"priority\" (atencao: queima 2x a cota Plus/Pro!)\r\n" +
                     "  --no-sentinel          Desativa sentinela pos-boot desacoplada contra re-inflacao do Electron\r\n" +
                     "  --dry-run, --info      Provisiona/reconcilia o perfil e imprime diagnostico completo sem abrir UI\r\n";
-                EmitMessage(helpText, "REACODEX GPT Launcher v2.5 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.IsOutputRedirected || Console.OpenStandardOutput() != Stream.Null);
+                EmitMessage(helpText, "REACODEX GPT Launcher v2.6 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.IsOutputRedirected || Console.OpenStandardOutput() != Stream.Null);
                 return 0;
             }
 
@@ -338,7 +339,7 @@ namespace GptMultiLauncher
                 {
                     string msg = "Nao foi possivel localizar o executavel do ChatGPT Desktop (OpenAI.Codex).\r\n" +
                                  "Verifique se o aplicativo ChatGPT/Codex da Microsoft Store esta instalado.";
-                    EmitMessage(msg, "Erro - gpt.exe v2.5", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
+                    EmitMessage(msg, "Erro - gpt.exe v2.6", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
                     return 2;
                 }
 
@@ -517,9 +518,9 @@ namespace GptMultiLauncher
                     Console.WriteLine("ECO_RAM_MODE=" + (!keepHotRam ? "1 (-1.85 GiB Private / -1.48 GiB WS)" : "0 (keep-hot)"));
                     int dryCompactLim = enableUiPlugins ? 96000 : 48000;
                     int dryCompactPct = (enableUiPlugins || litePreset) ? 75 : 80;
-                    int dryToolLim = litePreset ? 4500 : 6000;
+                    int dryToolLim = enableUiPlugins ? 6000 : (litePreset ? 4000 : 4500);
                     Console.WriteLine("PROMPT_CACHE_SCOPE=body_after_prefix (" + dryCompactLim + " toks, async_compaction " + dryCompactPct + "%, tool_limit=" + dryToolLim + ")");
-                    Console.WriteLine("UX_UI_FRONTEND_SUITE=cx-ui.js v2.5 (compact JSON -37.3%, WCAG 2.2 AA + 390x844/1440x900) | cx-read.js v2.5 (AST-Cache SHA-256 + V8 JSON Fast-Path + --symbol + Delta-Read) | cx-slim.js v2.5 | codex_token_guard.js v2.5 (anti-dump >18KiB) | view_image=true");
+                    Console.WriteLine("UX_UI_FRONTEND_SUITE=cx-ui.js v2.6 (compact JSON -37.3%, WCAG 2.2 AA + 390x844/1440x900) | cx-read.js v2.6 (AST-Cache SHA-256 + V8 JSON Fast-Path + --symbol + Delta-Read) | cx-slim.js v2.6 | codex_token_guard.js v2.6 (multiline + $var + rg-dump + ReadAllText + anti-dump >18KiB) | view_image=true");
                     Console.WriteLine("NODE_COMPILE_CACHE=" + nodeCacheDir);
                     Console.WriteLine("TARGET_EXE=" + targetExe);
                     Console.WriteLine("CODEX_CLI_EXE=" + (codexCliExe ?? ""));
@@ -529,7 +530,7 @@ namespace GptMultiLauncher
                     Console.WriteLine("MODEL_INSTRUCTIONS_FILE=" + Path.Combine(codexHome, "model_instructions.md"));
                     Console.WriteLine("ECONOMY_DISABLE_BUNDLED_UI_PLUGINS=" + (!enableUiPlugins ? "1" : "0"));
                     Console.WriteLine("BLOCK_PRIORITY_2X_TIER=" + (!allowPriority2x ? "1" : "0"));
-                    Console.WriteLine("SENTINEL_ENABLED=" + (!noSentinel ? "1 (detached-fsw)" : "0"));
+                    Console.WriteLine("SENTINEL_ENABLED=" + (!noSentinel ? "1 (detached-fsw-45s)" : "0"));
                     Console.WriteLine("ARGS=" + fullArgs);
                     return 0;
                 }
@@ -590,7 +591,7 @@ namespace GptMultiLauncher
             catch (Exception ex)
             {
                 EmitMessage("Falha ao iniciar instancia isolada do ChatGPT/Codex:\r\n" + ex.Message,
-                    "Erro - gpt.exe v2.5", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
+                    "Erro - gpt.exe v2.6", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
                 return 1;
             }
         }
@@ -1165,6 +1166,15 @@ namespace GptMultiLauncher
                     }
                 }
 
+                if (!enableUiPlugins)
+                {
+                    string cfgTxt = File.ReadAllText(configPath, Encoding.UTF8);
+                    if (cfgTxt.IndexOf("[mcp_servers.", StringComparison.Ordinal) >= 0)
+                    {
+                        return null;
+                    }
+                }
+
                 var cfgInfo = new FileInfo(configPath);
                 var hkInfo = new FileInfo(hooksPath);
                 string gsSig = "missing";
@@ -1251,20 +1261,54 @@ namespace GptMultiLauncher
                 {
                     return;
                 }
+                DateTime deadline = DateTime.UtcNow.AddSeconds(45);
                 using (var watcher = new FileSystemWatcher(codexHome, "config.toml"))
                 {
                     watcher.NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size;
                     watcher.EnableRaisingEvents = true;
-                    WaitForChangedResult res = watcher.WaitForChanged(WatcherChangeTypes.Changed | WatcherChangeTypes.Created, 10000);
-                    if (!res.TimedOut)
+                    while (DateTime.UtcNow < deadline)
                     {
-                        Thread.Sleep(300);
+                        int remainingMs = (int)(deadline - DateTime.UtcNow).TotalMilliseconds;
+                        if (remainingMs <= 250)
+                        {
+                            break;
+                        }
+                        WaitForChangedResult res = watcher.WaitForChanged(WatcherChangeTypes.Changed | WatcherChangeTypes.Created | WatcherChangeTypes.Renamed, remainingMs);
+                        if (res.TimedOut)
+                        {
+                            break;
+                        }
+                        Thread.Sleep(350);
+                        watcher.EnableRaisingEvents = false;
+                        try
+                        {
+                            ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, litePreset, false, chosenModel, chosenEffort);
+                            OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
+                            string fp = ComputeBootFingerprint(codexHome, chosenModel, chosenEffort, false, allowPriority2x, litePreset);
+                            if (!string.IsNullOrEmpty(fp))
+                            {
+                                try { File.WriteAllText(Path.Combine(codexHome, ".gpt-boot-fingerprint"), fp + "\r\n", new UTF8Encoding(false)); } catch { }
+                            }
+                        }
+                        finally
+                        {
+                            watcher.EnableRaisingEvents = true;
+                        }
+                    }
+                }
+
+                string cfgPath = Path.Combine(codexHome, "config.toml");
+                if (File.Exists(cfgPath))
+                {
+                    string finalTxt = File.ReadAllText(cfgPath, Encoding.UTF8);
+                    if (finalTxt.IndexOf("[mcp_servers.", StringComparison.Ordinal) >= 0)
+                    {
                         ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, litePreset, false, chosenModel, chosenEffort);
                         OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
-                        string fp = ComputeBootFingerprint(codexHome, chosenModel, chosenEffort, false, allowPriority2x, litePreset);
-                        if (!string.IsNullOrEmpty(fp))
+                        string fpFinal = ComputeBootFingerprint(codexHome, chosenModel, chosenEffort, false, allowPriority2x, litePreset);
+                        if (!string.IsNullOrEmpty(fpFinal))
                         {
-                            try { File.WriteAllText(Path.Combine(codexHome, ".gpt-boot-fingerprint"), fp + "\r\n", new UTF8Encoding(false)); } catch { }
+                            try { File.WriteAllText(Path.Combine(codexHome, ".gpt-boot-fingerprint"), fpFinal + "\r\n", new UTF8Encoding(false)); } catch { }
                         }
                     }
                 }
@@ -1535,7 +1579,7 @@ namespace GptMultiLauncher
             string escapedInstr = instrPath.Replace("'", "''");
             string effectiveModel = string.IsNullOrWhiteSpace(chosenModel) ? DefaultModelSlug : chosenModel.Trim();
             string effectiveEffort = NormalizeReasoningEffort(chosenEffort);
-            int targetToolLimit = litePreset ? 4500 : 6000;
+            int targetToolLimit = enableUiPlugins ? 6000 : (litePreset ? 4000 : 4500);
             int targetCompactLimit = enableUiPlugins ? 96000 : 48000;
             int targetCompactPct = (enableUiPlugins || litePreset) ? 75 : 80;
             string prewarmLiteral = litePreset ? "false" : "true";
@@ -1566,9 +1610,9 @@ namespace GptMultiLauncher
             UpsertTopLevelTomlKey(ref existing, "tool_output_token_limit", targetToolLimit.ToString(), true);
             UpsertTopLevelTomlKey(ref existing, "model_auto_compact_token_limit", targetCompactLimit.ToString(), true);
             UpsertTopLevelTomlKey(ref existing, "model_auto_compact_token_limit_scope", "\"body_after_prefix\"", true);
-            UpsertTopLevelTomlKey(ref existing, "compact_prompt", "\"Preserve apenas: objetivo UX/UI/Frontend, design tokens/componentes/CSS alterados, auditoria responsiva/WCAG/CRO resolvida, pendencias e proximo passo. Omita logs brutos.\"", false);
-            UpsertTopLevelTomlKey(ref existing, "project_doc_max_bytes", "8000", true);
-            UpsertTopLevelTomlKey(ref existing, "project_doc_fallback_filenames", "[\"GEMINI.md\"]", false);
+            UpsertTopLevelTomlKey(ref existing, "compact_prompt", UniversalCompactPromptToml, true);
+            UpsertTopLevelTomlKey(ref existing, "project_doc_max_bytes", "5600", true);
+            UpsertTopLevelTomlKey(ref existing, "project_doc_fallback_filenames", "[\"CLAUDE.md\"]", true);
 
             if (!allowPriority2x)
             {
@@ -1923,11 +1967,11 @@ namespace GptMultiLauncher
         {
             string effectiveModel = string.IsNullOrWhiteSpace(chosenModel) ? DefaultModelSlug : chosenModel.Trim();
             string effectiveEffort = NormalizeReasoningEffort(chosenEffort);
-            int targetToolLimit = litePreset ? 4500 : 6000;
+            int targetToolLimit = litePreset ? 4000 : 4500;
             int targetCompactPct = litePreset ? 75 : 80;
             string prewarmLiteral = litePreset ? "false" : "true";
             var sb = new StringBuilder();
-            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.5.0.0 (" + LauncherVersionStamp + ")");
+            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.6.0.0 (" + LauncherVersionStamp + ")");
             sb.AppendLine("model = \"" + effectiveModel + "\"");
             sb.AppendLine("model_reasoning_effort = \"" + effectiveEffort + "\"");
             sb.AppendLine("plan_mode_reasoning_effort = \"" + effectiveEffort + "\"");
@@ -1955,9 +1999,9 @@ namespace GptMultiLauncher
             sb.AppendLine("tool_output_token_limit = " + targetToolLimit);
             sb.AppendLine("model_auto_compact_token_limit = 48000");
             sb.AppendLine("model_auto_compact_token_limit_scope = \"body_after_prefix\"");
-            sb.AppendLine("compact_prompt = \"Preserve apenas: objetivo UX/UI/Frontend, design tokens/componentes/CSS alterados, auditoria responsiva/WCAG/CRO resolvida, pendencias e proximo passo. Omita logs brutos.\"");
-            sb.AppendLine("project_doc_max_bytes = 8000");
-            sb.AppendLine("project_doc_fallback_filenames = [\"GEMINI.md\"]");
+            sb.AppendLine("compact_prompt = " + UniversalCompactPromptToml);
+            sb.AppendLine("project_doc_max_bytes = 5600");
+            sb.AppendLine("project_doc_fallback_filenames = [\"CLAUDE.md\"]");
             sb.AppendLine();
             sb.AppendLine("[analytics]");
             sb.AppendLine("enabled = false");
@@ -2151,21 +2195,21 @@ namespace GptMultiLauncher
 
             CleanupExpiredReadReceipts(codexHome);
 
-            // 1. model_instructions.md v2.4 (slim ~660 toks): Velocidade + Profundidade xhigh + Anti-wait-loop + LeanToken Zero-MCP Delta/Symbol + Cap rigido 4500t
+            // 1. model_instructions.md v2.6 (slim <=780 toks): Velocidade + Profundidade xhigh + Anti-Polling/Anti-Bypass/Anti-RAM-Slicing/Anti-Screenshot-Flood + Cap 4500t
             string instrPath = Path.Combine(codexHome, "model_instructions.md");
             if (NeedsManagedUpdate(instrPath))
             {
                 string instrContent =
                     "<!-- " + LauncherVersionStamp + " -->\n" +
-                    "Codex (GPT-6.3-Astra Extra-Alto) — Arquiteto UX/UI, Design Systems e Engenheiro Frontend Reativo (Windows/PowerShell).\n" +
-                    "- PT-BR direto: decisões profundas, validação responsiva/WCAG e limitações. Zero preâmbulo ou dump de logs.\n" +
-                    "- Velocidade + Profundidade + Economia V8 (`functions.exec`, `<=2–3` turnos, `store`/`load` em RAM a 0 toks):\n" +
-                    "  1. **PROIBIDO** chamar `yield_control()` (gera loops `wait` de 45k toks!) e **PROIBIDO** `// @exec: max_output_tokens > 4500` ou `exec_command.max_output_tokens > 4500`. Filtre/sintetize em JS na RAM V8 e emita via `text()` só o essencial (`<=3500` toks). Use `// @exec: {\"yield_time_ms\":120000,\"max_output_tokens\":4500}` em builds/Playwright.\n" +
-                    "  2. **Agrupe I/O em 1 célula V8 (`Promise.all([...])`):** use `rg -n` e `node \"" + readJsPath + "\" --context \"<tarefa>\" --budget 1600|--symbol <fn1,fn2> <arq>|--ast-outline <arq>|--json-query <arq.json>|--tokens|--css-for <Comp> <css>|<arq>` (`--ux-scan`). Leituras repetidas/sobrepostas deduplicam automaticamente via SHA-256; proibido fatiar com `Get-Content | Select-Object -Skip/-First`.\n" +
-                    "  3. **Edição rápida e profunda:** concentre `xhigh` em causa raiz, invariantes, acessibilidade e bordas; mantenha células `exec` enxutas (`<150` linhas) usando diffs cirúrgicos `await tools.apply_patch(...)` (nunca gere scripts monolíticos de 400+ linhas reescrevendo arquivos inteiros).\n" +
-                    "  4. **Verificação (`login:false`, `yield_time_ms:120000`):** rode `--ux-scan`, build/test via `cx-slim` e auditoria visual em paralelo.\n" +
-                    "- UX/UI & Frontend: 1 CTA primário/dobra, ritmo `4px/8px`; WCAG 2.2 AA (`>=4.5:1` texto, `>=3:1` UI, alvos `>=44px` CTAs / `>=24px` piso, `390x844` + `1440x900` sem overflow, `:focus-visible`, `prefers-reduced-motion`); reuse tokens (`--*`/Tailwind/DTCG) com estados `default/hover/focus-visible/active/disabled/loading/empty/error`.\n" +
-                    "- Visual (0 MCP): `node \"" + uiJsPath + "\" <url>` (`--dark`/`--tablet`/`--click`/`--hover`/`--focus`) + `tools.view_image({path,detail:\"high\"})`.\n" +
+                    "Codex (GPT-6.3-Astra Extra-Alto) — Full-Stack, UX/UI, Design Systems e Frontend Reativo (Windows/PowerShell).\n" +
+                    "- PT-BR direto: causa raiz, decisões profundas, validação técnica/WCAG e limitações. Zero preâmbulo ou dump de logs.\n" +
+                    "- Economia V8 (`functions.exec`, `<=2–3` turnos, `store`/`load` em RAM a 0 toks):\n" +
+                    "  1. **PROIBIDO polling/overshoot:** nunca chame `yield_control()`, `wait({max_tokens>4500})`, `tools.write_stdin({chars:\"\"})` em loop, nem `max_output_tokens > 4500` (`@exec` ou `exec_command`). Use `// @exec: {\"yield_time_ms\":120000,\"max_output_tokens\":4500}` e filtre em JS na RAM emitindo `<=3500` toks via `text()`.\n" +
+                    "  2. **Leitura em lote (`Promise.all`):** use `rg -n` e `node \"" + readJsPath + "\" --context \"<tarefa>\" --budget 1600|--symbol <f1,f2> <arq>|--ast-outline|--json-query|--tokens|--css-for <Comp> <css>|<arq>` (`--ux-scan`). **PROIBIDO** `rg -n '^' <arq>`, `Get-Content -Raw`/`.ReadAllText`/`readFileSync` em código/JSON `>18KB`, e micro-turnos `text(load(...).slice(...))` (filtre na RAM ou use `--symbol`). Deduplicação SHA-256 ativa.\n" +
+                    "  3. **Edição cirúrgica:** `xhigh` em causa raiz/contratos/bordas; células `<150` linhas com `await tools.apply_patch(...)` (nunca reescreva arquivos inteiros).\n" +
+                    "  4. **Verificação (`login:false`, `yield_time_ms:120000`):** rode `--ux-scan`, build/test via `cx-slim` e checagens em paralelo.\n" +
+                    "- UX/UI: 1 CTA primário/dobra, ritmo `4/8px`; WCAG 2.2 AA (`>=4.5:1` texto, `>=3:1` UI, alvos `>=44px` CTAs/`>=24px` piso, `390x844`+`1440x900` sem overflow, `:focus-visible`, `prefers-reduced-motion`); reuse tokens (`--*`/Tailwind/DTCG) com estados completos.\n" +
+                    "- Visual (0 MCP): rode `node \"" + uiJsPath + "\" <url>` (`--dark`/`--tablet`/`--click`/`--hover`/`--focus`) PRIMEIRO para JSON DOM/WCAG; máx **2** `image()`/`tools.view_image({path,detail:\"high\"})` por validação e máx **2** rodadas visuais por pedido.\n" +
                     "- Memória CLI (0 MCP): `" + aiMemExe + "` (`search|recent|read-page|write-page|call`).\n";
                 File.WriteAllText(instrPath, instrContent, utf8NoBom);
             }
@@ -2266,7 +2310,7 @@ namespace GptMultiLauncher
                     "            \"type\": \"command\",\n" +
                     "            \"command\": \"node \\\"" + escapedGuard + "\\\"\",\n" +
                     "            \"timeout\": 5,\n" +
-                    "            \"statusMessage\": \"UX/UI/Frontend anti-slicing & token guardrail v2.5 (" + LauncherVersionStamp + ")\"\n" +
+                    "            \"statusMessage\": \"UX/UI/Frontend anti-slicing, anti-bypass & token guardrail v2.6 (" + LauncherVersionStamp + ")\"\n" +
                     "          }\n" +
                     "        ]\n" +
                     "      }\n" +
@@ -2303,9 +2347,12 @@ namespace GptMultiLauncher
                     "check_for_update_on_startup = false\r\n" +
                     "suppress_unstable_features_warning = true\r\n" +
                     "notify = []\r\n" +
-                    "tool_output_token_limit = 6000\r\n" +
+                    "tool_output_token_limit = 4500\r\n" +
                     "model_auto_compact_token_limit = 48000\r\n" +
-                    "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n\r\n" +
+                    "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n" +
+                    "compact_prompt = " + UniversalCompactPromptToml + "\r\n" +
+                    "project_doc_max_bytes = 5600\r\n" +
+                    "project_doc_fallback_filenames = [\"CLAUDE.md\"]\r\n\r\n" +
                     "[tools.experimental_request_user_input]\r\n" +
                     "enabled = false\r\n\r\n" +
                     "[agents]\r\n" +
@@ -2359,9 +2406,12 @@ namespace GptMultiLauncher
                     "include_collaboration_mode_instructions = false\r\n" +
                     "include_environment_context = false\r\n" +
                     "include_environment_context_time = false\r\n" +
-                    "tool_output_token_limit = 4500\r\n" +
+                    "tool_output_token_limit = 4000\r\n" +
                     "model_auto_compact_token_limit = 48000\r\n" +
                     "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n" +
+                    "compact_prompt = " + UniversalCompactPromptToml + "\r\n" +
+                    "project_doc_max_bytes = 5600\r\n" +
+                    "project_doc_fallback_filenames = [\"CLAUDE.md\"]\r\n" +
                     "allow_login_shell = false\r\n" +
                     "check_for_update_on_startup = false\r\n" +
                     "suppress_unstable_features_warning = true\r\n" +
@@ -2419,9 +2469,12 @@ namespace GptMultiLauncher
                     "include_collaboration_mode_instructions = false\r\n" +
                     "include_environment_context = false\r\n" +
                     "include_environment_context_time = false\r\n" +
-                    "tool_output_token_limit = 6000\r\n" +
+                    "tool_output_token_limit = 4500\r\n" +
                     "model_auto_compact_token_limit = 48000\r\n" +
                     "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n" +
+                    "compact_prompt = " + UniversalCompactPromptToml + "\r\n" +
+                    "project_doc_max_bytes = 5600\r\n" +
+                    "project_doc_fallback_filenames = [\"CLAUDE.md\"]\r\n" +
                     "allow_login_shell = false\r\n" +
                     "check_for_update_on_startup = false\r\n" +
                     "suppress_unstable_features_warning = true\r\n" +
@@ -2485,6 +2538,9 @@ namespace GptMultiLauncher
                 deepSb.AppendLine("tool_output_token_limit = 6000");
                 deepSb.AppendLine("model_auto_compact_token_limit = 96000");
                 deepSb.AppendLine("model_auto_compact_token_limit_scope = \"body_after_prefix\"");
+                deepSb.AppendLine("compact_prompt = " + UniversalCompactPromptToml);
+                deepSb.AppendLine("project_doc_max_bytes = 5600");
+                deepSb.AppendLine("project_doc_fallback_filenames = [\"CLAUDE.md\"]");
                 deepSb.AppendLine();
                 deepSb.AppendLine("[agents]");
                 deepSb.AppendLine("enabled = true");

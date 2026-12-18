@@ -1,7 +1,7 @@
-# Integração do Ecossistema `morluto` no REACODEX (`v2.3.0.0` → `v2.5.0.0`)
+# Integração do Ecossistema `morluto` no REACODEX (`v2.3.0.0` → `v2.6.0.0`)
 
 > [!NOTE]
-> **Protocolo Forense (`/rea-orchestrator` `E0`, `0` tokens pagos, Conta 1 `100%` intocada):** Integração ponta a ponta das 7 frentes do ecossistema [morluto](https://github.com/morluto) (`leantoken`, `rea`, `smokinggun`, `flameox`, `gitcontribute`, `internalcot` e `awesome-reverse-engineering`) sobre o **REACODEX**, separada em **Camada 1 (Runtime Zero-MCP `gpt.exe v2.5.0.0`)** e **Camada 2 (Bancada Forense & Pesquisa Offline)**. Para o relatório completo dos `7/7` scripts, gargalos *cold* vs *warm* e evolução `v2.4` → `v2.5`, consulte [15-relatorio-gargalos-benchmarks-gpt-v2-5.md](./15-relatorio-gargalos-benchmarks-gpt-v2-5.md).
+> **Protocolo Forense (`/rea-orchestrator` `E0`, `0` tokens pagos, Conta 1 `100%` intocada):** Integração ponta a ponta das 7 frentes do ecossistema [morluto](https://github.com/morluto) (`leantoken`, `rea`, `smokinggun`, `flameox`, `gitcontribute`, `internalcot` e `awesome-reverse-engineering`) sobre o **REACODEX**, separada em **Camada 1 (Runtime Zero-MCP `gpt.exe v2.6.0.0`)** e **Camada 2 (Bancada Forense & Pesquisa Offline)**. Para os relatórios de evolução `v2.4` → `v2.5` e a auditoria forense das `19` threads reais (`v2.6`), consulte [15-relatorio-gargalos-benchmarks-gpt-v2-5.md](./15-relatorio-gargalos-benchmarks-gpt-v2-5.md) e [16-auditoria-forense-19-threads-e-gpt-v2-6.md](./16-auditoria-forense-19-threads-e-gpt-v2-6.md).
 
 ---
 

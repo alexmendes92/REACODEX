@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.5.0.0
+// gpt-launcher-version: 2.6.0.0
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -29,33 +29,84 @@ function wrapSlim(cmd, maxLines) {
   return `node "${SLIM_JS}" --max-lines ${maxLines} --b64 ${b64}`;
 }
 
-function splitTopLevelSemicolons(s) {
-  const parts = [];
-  let cur = "", q = null;
+function splitTopLevelStatements(s) {
+  // Divide em ';' e quebras de linha no nivel raiz, respeitando aspas, here-strings @'...'@/@"..."@, () e {}
+  const items = [];
+  let cur = "", q = null, hereEnd = null, braceDepth = 0, parenDepth = 0;
   for (let i = 0; i < s.length; i++) {
     const ch = s[i];
+    if (hereEnd) {
+      cur += ch;
+      if (ch === "\n" || i === s.length - 1) {
+        const tail = cur.replace(/\r?\n$/, "");
+        const lastLine = tail.slice(tail.lastIndexOf("\n") + 1);
+        if (lastLine === hereEnd) hereEnd = null;
+      }
+      continue;
+    }
     if (q) {
       cur += ch;
       if (ch === q && (q === "'" || s[i - 1] !== "`")) q = null;
-    } else if (ch === "'" || ch === "\"") {
+      continue;
+    }
+    if ((ch === "@" && (s[i + 1] === "'" || s[i + 1] === "\"")) && (s[i + 2] === "\n" || (s[i + 2] === "\r" && s[i + 3] === "\n"))) {
+      hereEnd = s[i + 1] + "@";
+      cur += ch;
+      continue;
+    }
+    if (ch === "'" || ch === "\"") {
       q = ch;
       cur += ch;
-    } else if (ch === ";") {
-      parts.push(cur);
-      cur = "";
-    } else {
-      cur += ch;
+      continue;
     }
+    if (ch === "{") { braceDepth++; cur += ch; continue; }
+    if (ch === "}") { braceDepth = Math.max(0, braceDepth - 1); cur += ch; continue; }
+    if (ch === "(") { parenDepth++; cur += ch; continue; }
+    if (ch === ")") { parenDepth = Math.max(0, parenDepth - 1); cur += ch; continue; }
+
+    if (braceDepth === 0 && parenDepth === 0 && (ch === ";" || ch === "\n")) {
+      const sep = ch === ";" ? "; " : "\n";
+      items.push({ text: cur.replace(/\r$/, ""), sep });
+      cur = "";
+      continue;
+    }
+    cur += ch;
   }
-  if (cur.length > 0) parts.push(cur);
-  return parts;
+  if (cur.length > 0) items.push({ text: cur.replace(/\r$/, ""), sep: "" });
+  return items;
 }
 
-function extractSetLocation(seg, baseCwd) {
+function extractSetLocation(seg, baseCwd, varMap) {
   const m = seg.trim().match(/^(?:Set-Location|sl|cd)\s+(?:-(?:LiteralPath|Path)\s+)?['"]?([^'"|;\r\n]+?)['"]?\s*$/i);
   if (!m) return null;
-  const target = m[1].trim();
-  return path.isAbsolute(target) ? target : path.resolve(baseCwd || process.cwd(), target);
+  return resolveCandidatePath(m[1].trim(), baseCwd, varMap);
+}
+
+function extractSimpleVarAssign(seg, varMap) {
+  const m = seg.trim().match(/^\$([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:'([^'\r\n]*)'|"([^"\r\n]*)")\s*$/);
+  if (!m) return false;
+  const name = m[1].toLowerCase();
+  if (name === "erroractionpreference" || name === "progresspreference") return false;
+  let val = m[2] !== undefined ? m[2] : m[3];
+  if (m[3] !== undefined && varMap) {
+    val = val.replace(/\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))/g, (full, b1, b2) => {
+      const k = (b1 || b2).toLowerCase();
+      return Object.prototype.hasOwnProperty.call(varMap, k) ? varMap[k] : full;
+    });
+  }
+  if (varMap) varMap[name] = val;
+  return true;
+}
+
+function resolveCandidatePath(rawPath, cwd, varMap) {
+  let p = String(rawPath || "").trim();
+  if (varMap && p.includes("$")) {
+    p = p.replace(/\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))/g, (full, b1, b2) => {
+      const k = (b1 || b2).toLowerCase();
+      return Object.prototype.hasOwnProperty.call(varMap, k) ? varMap[k] : full;
+    });
+  }
+  return path.isAbsolute(p) ? p : path.resolve(cwd || process.cwd(), p);
 }
 
 function countLinesFast(buf) {
@@ -68,13 +119,13 @@ function countLinesFast(buf) {
   return lines;
 }
 
-function inspectSingleCommand(cmd, cwd) {
+function inspectSingleCommand(cmd, cwd, varMap) {
   if (!cmd || cmd.includes("cx-slim") || cmd.includes("cx-read") || cmd.includes("cx-ui")) return null;
+  // Nao reescreve blocos de controle complexos ({ ... }) nem comentarios
+  if (cmd.startsWith("#") || /[{}]/.test(cmd)) return null;
 
   // 2. Anti-Fatiamento inteligente sem perda de offset (TSX/JSX/Vue/Svelte/Astro/CSS/HTML/JSON/MD/CS/PY):
-  //    - Se arquivo <= 494 linhas: entrega arquivo completo numerado em 1 turno.
-  //    - Se arquivo > 494 linhas: preserva offset (-Skip S / [A..B]) e expande janela p/ >=240 linhas com cx-read.js arq:ini-fim.
-  const extPat = "(?:tsx|ts|jsx|js|mjs|cjs|css|scss|less|html|vue|svelte|astro|svg|json|md|mdx|py|cs)";
+  const extPat = "(?:tsx|ts|jsx|js|mjs|cjs|css|scss|less|html|vue|svelte|astro|svg|json|md|mdx|py|cs|rs|go|sh|ps1)";
   const idxSlice = cmd.match(new RegExp(`^\\(\\s*(?:Get-Content|gc|cat|type)\\s+(?:-(?:LiteralPath|Path)\\s+)?['"]?([^'"|;\\r\\n]+?\\.${extPat})['"]?\\s*\\)\\s*\\[\\s*(\\d+)\\s*\\.\\.\\s*(\\d+)\\s*\\]\\s*$`, "i"));
   const pipeSlice = !idxSlice ? cmd.match(new RegExp(`^\\s*(?:Get-Content|gc|cat|type)\\s+(?:-(?:LiteralPath|Path)\\s+)?['"]?([^'"|;\\r\\n]+?\\.${extPat})['"]?(?:\\s+-(?:TotalCount|Head|First)\\s+(\\d+))?(?:\\s*\\|\\s*(?:Select-Object|select)\\b([^|;\\r\\n]*))?\\s*$`, "i")) : null;
   const rawTarget = idxSlice ? idxSlice[1] : (pipeSlice && (pipeSlice[2] || (pipeSlice[3] && /-(?:First|Skip|TotalCount|Head)\s+\d+/i.test(pipeSlice[3]))) ? pipeSlice[1] : null);
@@ -94,7 +145,7 @@ function inspectSingleCommand(cmd, cwd) {
       reqCount = first;
     }
     if (reqCount <= 180) {
-      const candidate = path.isAbsolute(rawTarget.trim()) ? rawTarget.trim() : path.resolve(cwd || process.cwd(), rawTarget.trim());
+      const candidate = resolveCandidatePath(rawTarget, cwd, varMap);
       try {
         const st = fs.statSync(candidate);
         if (st.isFile() && st.size <= 163840) {
@@ -114,7 +165,7 @@ function inspectSingleCommand(cmd, cwd) {
   // 2b. Auto-rewrite 0-retry-turn: leitura bruta de .json volumoso (> 18 KiB, exceto lockfiles)
   const rawJsonMatch = cmd.match(/^\s*(?:Get-Content|gc|cat|type)\s+(?:-(?:LiteralPath|Path)\s+)?['"]?([^'"|;\r\n]+?\.json)['"]?(?:\s+-Raw)?\s*$/i);
   if (rawJsonMatch && !/(?:package-lock|pnpm-lock|yarn\.lock|bun\.lock|composer\.lock)\.json$/i.test(rawJsonMatch[1])) {
-    const jsonCandidate = path.isAbsolute(rawJsonMatch[1].trim()) ? rawJsonMatch[1].trim() : path.resolve(cwd || process.cwd(), rawJsonMatch[1].trim());
+    const jsonCandidate = resolveCandidatePath(rawJsonMatch[1], cwd, varMap);
     try {
       const jst = fs.statSync(jsonCandidate);
       if (jst.isFile() && jst.size > 18432) {
@@ -123,14 +174,50 @@ function inspectSingleCommand(cmd, cwd) {
     } catch (_) {}
   }
 
-  // 2c. Auto-rewrite 0-retry-turn: leitura bruta integral de codigo/markdown volumoso (> 18 KiB) -> cx-read.js (AST outline + dedup)
-  const rawLargeCodeMatch = cmd.match(/^\s*(?:Get-Content|gc|cat|type)\s+(?:-(?:LiteralPath|Path)\s+)?['"]?([^'"|;\r\n]+?\.(?:tsx|ts|jsx|js|mjs|cjs|css|scss|less|html|vue|svelte|astro|md|mdx|py|cs|rs|go))['"]?(?:\s+-Raw)?\s*$/i);
+  // 2c. Auto-rewrite 0-retry-turn: leitura bruta integral de codigo/markdown/config volumoso (> 18 KiB) -> cx-read.js (AST outline + dedup)
+  const largeCodeExt = "(?:tsx|ts|jsx|js|mjs|cjs|css|scss|less|html|vue|svelte|astro|md|mdx|py|cs|rs|go|sh|bash|ps1|sql|yaml|yml|toml)";
+  const rawLargeCodeMatch = cmd.match(new RegExp(`^\\s*(?:Get-Content|gc|cat|type)\\s+(?:-(?:LiteralPath|Path|Raw)\\s+)*['"]?([^'"|;\\r\\n]+?\\.${largeCodeExt})['"]?(?:\\s+-Raw)?\\s*$`, "i"));
   if (rawLargeCodeMatch && !/node_modules|package-lock|pnpm-lock|yarn\.lock|bun\.lock|\.min\./i.test(rawLargeCodeMatch[1])) {
-    const codeCandidate = path.isAbsolute(rawLargeCodeMatch[1].trim()) ? rawLargeCodeMatch[1].trim() : path.resolve(cwd || process.cwd(), rawLargeCodeMatch[1].trim());
+    const codeCandidate = resolveCandidatePath(rawLargeCodeMatch[1], cwd, varMap);
     try {
       const cst = fs.statSync(codeCandidate);
       if (cst.isFile() && cst.size > 18432) {
         return { type: "rewrite", cmd: `node "${READ_JS}" "${codeCandidate}"` };
+      }
+    } catch (_) {}
+  }
+
+  // 2d. Auto-rewrite 0-retry-turn: bypass `rg -n '^' <arquivo>` (despejo integral numerado via ripgrep)
+  const rgCaretRaw = cmd.match(new RegExp(`^\\s*rg\\b[^|;\\r\\n]*\\s['"]\\^['"]\\s+['"]?([^'"|;\\r\\n]+?\\.${largeCodeExt})['"]?\\s*$`, "i"));
+  if (rgCaretRaw && !/node_modules|package-lock|pnpm-lock|yarn\.lock|bun\.lock|\.min\./i.test(rgCaretRaw[1])) {
+    const rgCandidate = resolveCandidatePath(rgCaretRaw[1], cwd, varMap);
+    try {
+      const rst = fs.statSync(rgCandidate);
+      if (rst.isFile() && (rst.size > 8192 || countLinesFast(fs.readFileSync(rgCandidate)) > 200)) {
+        return { type: "rewrite", cmd: `node "${READ_JS}" "${rgCandidate}"` };
+      }
+    } catch (_) {}
+  }
+  const rgCaretPipe = !rgCaretRaw ? cmd.match(new RegExp(`^\\s*rg\\b[^|;\\r\\n]*\\s['"]\\^['"]\\s+['"]?([^'"|;\\r\\n]+?\\.${largeCodeExt})['"]?\\s*\\|\\s*rg\\s+['"]\\^[^'"|;\\r\\n]*:['"]\\s*$`, "i")) : null;
+  if (rgCaretPipe && !/node_modules|package-lock|pnpm-lock|yarn\.lock|bun\.lock|\.min\./i.test(rgCaretPipe[1])) {
+    const rgCandidate = resolveCandidatePath(rgCaretPipe[1], cwd, varMap);
+    try {
+      const rst = fs.statSync(rgCandidate);
+      if (rst.isFile() && rst.size <= 18432 && countLinesFast(fs.readFileSync(rgCandidate)) <= 350) {
+        return { type: "rewrite", cmd: `node "${READ_JS}" "${rgCandidate}"` };
+      }
+    } catch (_) {}
+  }
+
+  // 2e. Auto-rewrite 0-retry-turn: despejo direto via [System.IO.File]::ReadAllText('arq') > 18 KiB
+  const dotNetReadMatch = cmd.match(/^\s*\[(?:System\.)?IO\.File\]::ReadAllText\(\s*['"]([^'"\r\n]+)['"]\s*\)\s*$/i);
+  if (dotNetReadMatch && !/node_modules|\.min\./i.test(dotNetReadMatch[1])) {
+    const dnCandidate = resolveCandidatePath(dotNetReadMatch[1], cwd, varMap);
+    try {
+      const dst = fs.statSync(dnCandidate);
+      if (dst.isFile() && dst.size > 18432) {
+        const flag = /\.json$/i.test(dnCandidate) ? "--json-query " : "";
+        return { type: "rewrite", cmd: `node "${READ_JS}" ${flag}"${dnCandidate}"` };
       }
     } catch (_) {}
   }
@@ -197,35 +284,42 @@ function inspectCommand(rawCmd, cwd) {
     return { type: "block", reason: "GUARDRAIL CONTA 1 INTOCADA: escrita ou mutacao direta em C:\\Users\\conta\\.codex ou AppData\\Roaming\\Codex bloqueada." };
   }
 
-  if (/[\r\n]/.test(cmd)) return null;
-
-  if (!cmd.includes(";")) {
-    return inspectSingleCommand(cmd, cwd);
+  if (!cmd.includes(";") && !/[\r\n]/.test(cmd)) {
+    return inspectSingleCommand(cmd, cwd, {});
   }
 
-  // Suporte a comandos encadeados com ';' (padrao PowerShell 5.1: Set-Location ...; <cmd>; $LASTEXITCODE)
-  const parts = splitTopLevelSemicolons(cmd);
+  // Suporte a comandos encadeados com ';' E scripts multi-linha PowerShell ('\n') com expansao de $var
+  const items = splitTopLevelStatements(cmd);
   let curCwd = cwd || process.cwd();
+  const varMap = {};
   let changed = false;
-  const outParts = [];
-  for (const part of parts) {
-    const trimmed = part.trim();
-    if (!trimmed) continue;
-    const nextDir = extractSetLocation(trimmed, curCwd);
-    if (nextDir) {
-      curCwd = nextDir;
-      outParts.push(trimmed);
+  let rebuilt = "";
+  for (let idx = 0; idx < items.length; idx++) {
+    const { text, sep } = items[idx];
+    const trimmed = text.trim();
+    if (!trimmed) {
+      if (sep === "\n" && rebuilt.length > 0 && !rebuilt.endsWith("\n")) rebuilt += "\n";
       continue;
     }
-    const act = inspectSingleCommand(trimmed, curCwd);
+    const nextDir = extractSetLocation(trimmed, curCwd, varMap);
+    if (nextDir) {
+      curCwd = nextDir;
+      rebuilt += trimmed + sep;
+      continue;
+    }
+    if (extractSimpleVarAssign(trimmed, varMap)) {
+      rebuilt += trimmed + sep;
+      continue;
+    }
+    const act = inspectSingleCommand(trimmed, curCwd, varMap);
     if (act && act.type === "rewrite") {
       changed = true;
-      outParts.push(act.cmd);
+      rebuilt += act.cmd + sep;
     } else {
-      outParts.push(trimmed);
+      rebuilt += trimmed + sep;
     }
   }
-  return changed ? { type: "rewrite", cmd: outParts.join("; ") } : null;
+  return changed ? { type: "rewrite", cmd: rebuilt.trim() } : null;
 }
 
 try {

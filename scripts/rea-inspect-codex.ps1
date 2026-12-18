@@ -12,7 +12,7 @@ foreach ($p in @(
     Write-Output ("  CONTA1 | exists=" + $exists + " | mtime=" + $info + " | " + $p)
 }
 
-Write-Output "`n=== 2. ESTADO DO LAUNCHER ISOLADO (gpt.exe v2.5 --dry-run & --doctor) ==="
+Write-Output "`n=== 2. ESTADO DO LAUNCHER ISOLADO (gpt.exe v2.6 --dry-run & --doctor) ==="
 $localGpt = Join-Path (Split-Path -Parent $PSScriptRoot) 'gpt.exe'
 $dryOut = (& $localGpt --dry-run 2>&1 | Out-String).Trim()
 $dryRc = $LASTEXITCODE

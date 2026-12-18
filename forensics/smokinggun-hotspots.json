@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T18:37:06.990522+00:00",
+  "generated_at": "2026-12-18T21:06:13.641089+00:00",
   "tool": "smokinggun",
   "version": "smokinggun/5.0.0 win32-x64 node-v24.22.1",
   "target": "REACODEX (src + forensics/benchmarks)",
@@ -26,8 +26,8 @@
       "scanner": "smokinggun.structural",
       "version": "1.0.0",
       "language": "mixed",
-      "filesDiscovered": 9,
-      "filesAnalyzed": 9,
+      "filesDiscovered": 10,
+      "filesAnalyzed": 10,
       "skippedFiles": [],
       "parseStatus": "complete"
     },
@@ -53,8 +53,8 @@
       "scanner": "smokinggun.tree-sitter",
       "version": "0.26.11",
       "language": "python",
-      "filesDiscovered": 4,
-      "filesAnalyzed": 4,
+      "filesDiscovered": 5,
+      "filesAnalyzed": 5,
       "skippedFiles": [],
       "parseStatus": "complete"
     },
@@ -72,22 +72,23 @@
       "scanner": "smokinggun.python-semantic",
       "version": "1.0.0",
       "language": "python",
-      "filesDiscovered": 4,
-      "filesAnalyzed": 4,
+      "filesDiscovered": 5,
+      "filesAnalyzed": 5,
       "skippedFiles": [],
       "parseStatus": "complete"
     }
   ],
-  "total_findings": 68,
+  "total_findings": 80,
   "by_severity": {
     "high": 1,
-    "medium": 67
+    "medium": 79
   },
   "by_rule": {
     "sort-in-loop": 1,
-    "nested-or-callback-loop": 32,
-    "membership-in-loop": 20,
-    "typescript-collection-operation-in-loop": 15
+    "membership-in-loop": 24,
+    "nested-or-callback-loop": 36,
+    "python-collection-membership-in-loop": 5,
+    "typescript-collection-operation-in-loop": 14
   },
   "top_findings": [
     {
@@ -98,73 +99,45 @@
       "message": "Tree-sitter found sorting inside iterative code."
     },
     {
-      "rule_id": "nested-or-callback-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/codex_wire_bench.py",
-      "line": 305,
-      "message": "Tree-sitter found an iterative region inside another iterative region."
-    },
-    {
-      "rule_id": "nested-or-callback-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/codex_wire_bench.py",
-      "line": 307,
-      "message": "Tree-sitter found an iterative region inside another iterative region."
-    },
-    {
-      "rule_id": "membership-in-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/codex_wire_bench.py",
-      "line": 483,
-      "message": "Tree-sitter found a membership or search operation inside iterative code."
-    },
-    {
-      "rule_id": "nested-or-callback-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/codex_wire_bench.py",
-      "line": 521,
-      "message": "Tree-sitter found an iterative region inside another iterative region."
-    },
-    {
-      "rule_id": "membership-in-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/codex_wire_bench.py",
-      "line": 525,
-      "message": "Tree-sitter found a membership or search operation inside iterative code."
-    },
-    {
-      "rule_id": "membership-in-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/responses_cot_probe.py",
-      "line": 464,
-      "message": "Tree-sitter found a membership or search operation inside iterative code."
-    },
-    {
-      "rule_id": "membership-in-loop",
-      "severity": "medium",
-      "file": "forensics/benchmarks/responses_cot_probe.py",
-      "line": 477,
-      "message": "Tree-sitter found a membership or search operation inside iterative code."
-    },
-    {
       "rule_id": "membership-in-loop",
       "severity": "medium",
       "file": "src/launcher/gpt_launcher.cs",
-      "line": 1330,
+      "line": 1374,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 201,
       "message": "Tree-sitter found a membership or search operation inside iterative code."
     },
     {
       "rule_id": "nested-or-callback-loop",
       "severity": "medium",
       "file": "src/launcher/gpt_launcher.cs",
-      "line": 3016,
+      "line": 3072,
       "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "python-collection-membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 201,
+      "message": "Python semantic analysis found membership inside a loop, but the collection type is unresolved."
     },
     {
       "rule_id": "nested-or-callback-loop",
       "severity": "medium",
       "file": "src/runtime-tools/cx-read.js",
       "line": 155,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 228,
       "message": "Tree-sitter found an iterative region inside another iterative region."
     },
     {
@@ -177,8 +150,22 @@
     {
       "rule_id": "nested-or-callback-loop",
       "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 231,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
       "file": "src/runtime-tools/cx-read.js",
       "line": 383,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 237,
       "message": "Tree-sitter found an iterative region inside another iterative region."
     },
     {
@@ -191,9 +178,23 @@
     {
       "rule_id": "membership-in-loop",
       "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 242,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
       "file": "src/runtime-tools/cx-read.js",
       "line": 421,
       "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "python-collection-membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 242,
+      "message": "Python semantic analysis found membership inside a loop, but the collection type is unresolved."
     },
     {
       "rule_id": "typescript-collection-operation-in-loop",
@@ -205,9 +206,23 @@
     {
       "rule_id": "membership-in-loop",
       "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 246,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
       "file": "src/runtime-tools/cx-read.js",
       "line": 422,
       "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "python-collection-membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 246,
+      "message": "Python semantic analysis found membership inside a loop, but the collection type is unresolved."
     },
     {
       "rule_id": "typescript-collection-operation-in-loop",
@@ -215,6 +230,13 @@
       "file": "src/runtime-tools/cx-read.js",
       "line": 422,
       "message": "Collection operation find appears inside a loop; the receiver type is unresolved."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 256,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
     },
     {
       "rule_id": "nested-or-callback-loop",
@@ -226,44 +248,23 @@
     {
       "rule_id": "membership-in-loop",
       "severity": "medium",
-      "file": "src/runtime-tools/cx-read.js",
-      "line": 558,
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 260,
       "message": "Tree-sitter found a membership or search operation inside iterative code."
-    },
-    {
-      "rule_id": "nested-or-callback-loop",
-      "severity": "medium",
-      "file": "src/runtime-tools/cx-read.js",
-      "line": 558,
-      "message": "Tree-sitter found an iterative region inside another iterative region."
-    },
-    {
-      "rule_id": "typescript-collection-operation-in-loop",
-      "severity": "medium",
-      "file": "src/runtime-tools/cx-read.js",
-      "line": 558,
-      "message": "Collection operation includes appears inside a loop; the receiver type is unresolved."
     },
     {
       "rule_id": "membership-in-loop",
       "severity": "medium",
       "file": "src/runtime-tools/cx-read.js",
-      "line": 709,
+      "line": 558,
       "message": "Tree-sitter found a membership or search operation inside iterative code."
     },
     {
-      "rule_id": "typescript-collection-operation-in-loop",
+      "rule_id": "python-collection-membership-in-loop",
       "severity": "medium",
-      "file": "src/runtime-tools/cx-read.js",
-      "line": 709,
-      "message": "Collection operation includes appears inside a loop; the receiver type is unresolved."
-    },
-    {
-      "rule_id": "membership-in-loop",
-      "severity": "medium",
-      "file": "src/runtime-tools/cx-read.js",
-      "line": 798,
-      "message": "Tree-sitter found a membership or search operation inside iterative code."
+      "file": "forensics/benchmarks/codex_threads_forensic_audit.py",
+      "line": 260,
+      "message": "Python semantic analysis found membership inside a loop, but the collection type is unresolved."
     }
   ]
 }
