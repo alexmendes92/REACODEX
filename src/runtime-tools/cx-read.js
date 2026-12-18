@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.6.0.0
+// gpt-launcher-version: 2.6.1.0
 "use strict";
 const crypto = require("crypto");
 const { spawnSync } = require("child_process");

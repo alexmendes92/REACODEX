@@ -388,6 +388,23 @@
       ]
     },
     {
+      "name": "gpt.exe v2.6.1.0 (.NET x86_64 Astra 6.3 Extra-Alto + Session-Lifetime Zero-CPU Sentinel via Named Mutex & FSW, Universal [mcp_servers.*] Strip, SENTINEL_ACTIVE in --doctor, Auto Offline WAL Checkpoint)",
+      "path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+      "deployed_copies": [
+        "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+        "C:\\Users\\conta\\Projetos\\REACODEX\\dist\\gpt.exe",
+        "C:\\Users\\conta\\AppData\\Local\\agy\\bin\\gpt.exe",
+        "C:\\Users\\conta\\Desktop\\gpt.exe"
+      ],
+      "bytes": 301568,
+      "mvid": "46510d75-3925-457c-8a7e-17693ad946c4",
+      "sha256": "a5be3c12b8c6f3b04f03ee1593e8f340b3d2715270fbbfbdedc95e89570deaf4",
+      "rea_evidence_ids": [
+        "ev_cf14c5071563a9e6f3efefd7b636bf601b2253f9272af109f6613aba2d9c137a",
+        "ev_9b48250014d03eba65a2b287691c75dff539a2458652af9603c8e6736cf2cab7"
+      ]
+    },
+    {
       "name": "OpenAI.CodexPrimaryRuntime.v26-1215-218-0 (MSIX Framework Package)",
       "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-218-0_26.1215.218.0_x64__3k8sg7r9htsxt",
       "sha256": "a86d53050b25d610b016aa02ff942fb6365650b4f1c1f98ba3f0f69eaeeae06b",

@@ -15,15 +15,15 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Instancia isolada GPT-6.3-Astra (xhigh / Extra Alto) com >90% reducao de tokens, suite UX/UI/Frontend zero-MCP, Eco-RAM (-1.48 GiB) e cota 1x")]
 [assembly: AssemblyCompany("REACODEX Local Tools")]
 [assembly: AssemblyProduct("REACODEX Personalized Launcher — Astra 6.3 Extra-Alto UX/UI Edition (gpt.exe)")]
-[assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.0")]
+[assembly: AssemblyVersion("2.6.1.0")]
+[assembly: AssemblyFileVersion("2.6.1.0")]
 
 namespace GptMultiLauncher
 {
     internal static class Program
     {
-        private const string CurrentVersionNumber = "2.6.0.0";
-        private const string LauncherVersionStamp = "gpt-launcher-version: 2.6.0.0";
+        private const string CurrentVersionNumber = "2.6.1.0";
+        private const string LauncherVersionStamp = "gpt-launcher-version: 2.6.1.0";
         private const string DefaultModelSlug = "gpt-6.3-astra";
         private const string DefaultReasoningEffort = "xhigh";
         private const string UniversalCompactPromptToml = "\"Preserve obrigatoriamente: (1) objetivo exato e restricoes; (2) mapa de arquivos ja lidos/editados com faixas de linhas, simbolos e invariantes (proibido reler); (3) chaves ativas em store() na RAM V8; (4) estado de build/testes/deploy/SSH/portas e decisoes UX/WCAG/arquitetura validadas; (5) proximo passo. Omita logs brutos, diffs longos e base64.\"";
@@ -309,7 +309,7 @@ namespace GptMultiLauncher
             {
                 string helpText =
                     "Uso: gpt.exe [opcoes] [argumentos extras]\r\n\r\n" +
-                    "Edicao Personalizada REACODEX v2.6 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend + Anti-Polling/Anti-Bypass/Sentinel-45s (>90% reducao de tokens, boot zero-wait):\r\n" +
+                    "Edicao Personalizada REACODEX v2.6.1 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend + Anti-Polling/Anti-Bypass/Sentinel-Session-Lifetime (>90% reducao de tokens, boot zero-wait):\r\n" +
                     "  (sem argumentos)       Abre instancia isolada (perfil: conta2, modelo: gpt-6.3-astra, effort: xhigh / Extra alto, compact 48k/80%, tool 4500, cota 1x, Eco-RAM)\r\n" +
                     "  <numero>               Atalho rapido de perfil isolado (ex.: 'gpt 3' -> conta3; Conta 1 jamais e tocada)\r\n" +
                     "  -p, --profile <nome>   Define o nome do perfil isolado (ex.: ux, trabalho, conta3)\r\n" +
@@ -328,7 +328,7 @@ namespace GptMultiLauncher
                     "  --fast-priority        Permite service_tier=\"priority\" (atencao: queima 2x a cota Plus/Pro!)\r\n" +
                     "  --no-sentinel          Desativa sentinela pos-boot desacoplada contra re-inflacao do Electron\r\n" +
                     "  --dry-run, --info      Provisiona/reconcilia o perfil e imprime diagnostico completo sem abrir UI\r\n";
-                EmitMessage(helpText, "REACODEX GPT Launcher v2.6 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.IsOutputRedirected || Console.OpenStandardOutput() != Stream.Null);
+                EmitMessage(helpText, "REACODEX GPT Launcher v2.6.1 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.IsOutputRedirected || Console.OpenStandardOutput() != Stream.Null);
                 return 0;
             }
 
@@ -339,7 +339,7 @@ namespace GptMultiLauncher
                 {
                     string msg = "Nao foi possivel localizar o executavel do ChatGPT Desktop (OpenAI.Codex).\r\n" +
                                  "Verifique se o aplicativo ChatGPT/Codex da Microsoft Store esta instalado.";
-                    EmitMessage(msg, "Erro - gpt.exe v2.6", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
+                    EmitMessage(msg, "Erro - gpt.exe v2.6.1", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
                     return 2;
                 }
 
@@ -377,7 +377,7 @@ namespace GptMultiLauncher
                 if (sentinelWorker)
                 {
                     string swUiEffort = MapUiThinkingEffort(chosenEffort);
-                    RunDetachedSentinelWorker(codexHome, sqliteHome, codexCliExe, allowPriority2x, litePreset, chosenModel, chosenEffort, swUiEffort);
+                    RunDetachedSentinelWorker(profileSlug, codexHome, sqliteHome, userDataDir, codexCliExe, allowPriority2x, litePreset, chosenModel, chosenEffort, swUiEffort);
                     return 0;
                 }
 
@@ -520,7 +520,7 @@ namespace GptMultiLauncher
                     int dryCompactPct = (enableUiPlugins || litePreset) ? 75 : 80;
                     int dryToolLim = enableUiPlugins ? 6000 : (litePreset ? 4000 : 4500);
                     Console.WriteLine("PROMPT_CACHE_SCOPE=body_after_prefix (" + dryCompactLim + " toks, async_compaction " + dryCompactPct + "%, tool_limit=" + dryToolLim + ")");
-                    Console.WriteLine("UX_UI_FRONTEND_SUITE=cx-ui.js v2.6 (compact JSON -37.3%, WCAG 2.2 AA + 390x844/1440x900) | cx-read.js v2.6 (AST-Cache SHA-256 + V8 JSON Fast-Path + --symbol + Delta-Read) | cx-slim.js v2.6 | codex_token_guard.js v2.6 (multiline + $var + rg-dump + ReadAllText + anti-dump >18KiB) | view_image=true");
+                    Console.WriteLine("UX_UI_FRONTEND_SUITE=cx-ui.js v2.6.1 (compact JSON -37.3%, WCAG 2.2 AA + 390x844/1440x900) | cx-read.js v2.6.1 (AST-Cache SHA-256 + V8 JSON Fast-Path + --symbol + Delta-Read) | cx-slim.js v2.6.1 | codex_token_guard.js v2.6.1 (multiline + $var + rg-dump + ReadAllText + anti-dump >18KiB) | view_image=true");
                     Console.WriteLine("NODE_COMPILE_CACHE=" + nodeCacheDir);
                     Console.WriteLine("TARGET_EXE=" + targetExe);
                     Console.WriteLine("CODEX_CLI_EXE=" + (codexCliExe ?? ""));
@@ -530,7 +530,7 @@ namespace GptMultiLauncher
                     Console.WriteLine("MODEL_INSTRUCTIONS_FILE=" + Path.Combine(codexHome, "model_instructions.md"));
                     Console.WriteLine("ECONOMY_DISABLE_BUNDLED_UI_PLUGINS=" + (!enableUiPlugins ? "1" : "0"));
                     Console.WriteLine("BLOCK_PRIORITY_2X_TIER=" + (!allowPriority2x ? "1" : "0"));
-                    Console.WriteLine("SENTINEL_ENABLED=" + (!noSentinel ? "1 (detached-fsw-45s)" : "0"));
+                    Console.WriteLine("SENTINEL_ENABLED=" + (!noSentinel ? "1 (session-lifetime-fsw)" : "0"));
                     Console.WriteLine("ARGS=" + fullArgs);
                     return 0;
                 }
@@ -591,7 +591,7 @@ namespace GptMultiLauncher
             catch (Exception ex)
             {
                 EmitMessage("Falha ao iniciar instancia isolada do ChatGPT/Codex:\r\n" + ex.Message,
-                    "Erro - gpt.exe v2.6", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
+                    "Erro - gpt.exe v2.6.1", MessageBoxIcon.Error, dryRun || showQuota || showDoctor || cleanCache);
                 return 1;
             }
         }
@@ -1245,9 +1245,74 @@ namespace GptMultiLauncher
             }
         }
 
-        private static void RunDetachedSentinelWorker(
+        private static string GetSentinelMutexName(string profileSlug)
+        {
+            return @"Local\REACODEX_Sentinel_" + (string.IsNullOrEmpty(profileSlug) ? "conta2" : profileSlug);
+        }
+
+        private static bool IsSentinelActiveForProfile(string profileSlug)
+        {
+            try
+            {
+                Mutex existing;
+                if (Mutex.TryOpenExisting(GetSentinelMutexName(profileSlug), out existing))
+                {
+                    try { existing.Close(); } catch { }
+                    return true;
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
+        private static void HealEconomicProfileIfNeeded(
             string codexHome,
             string sqliteHome,
+            string codexCliExe,
+            bool allowPriority2x,
+            bool litePreset,
+            string chosenModel,
+            string chosenEffort,
+            string uiThinkingEffort,
+            bool forceReconcile)
+        {
+            try
+            {
+                string cfgPath = Path.Combine(codexHome, "config.toml");
+                if (!File.Exists(cfgPath))
+                {
+                    return;
+                }
+                bool needsHeal = forceReconcile;
+                if (!needsHeal)
+                {
+                    string txt = File.ReadAllText(cfgPath, Encoding.UTF8);
+                    needsHeal = txt.IndexOf("[mcp_servers.", StringComparison.Ordinal) >= 0;
+                }
+                if (!needsHeal)
+                {
+                    return;
+                }
+                ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, litePreset, false, chosenModel, chosenEffort);
+                OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
+                string fp = ComputeBootFingerprint(codexHome, chosenModel, chosenEffort, false, allowPriority2x, litePreset);
+                if (!string.IsNullOrEmpty(fp))
+                {
+                    try { File.WriteAllText(Path.Combine(codexHome, ".gpt-boot-fingerprint"), fp + "\r\n", new UTF8Encoding(false)); } catch { }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static void RunDetachedSentinelWorker(
+            string profileSlug,
+            string codexHome,
+            string sqliteHome,
+            string userDataDir,
             string codexCliExe,
             bool allowPriority2x,
             bool litePreset,
@@ -1261,55 +1326,73 @@ namespace GptMultiLauncher
                 {
                     return;
                 }
-                DateTime deadline = DateTime.UtcNow.AddSeconds(45);
-                using (var watcher = new FileSystemWatcher(codexHome, "config.toml"))
+                bool createdNew = false;
+                using (var mutex = new Mutex(true, GetSentinelMutexName(profileSlug), out createdNew))
                 {
-                    watcher.NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size;
-                    watcher.EnableRaisingEvents = true;
-                    while (DateTime.UtcNow < deadline)
+                    if (!createdNew)
                     {
-                        int remainingMs = (int)(deadline - DateTime.UtcNow).TotalMilliseconds;
-                        if (remainingMs <= 250)
+                        return;
+                    }
+                    try
+                    {
+                        HealEconomicProfileIfNeeded(codexHome, sqliteHome, codexCliExe, allowPriority2x, litePreset, chosenModel, chosenEffort, uiThinkingEffort, false);
+
+                        string cfgPath = Path.Combine(codexHome, "config.toml");
+                        DateTime bootGraceUntil = DateTime.UtcNow.AddSeconds(45);
+                        long lastCheckedTicks = File.Exists(cfgPath) ? new FileInfo(cfgPath).LastWriteTimeUtc.Ticks : 0L;
+
+                        using (var watcher = new FileSystemWatcher(codexHome, "config.toml"))
                         {
-                            break;
-                        }
-                        WaitForChangedResult res = watcher.WaitForChanged(WatcherChangeTypes.Changed | WatcherChangeTypes.Created | WatcherChangeTypes.Renamed, remainingMs);
-                        if (res.TimedOut)
-                        {
-                            break;
-                        }
-                        Thread.Sleep(350);
-                        watcher.EnableRaisingEvents = false;
-                        try
-                        {
-                            ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, litePreset, false, chosenModel, chosenEffort);
-                            OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
-                            string fp = ComputeBootFingerprint(codexHome, chosenModel, chosenEffort, false, allowPriority2x, litePreset);
-                            if (!string.IsNullOrEmpty(fp))
+                            watcher.NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size;
+                            watcher.EnableRaisingEvents = true;
+                            while (DateTime.UtcNow < bootGraceUntil || IsProfileUserDataLocked(userDataDir))
                             {
-                                try { File.WriteAllText(Path.Combine(codexHome, ".gpt-boot-fingerprint"), fp + "\r\n", new UTF8Encoding(false)); } catch { }
+                                WaitForChangedResult res = watcher.WaitForChanged(
+                                    WatcherChangeTypes.Changed | WatcherChangeTypes.Created | WatcherChangeTypes.Renamed,
+                                    15000);
+                                if (!res.TimedOut)
+                                {
+                                    Thread.Sleep(350);
+                                    watcher.EnableRaisingEvents = false;
+                                    try
+                                    {
+                                        HealEconomicProfileIfNeeded(codexHome, sqliteHome, codexCliExe, allowPriority2x, litePreset, chosenModel, chosenEffort, uiThinkingEffort, true);
+                                    }
+                                    finally
+                                    {
+                                        watcher.EnableRaisingEvents = true;
+                                    }
+                                    lastCheckedTicks = File.Exists(cfgPath) ? new FileInfo(cfgPath).LastWriteTimeUtc.Ticks : 0L;
+                                }
+                                else
+                                {
+                                    long curTicks = File.Exists(cfgPath) ? new FileInfo(cfgPath).LastWriteTimeUtc.Ticks : 0L;
+                                    if (curTicks != lastCheckedTicks)
+                                    {
+                                        watcher.EnableRaisingEvents = false;
+                                        try
+                                        {
+                                            HealEconomicProfileIfNeeded(codexHome, sqliteHome, codexCliExe, allowPriority2x, litePreset, chosenModel, chosenEffort, uiThinkingEffort, false);
+                                        }
+                                        finally
+                                        {
+                                            watcher.EnableRaisingEvents = true;
+                                        }
+                                        lastCheckedTicks = File.Exists(cfgPath) ? new FileInfo(cfgPath).LastWriteTimeUtc.Ticks : 0L;
+                                    }
+                                }
                             }
                         }
-                        finally
+
+                        HealEconomicProfileIfNeeded(codexHome, sqliteHome, codexCliExe, allowPriority2x, litePreset, chosenModel, chosenEffort, uiThinkingEffort, false);
+                        if (!IsProfileUserDataLocked(userDataDir))
                         {
-                            watcher.EnableRaisingEvents = true;
+                            OptimizeSqliteHomeDatabasesOffline(sqliteHome, false);
                         }
                     }
-                }
-
-                string cfgPath = Path.Combine(codexHome, "config.toml");
-                if (File.Exists(cfgPath))
-                {
-                    string finalTxt = File.ReadAllText(cfgPath, Encoding.UTF8);
-                    if (finalTxt.IndexOf("[mcp_servers.", StringComparison.Ordinal) >= 0)
+                    finally
                     {
-                        ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, litePreset, false, chosenModel, chosenEffort);
-                        OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
-                        string fpFinal = ComputeBootFingerprint(codexHome, chosenModel, chosenEffort, false, allowPriority2x, litePreset);
-                        if (!string.IsNullOrEmpty(fpFinal))
-                        {
-                            try { File.WriteAllText(Path.Combine(codexHome, ".gpt-boot-fingerprint"), fpFinal + "\r\n", new UTF8Encoding(false)); } catch { }
-                        }
+                        try { mutex.ReleaseMutex(); } catch { }
                     }
                 }
             }
@@ -1380,6 +1463,7 @@ namespace GptMultiLauncher
                 }
             }
 
+            bool sentinelActive = IsSentinelActiveForProfile(profileSlug);
             bool healthy = !string.IsNullOrEmpty(targetExe) && File.Exists(targetExe) &&
                 !string.IsNullOrEmpty(codexCliExe) && File.Exists(codexCliExe) &&
                 c1Intact && zeroMcpOk;
@@ -1395,6 +1479,7 @@ namespace GptMultiLauncher
             Console.WriteLine("LEANTOKEN_NATIVE_OK=" + (ltOk ? "1" : "0"));
             Console.WriteLine("CONTA1_READONLY_INTACT=" + (c1Intact ? "1" : "0"));
             Console.WriteLine("ZERO_MCP_ECONOMIC_OK=" + (zeroMcpOk ? "1" : "0"));
+            Console.WriteLine("SENTINEL_ACTIVE=" + (sentinelActive ? "1" : "0"));
             Console.WriteLine("SQLITE_TOTAL_BYTES=" + sqliteBytes);
             Console.WriteLine("SQLITE_WAL_BYTES=" + walBytes);
             Console.WriteLine("AST_CACHE_BYTES=" + astCacheBytes);
@@ -1688,10 +1773,7 @@ namespace GptMultiLauncher
                 existing = ForceSectionRawKey(existing, "[features.send_message_to_user_async]", "subagents", "false");
                 existing = ForceSectionRawKey(existing, "[features.send_message_to_user_async]", "direct_only", "false");
 
-                existing = StripTomlSectionTree(existing, "mcp_servers.node_repl");
-                existing = StripTomlSectionTree(existing, "mcp_servers.cua_repl");
-                existing = StripTomlSectionTree(existing, "mcp_servers.ai-memory");
-                existing = StripTomlSectionTree(existing, "mcp_servers.leantoken");
+                existing = StripTomlSectionTree(existing, "mcp_servers");
 
                 HashSet<string> presentPlugins = CollectTomlPluginSections(existing);
                 HashSet<string> presentSkillNames = CollectTomlKeyLiterals(existing, "name", false);
@@ -1971,7 +2053,7 @@ namespace GptMultiLauncher
             int targetCompactPct = litePreset ? 75 : 80;
             string prewarmLiteral = litePreset ? "false" : "true";
             var sb = new StringBuilder();
-            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.6.0.0 (" + LauncherVersionStamp + ")");
+            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.6.1.0 (" + LauncherVersionStamp + ")");
             sb.AppendLine("model = \"" + effectiveModel + "\"");
             sb.AppendLine("model_reasoning_effort = \"" + effectiveEffort + "\"");
             sb.AppendLine("plan_mode_reasoning_effort = \"" + effectiveEffort + "\"");
@@ -2310,7 +2392,7 @@ namespace GptMultiLauncher
                     "            \"type\": \"command\",\n" +
                     "            \"command\": \"node \\\"" + escapedGuard + "\\\"\",\n" +
                     "            \"timeout\": 5,\n" +
-                    "            \"statusMessage\": \"UX/UI/Frontend anti-slicing, anti-bypass & token guardrail v2.6 (" + LauncherVersionStamp + ")\"\n" +
+                    "            \"statusMessage\": \"UX/UI/Frontend anti-slicing, anti-bypass & token guardrail v2.6.1 (" + LauncherVersionStamp + ")\"\n" +
                     "          }\n" +
                     "        ]\n" +
                     "      }\n" +

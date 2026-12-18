@@ -158,12 +158,12 @@ def build_wire_report_v2(arm_v24: dict, arm_raw: dict) -> dict:
     return {
         "schema_version": 2,
         "input_schema_version": 2,
-        "trace_id": "reacodex-v26-morluto-zero-mcp-episode",
+        "trace_id": "reacodex-v261-morluto-zero-mcp-episode",
         "trace_file_blake3": fake_hash_a,
         "trace_content_blake3": fake_hash_b,
         "declared_trace_content_blake3": fake_hash_b,
-        "host": "reacodex-gpt-launcher-v2.6.0.0",
-        "host_version": "2.6.0.0",
+        "host": "reacodex-gpt-launcher-v2.6.1.0",
+        "host_version": "2.6.1.0",
         "model": "gpt-6.3-astra",
         "provider": "openai-codex-offline-bench",
         "repository": {

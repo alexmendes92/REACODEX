@@ -84,7 +84,33 @@ Artefato determinístico gerado por [codex_threads_forensic_audit.py](../forensi
 
 ---
 
-## 5. Como Reexecutar a Auditoria de Threads a Qualquer Momento
+## 5. Validação em Produção Real (`01a28b05-1fed-7690-a14d-c9d404974aeb`) e Evolução `v2.6.1.0`
+
+### 5.1 Resultados Empíricos ao Vivo (`ArenaCardsEscolher`, `3` Tarefas / `14` Turnos)
+Monitoramento somente-leitura ponta a ponta da thread real **`01a28b05-1fed-7690-a14d-c9d404974aeb`** executada sob `gpt.exe v2.6.x` (`gpt-6.3-astra xhigh`, criação e evolução iterativa de 3 mockups interativos):
+
+| Métrica Real (`/responses` + JSONL) | Baseline `01a28a82` (pré-`v2.6`) | `01a28b05` Tarefa #1 (`8`t) | `01a28b05` Total `3` Tarefas (`14`t) | Ganho Verificado |
+| :--- | ---: | ---: | ---: | :--- |
+| **Tokens brutos (`raw_tokens`)** | `2.976.883` | **`226.929`** (`-92,38%`) | **`403.133`** (`-86,46%`) | Redução real `> 86%–92%` |
+| **Tokens efetivos `1x`** | `565.622,8` | **`78.321,9`** (`-86,15%`) | **`126.417,2`** (`-77,65%`) | Redução real de cota `1x` |
+| **Prefixo inicial (`T1_In`)** | `8.784` | **`6.383`** | **`6.383`** | **`-27,33%`** (`-2.401` toks/turno) |
+| **Prompt Cache Hit** | `91,35%` | `80,57%` (pico `97,5%`) | **`83,82%`** (**`98,9%`** após pausa de `18 min`!) | KV-cache preservado entre pausas |
+| **Bypass de leitura (`raw` vs `cx-read.js`)** | `84,95%` (média 19t) | **`0,0%`** (`0` vs `6`) | **`0,0%`** (**`0` raw vs `10` `cx-read.js`**) | **100% eliminado** (`receipts = 3.184 B`) |
+| **Polling (`wait`/`yield_control`/`write_stdin`)** | `8,26M` (`31,17%`) | **`0` / `0t`** | **`0` / `0t`** | **100% eliminado** |
+| **Overrides `> 4500` / Pico Input** | `110` / `107.728t` | **`0` / `39.809t`** | **`0` / `44.524t`** | `0` truncamentos; `1` compactação limpa (`44,5k → 10,1k`, `0` amnésia) |
+| **Imagens Base64 (`cx-ui.js` primeiro)** | `72` (`14,91 MB`) | **`2` (`0,47 MB`)** | **`6` (`1,32 MB`)** (`2` por rodada visual) | **`-91,7%` a `-97,2%`** imagens |
+
+### 5.2 Achado Pós-Thread (`+8 min`) e Solução Definitiva `gpt.exe v2.6.1.0`
+* **Achado empírico:** A sentinela `45 s` da `v2.6.0.0` protegeu integralmente o boot (`T1_In = 6.383`), mas às `21:21:01Z` (**~8 minutos após o boot** da janela Electron), o gerenciador em background do Electron regravou `config.toml` reinjetando `[mcp_servers.node_repl]` ativo e `[mcp_servers.cua_repl]` (`enabled = false`), acionando `ZERO_MCP_ECONOMIC_OK=0` no `--doctor`.
+* **Correção `v2.6.1.0` (Sentinela Zero-CPU de Vida Inteira da Sessão):**
+  * `RunDetachedSentinelWorker` agora adquire um `Mutex` nomeado por perfil (`Local\REACODEX_Sentinel_<perfil>`, single-instance garantido) e permanece em `FileSystemWatcher.WaitForChanged(..., 15000)` (`0%` CPU no kernel + fallback de `mtime` contra renames atômicos) **enquanto `IsProfileUserDataLocked(userDataDir)` estiver ativo** (com janela mínima inicial de `45 s` no boot e `OptimizeSqliteHomeDatabasesOffline` automático ao fechar o `ChatGPT.exe`).
+  * `ReconcileExistingConfigToml` usa `StripTomlSectionTree(existing, "mcp_servers")` para remover **qualquer** bloco `[mcp_servers]` / `[mcp_servers.*]` presente ou futuro em modo econômico.
+  * `gpt.exe --doctor` agora reporta **`SENTINEL_ACTIVE=1|0`** via `Mutex.TryOpenExisting` (validado em produção na `conta2`: `DOCTOR_VERSION=2.6.1.0`, `DOCTOR_STATUS=HEALTHY`, `ZERO_MCP_ECONOMIC_OK=1`, `SENTINEL_ACTIVE=1`, `PROFILE_RUNNING=1`, `5/5` perfis `--strict-config rc = 0`).
+* **Ledger REA `E0` (`gpt.exe v2.6.1.0`):** `301.568 B`, `AssemblyVersion = 2.6.1.0`, `ManifestResource = 4`, `MethodDef = 72`, `MVID = 46510d75-3925-457c-8a7e-17693ad946c4`, `SHA-256 = a5be3c12b8c6f3b04f03ee1593e8f340b3d2715270fbbfbdedc95e89570deaf4` (`ev_cf14c5071563a9e6f3efefd7b636bf601b2253f9272af109f6613aba2d9c137a` / `ev_9b48250014d03eba65a2b287691c75dff539a2458652af9603c8e6736cf2cab7`), deploy global `4/4` idêntico byte-a-byte.
+
+---
+
+## 6. Como Reexecutar a Auditoria de Threads a Qualquer Momento
 
 ```powershell
 # Audita as 20 threads mais recentes do perfil conta2 a 0 tokens pagos (somente-leitura)
