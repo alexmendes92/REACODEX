@@ -29,6 +29,7 @@ namespace GptMultiLauncher
 
         private const int SQLITE_OK = 0;
         private const int SQLITE_OPEN_READWRITE = 0x00000002;
+        private const int SQLITE_OPEN_CREATE = 0x00000004;
 
         private const string PackagesRegistrySubKey =
             @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages";
@@ -57,6 +58,10 @@ namespace GptMultiLauncher
             "chrome-internal@openai-bundled",
             "unified-computer-use@openai-bundled",
             "computer-use@openai-bundled",
+            "computer-history@openai-bundled",
+            "codex-dream-memory@openai-bundled",
+            "deep-research@openai-bundled",
+            "latex@openai-bundled",
             "messages@openai-bundled",
             "sites@openai-bundled",
             "plan@openai-bundled",
@@ -853,21 +858,26 @@ namespace GptMultiLauncher
             }
 
             string gsSqlPath = Path.Combine(codexHome, ".codex-global-state.sqlite");
-            if (!File.Exists(gsSqlPath))
+            bool sqlExisted = File.Exists(gsSqlPath);
+            if (!sqlExisted && enableUiPlugins)
             {
                 return status;
             }
 
             try
             {
-                string backupOnce = gsSqlPath + ".bak-v2.0";
-                if (!File.Exists(backupOnce))
+                if (sqlExisted)
                 {
-                    try { File.Copy(gsSqlPath, backupOnce, false); } catch { }
+                    string backupOnce = gsSqlPath + ".bak-v2.0";
+                    if (!File.Exists(backupOnce))
+                    {
+                        try { File.Copy(gsSqlPath, backupOnce, false); } catch { }
+                    }
                 }
 
                 IntPtr db = IntPtr.Zero;
-                int rcOpen = sqlite3_open_v2(ToUtf8NullTerminated(gsSqlPath), out db, SQLITE_OPEN_READWRITE, IntPtr.Zero);
+                int openFlags = sqlExisted ? SQLITE_OPEN_READWRITE : (SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE);
+                int rcOpen = sqlite3_open_v2(ToUtf8NullTerminated(gsSqlPath), out db, openFlags, IntPtr.Zero);
                 if (rcOpen == SQLITE_OK && db != IntPtr.Zero)
                 {
                     try
@@ -884,6 +894,13 @@ namespace GptMultiLauncher
 
                         var sql = new StringBuilder();
                         sql.AppendLine("BEGIN IMMEDIATE;");
+                        if (!sqlExisted)
+                        {
+                            // Schema exato verificado em .codex-global-state.sqlite (user_version=1, WITHOUT ROWID)
+                            // Pre-semeia as 3 chaves *_bundled-plugin-auto-install-disabled ANTES do 1o boot do early-bootstrap.js (mod 55482)!
+                            sql.AppendLine("CREATE TABLE IF NOT EXISTS settings (scope TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (scope, key)) WITHOUT ROWID;");
+                            sql.AppendLine("PRAGMA user_version = 1;");
+                        }
 
                         if (!allowPriority2x)
                         {
