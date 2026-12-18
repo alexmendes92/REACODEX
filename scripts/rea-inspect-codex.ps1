@@ -12,8 +12,9 @@ foreach ($p in @(
     Write-Output ("  CONTA1 | exists=" + $exists + " | mtime=" + $info + " | " + $p)
 }
 
-Write-Output "`n=== 2. ESTADO DO LAUNCHER ISOLADO (gpt.exe --dry-run) ==="
-$p = Start-Process -FilePath 'c:\Users\conta\.codex\tools\gpt.exe' -ArgumentList '--dry-run' -Wait -PassThru -NoNewWindow
+Write-Output "`n=== 2. ESTADO DO LAUNCHER ISOLADO (gpt.exe v2.0 --dry-run) ==="
+$localGpt = Join-Path (Split-Path -Parent $PSScriptRoot) 'gpt.exe'
+$p = Start-Process -FilePath $localGpt -ArgumentList '--dry-run' -Wait -PassThru -NoNewWindow
 Write-Output ("  gpt.exe --dry-run exit=" + $p.ExitCode)
 
 Write-Output "`n=== 3. REA CLI & AI-MEMORY DISPONIBILIDADE ==="

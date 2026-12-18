@@ -313,6 +313,19 @@
       ]
     },
     {
+      "name": "gpt.exe v2.0.0.0 (.NET x86_64 Astra 6.3 Extra-Alto UX/UI/Frontend Personalized Launcher)",
+      "path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+      "bytes": 232448,
+      "mvid": "55a08054-2e6a-42d5-876f-12e426c4918d",
+      "sha256": "0f51f539a8908f9720f8c24fbc73607907080b2944538dad24f87cc52a418a29",
+      "rea_evidence_ids": [
+        "ev_fde2d8c64dcd74ee768eb2bf7d99ef485b58ed87d2e278eb71307bce32fde226",
+        "ev_ddaf4e697a984fd0ebc39953104101460093b26154069e847141f0e4242f1cc8",
+        "ev_fae190cdd1b5e6a650c79ef1fe5f06a5fbffd8aca3943af5a8194ff02b0d8d0a",
+        "ev_16094cdd7e9c77dc67831c0687dc43b25f0fb0d8b1569d909019a7d475ac81c4"
+      ]
+    },
+    {
       "name": "OpenAI.CodexPrimaryRuntime.v26-1215-218-0 (MSIX Framework Package)",
       "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-218-0_26.1215.218.0_x64__3k8sg7r9htsxt",
       "sha256": "a86d53050b25d610b016aa02ff942fb6365650b4f1c1f98ba3f0f69eaeeae06b",

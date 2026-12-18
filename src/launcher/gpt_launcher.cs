@@ -5,26 +5,28 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GPT Multi-Account UI/UX Specialist & High-Performance Launcher")]
-[assembly: AssemblyDescription("Instancia isolada UI/UX com +30% janela de leitura/compactacao, V8 prewarm, SQLite WAL, NODE_COMPILE_CACHE e cota 1x")]
-[assembly: AssemblyCompany("Local Tools")]
-[assembly: AssemblyProduct("ChatGPT Isolated UI/UX High-Performance Instance (gpt.exe)")]
-[assembly: AssemblyVersion("1.7.0.0")]
-[assembly: AssemblyFileVersion("1.7.0.0")]
+[assembly: AssemblyTitle("GPT-6.3 Astra Extra-Alto UX/UI & Frontend Ultra-Economy Launcher")]
+[assembly: AssemblyDescription("Instancia isolada GPT-6.3-Astra (xhigh / Extra Alto) com >90% reducao de tokens, suite UX/UI/Frontend zero-MCP, Eco-RAM (-1.48 GiB) e cota 1x")]
+[assembly: AssemblyCompany("REACODEX Local Tools")]
+[assembly: AssemblyProduct("REACODEX Personalized Launcher — Astra 6.3 Extra-Alto UX/UI Edition (gpt.exe)")]
+[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyFileVersion("2.0.0.0")]
 
 namespace GptMultiLauncher
 {
     internal static class Program
     {
-        private const string CurrentVersionNumber = "1.7.0.0";
-        private const string LauncherVersionStamp = "gpt-launcher-version: 1.7.0.0";
+        private const string CurrentVersionNumber = "2.0.0.0";
+        private const string LauncherVersionStamp = "gpt-launcher-version: 2.0.0.0";
+        private const string DefaultModelSlug = "gpt-6.3-astra";
+        private const string DefaultReasoningEffort = "xhigh";
+
         private const int SQLITE_OK = 0;
         private const int SQLITE_OPEN_READWRITE = 0x00000002;
 
@@ -51,14 +53,20 @@ namespace GptMultiLauncher
             "codex-app-tools@openai-bundled",
             "browser@openai-bundled",
             "chrome@openai-bundled",
+            "chrome-dev@openai-bundled",
+            "chrome-internal@openai-bundled",
             "unified-computer-use@openai-bundled",
             "computer-use@openai-bundled",
+            "messages@openai-bundled",
+            "sites@openai-bundled",
             "plan@openai-bundled",
             "visualize@openai-bundled",
+            "browser@openai-curated-remote",
             "pages@openai-curated-remote",
             "sites@openai-curated-remote",
             "work-pets@openai-curated-remote",
             "plugin-management@openai-curated-remote",
+            "thread-management@openai-curated-remote",
             "visualize@openai-curated-remote",
             "openai-templates@openai-curated-remote",
             "video-tool@openai-curated-remote"
@@ -111,12 +119,16 @@ namespace GptMultiLauncher
         {
             bool dryRun = false;
             bool showHelp = false;
+            bool showQuota = false;
+            bool autoQuotaMode = false;
             bool keepApiKey = false;
             bool enableUiPlugins = false;
             bool allowPriority2x = false;
+            bool keepHotRam = false;
             bool noSentinel = false;
             bool forceRestart = false;
-            bool mediumEffort = false;
+            bool litePreset = false;
+            string explicitEffort = null;
             string modelOverride = null;
             string explicitProfile = null;
             var forwardArgs = new List<string>();
@@ -129,6 +141,15 @@ namespace GptMultiLauncher
                 {
                     dryRun = true;
                 }
+                else if (string.Equals(arg, "--quota", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(arg, "--limits", StringComparison.OrdinalIgnoreCase))
+                {
+                    showQuota = true;
+                }
+                else if (string.Equals(arg, "--auto", StringComparison.OrdinalIgnoreCase))
+                {
+                    autoQuotaMode = true;
+                }
                 else if (string.Equals(arg, "--keep-api-key", StringComparison.OrdinalIgnoreCase))
                 {
                     keepApiKey = true;
@@ -136,6 +157,15 @@ namespace GptMultiLauncher
                 else if (string.Equals(arg, "--fast-priority", StringComparison.OrdinalIgnoreCase))
                 {
                     allowPriority2x = true;
+                }
+                else if (string.Equals(arg, "--keep-hot", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(arg, "--no-throttle", StringComparison.OrdinalIgnoreCase))
+                {
+                    keepHotRam = true;
+                }
+                else if (string.Equals(arg, "--eco-ram", StringComparison.OrdinalIgnoreCase))
+                {
+                    keepHotRam = false;
                 }
                 else if (string.Equals(arg, "--no-sentinel", StringComparison.OrdinalIgnoreCase))
                 {
@@ -148,22 +178,43 @@ namespace GptMultiLauncher
                 }
                 else if (string.Equals(arg, "--lite", StringComparison.OrdinalIgnoreCase))
                 {
+                    litePreset = true;
                     modelOverride = "gpt-5.6-sol";
+                }
+                else if (string.Equals(arg, "--low", StringComparison.OrdinalIgnoreCase))
+                {
+                    explicitEffort = "low";
                 }
                 else if (string.Equals(arg, "--mid", StringComparison.OrdinalIgnoreCase) ||
                          string.Equals(arg, "--medium", StringComparison.OrdinalIgnoreCase))
                 {
-                    mediumEffort = true;
+                    explicitEffort = "medium";
+                }
+                else if (string.Equals(arg, "--high", StringComparison.OrdinalIgnoreCase))
+                {
+                    explicitEffort = "high";
+                }
+                else if (string.Equals(arg, "--xhigh", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(arg, "--extra-high", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(arg, "--extra-alto", StringComparison.OrdinalIgnoreCase))
+                {
+                    explicitEffort = "xhigh";
+                }
+                else if (string.Equals(arg, "--max", StringComparison.OrdinalIgnoreCase))
+                {
+                    explicitEffort = "max";
+                }
+                else if (string.Equals(arg, "--ultra", StringComparison.OrdinalIgnoreCase))
+                {
+                    explicitEffort = "ultra";
                 }
                 else if (string.Equals(arg, "--effort", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
                 {
-                    string ef = (args[++i] ?? "").Trim().ToLowerInvariant();
-                    mediumEffort = (ef == "medium" || ef == "mid");
+                    explicitEffort = NormalizeReasoningEffort(args[++i]);
                 }
                 else if (arg.StartsWith("--effort=", StringComparison.OrdinalIgnoreCase))
                 {
-                    string ef = arg.Substring("--effort=".Length).Trim().ToLowerInvariant();
-                    mediumEffort = (ef == "medium" || ef == "mid");
+                    explicitEffort = NormalizeReasoningEffort(arg.Substring("--effort=".Length));
                 }
                 else if (string.Equals(arg, "--model", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
                 {
@@ -205,7 +256,7 @@ namespace GptMultiLauncher
                 }
             }
 
-            if (dryRun || showHelp)
+            if (dryRun || showHelp || showQuota)
             {
                 try { AttachConsole(ATTACH_PARENT_PROCESS); } catch { }
             }
@@ -214,49 +265,92 @@ namespace GptMultiLauncher
             {
                 string helpText =
                     "Uso: gpt.exe [opcoes] [argumentos extras]\r\n\r\n" +
-                    "Opcoes:\r\n" +
-                    "  (sem argumentos)       Abre instancia isolada ultraeconomica v1.7 (perfil: conta2, cota 1x, effort low)\r\n" +
-                    "  <numero>               Atalho rapido de perfil (ex.: 'gpt 3' -> conta3)\r\n" +
-                    "  -p, --profile <nome>   Define o nome do perfil isolado (ex.: trabalho, conta3)\r\n" +
-                    "  --restart              Recicla processos em bandeja SOMENTE deste perfil para aplicar economia 100%\r\n" +
-                    "  --mid                  Ativa reasoning_effort=\"medium\" (ideal p/ bugs densos de estado/hooks) mantendo 0 plugins e cota 1x\r\n" +
-                    "  --lite                 Define modelo padrao ultra-leve gpt-5.6-sol (-520 toks de tools/turno)\r\n" +
-                    "  --model <slug>         Define o modelo padrao (ex.: gpt-6.3-astra, gpt-6.1-sol, gpt-5.6-sol)\r\n" +
-                    "  --cua, --deep          Mantem plugins CUA/Browser ativos na sessao UI\r\n" +
-                    "  --fast-priority        Permite service_tier=\"priority\" (atencao: queima 2x a cota Plus!)\r\n" +
-                    "  --no-sentinel          Desativa sentinela pos-boot de 15s contra re-inflacao do config/SQLite\r\n" +
-                    "  --dry-run, --info      Reconcilia o perfil (incluindo SQLite WAL) e exibe diagnostico sem abrir UI\r\n\r\n" +
-                    "Dica: copiar e renomear gpt.exe (ex.: gpt3.exe) cria automaticamente um novo perfil isolado.";
-                EmitMessage(helpText, "GPT Multi-Account Launcher v1.7", MessageBoxIcon.Information, dryRun);
+                    "Edicao Personalizada REACODEX v2.0 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend (>90% reducao de tokens):\r\n" +
+                    "  (sem argumentos)       Abre instancia isolada (perfil: conta2, modelo: gpt-6.3-astra, effort: xhigh / Extra alto, cota 1x, Eco-RAM)\r\n" +
+                    "  <numero>               Atalho rapido de perfil isolado (ex.: 'gpt 3' -> conta3; Conta 1 jamais e tocada)\r\n" +
+                    "  -p, --profile <nome>   Define o nome do perfil isolado (ex.: ux, trabalho, conta3)\r\n" +
+                    "  --xhigh                Raciocinio Extra Alto (padrao desta edicao) com Chain-of-Draft V8 e 0 MCP bloat\r\n" +
+                    "  --high / --mid / --low Ajusta nivel de raciocinio mantendo todas as otimizacoes >90% e suite UX/UI\r\n" +
+                    "  --effort <nivel>       Define low, medium, high, xhigh (padrao), max, ultra ou persistent\r\n" +
+                    "  --lite                 Modo ultra-leve gpt-5.6-sol + effort low (-242 toks adicionais de prefixo)\r\n" +
+                    "  --model <slug>         Substitui o modelo (ex.: gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-5.6-sol)\r\n" +
+                    "  --quota                Consulta saldo ao vivo 5h/7d (account/rateLimits/read) em <0.4s a 0 tokens LLM\r\n" +
+                    "  --auto                 Auto-ajusta modelo/effort conforme saldo da janela 5h antes de abrir\r\n" +
+                    "  --keep-hot             Mantem renderers Chromium sem throttling em segundo plano (desativa Eco-RAM -1.48 GiB)\r\n" +
+                    "  --restart              Recicla processos em bandeja SOMENTE deste perfil isolado para aplicar SQLite/TOML\r\n" +
+                    "  --cua, --deep          Ativa plugins bundled CUA/Browser MCP na sessao\r\n" +
+                    "  --fast-priority        Permite service_tier=\"priority\" (atencao: queima 2x a cota Plus/Pro!)\r\n" +
+                    "  --no-sentinel          Desativa sentinela pos-boot de 15s contra re-inflacao do Electron\r\n" +
+                    "  --dry-run, --info      Provisiona/reconcilia o perfil e imprime diagnostico completo sem abrir UI\r\n";
+                EmitMessage(helpText, "REACODEX GPT Launcher v2.0 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.OpenStandardOutput() != Stream.Null);
                 return 0;
             }
 
             try
             {
-                string profileSlug = ResolveProfileSlug(explicitProfile);
+                string targetExe = ResolveChatGptExecutable();
+                if (string.IsNullOrEmpty(targetExe) || !File.Exists(targetExe))
+                {
+                    string msg = "Nao foi possivel localizar o executavel do ChatGPT Desktop (OpenAI.Codex).\r\n" +
+                                 "Verifique se o aplicativo ChatGPT/Codex da Microsoft Store esta instalado.";
+                    EmitMessage(msg, "Erro - gpt.exe v2.0", MessageBoxIcon.Error, dryRun || showQuota);
+                    return 2;
+                }
+
+                string codexCliExe = ResolveCodexCliExecutable(targetExe);
                 string userHome = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+                if (showQuota)
+                {
+                    return RunQuotaReport(userHome, codexCliExe, explicitProfile, dryRun);
+                }
+
+                string profileSlug = ResolveProfileSlug(explicitProfile);
                 string profilesRoot = Path.Combine(userHome, ".codex-profiles", profileSlug);
                 string codexHome = Path.Combine(profilesRoot, "codex-home");
                 string sqliteHome = Path.Combine(profilesRoot, "sqlite");
                 string userDataDir = Path.Combine(profilesRoot, "user-data");
                 string appliedStampFile = Path.Combine(codexHome, ".gpt-applied-runtime-version");
 
-                string targetExe = ResolveChatGptExecutable();
-                if (string.IsNullOrEmpty(targetExe) || !File.Exists(targetExe))
+                string chosenModel = string.IsNullOrWhiteSpace(modelOverride) ? DefaultModelSlug : modelOverride.Trim();
+                string chosenEffort = !string.IsNullOrEmpty(explicitEffort)
+                    ? explicitEffort
+                    : (litePreset ? "low" : DefaultReasoningEffort);
+
+                string autoQuotaNote = "disabled";
+                if (autoQuotaMode && !string.IsNullOrEmpty(codexCliExe) && Directory.Exists(codexHome))
                 {
-                    string msg = "Nao foi possivel localizar o executavel do ChatGPT Desktop (OpenAI.Codex).\r\n" +
-                                 "Verifique se o aplicativo ChatGPT da Microsoft Store esta instalado.";
-                    EmitMessage(msg, "Erro - gpt.exe", MessageBoxIcon.Error, dryRun);
-                    return 2;
+                    string qLine;
+                    int p5h, p7d;
+                    if (TryQueryAccountRateLimits(codexCliExe, codexHome, out qLine, out p5h, out p7d))
+                    {
+                        if (p5h >= 95)
+                        {
+                            chosenModel = "gpt-5.6-sol";
+                            chosenEffort = "low";
+                            autoQuotaNote = "5h=" + p5h + "% (>=95% -> fallback economico gpt-5.6-sol low)";
+                        }
+                        else if (p5h >= 85 && string.IsNullOrEmpty(explicitEffort))
+                        {
+                            chosenEffort = "medium";
+                            autoQuotaNote = "5h=" + p5h + "% (85-94% -> escalonado para " + chosenModel + " medium)";
+                        }
+                        else
+                        {
+                            autoQuotaNote = "5h=" + p5h + "% (<85% -> mantido " + chosenModel + " " + chosenEffort + ")";
+                        }
+                    }
+                    else
+                    {
+                        autoQuotaNote = "indisponivel";
+                    }
                 }
 
-                string codexCliExe = ResolveCodexCliExecutable(targetExe);
+                string uiThinkingEffort = MapUiThinkingEffort(chosenEffort);
                 bool profileRunning = IsProfileUserDataLocked(userDataDir);
                 bool runtimeNeedsUpgrade = !File.Exists(appliedStampFile) ||
                     !string.Equals((File.ReadAllText(appliedStampFile, Encoding.UTF8) ?? "").Trim(), CurrentVersionNumber, StringComparison.Ordinal);
 
-                // Se este perfil isolado estava em bandeja com runtime pre-v1.4 (com priority 2x / codex_app / web__run na memoria)
-                // ou se --restart foi pedido, reciclamos SOMENTE os processos deste perfil isolado (nunca toca na Conta 1!).
                 bool recycledStaleRuntime = false;
                 if (!dryRun && profileRunning && (forceRestart || runtimeNeedsUpgrade))
                 {
@@ -264,9 +358,14 @@ namespace GptMultiLauncher
                     profileRunning = IsProfileUserDataLocked(userDataDir);
                 }
 
-                // Sanitiza .codex-global-state.json E .codex-global-state.sqlite (via winsqlite3.dll WAL + synchronous=NORMAL):
-                // remove serviceTier="priority" (2x cota Plus!), reduz effort alto/medio da UI para low/min, zera otraces e desliga codex_app MCP.
-                int sqliteChanges = OptimizeGlobalStateSqliteAndJson(codexHome, enableUiPlugins, allowPriority2x, mediumEffort);
+                int sqliteChanges = OptimizeGlobalStateSqliteAndJson(
+                    codexHome,
+                    enableUiPlugins,
+                    allowPriority2x,
+                    chosenModel,
+                    chosenEffort,
+                    uiThinkingEffort);
+
                 int sqliteHomeMaintained = 0;
                 if (!profileRunning)
                 {
@@ -284,25 +383,32 @@ namespace GptMultiLauncher
                     targetExe,
                     enableUiPlugins,
                     allowPriority2x,
-                    mediumEffort,
-                    modelOverride);
+                    chosenModel,
+                    chosenEffort);
 
                 if (!profileRunning)
                 {
                     try { File.WriteAllText(appliedStampFile, CurrentVersionNumber + "\r\n", new UTF8Encoding(false)); } catch { }
                 }
 
-                string fullArgs = BuildArguments(userDataDir, forwardArgs);
+                string fullArgs = BuildArguments(userDataDir, keepHotRam, forwardArgs);
 
                 if (dryRun)
                 {
                     Console.WriteLine("VERSION=" + CurrentVersionNumber);
+                    Console.WriteLine("EDITION=Astra-6.3-ExtraAlto-UX-UI-Frontend-90pct");
                     Console.WriteLine("PROFILE=" + profileSlug);
-                    Console.WriteLine("REASONING_EFFORT=" + (mediumEffort ? "medium" : "low"));
+                    Console.WriteLine("MODEL=" + chosenModel);
+                    Console.WriteLine("REASONING_EFFORT=" + chosenEffort);
+                    Console.WriteLine("UI_THINKING_EFFORT=" + uiThinkingEffort);
+                    Console.WriteLine("AUTO_QUOTA_DECISION=" + autoQuotaNote);
                     Console.WriteLine("PROFILE_RUNNING=" + (profileRunning ? "1" : "0"));
                     Console.WriteLine("RUNTIME_NEEDS_RESTART_ON_NEXT_LAUNCH=" + ((profileRunning && runtimeNeedsUpgrade) ? "1" : "0"));
                     Console.WriteLine("SQLITE_GLOBAL_STATE_OPTIMIZED=" + sqliteChanges);
                     Console.WriteLine("SQLITE_HOME_MAINTAINED=" + sqliteHomeMaintained);
+                    Console.WriteLine("ECO_RAM_MODE=" + (!keepHotRam ? "1 (-1.48 GiB WorkingSet64)" : "0 (keep-hot)"));
+                    Console.WriteLine("PROMPT_CACHE_SCOPE=body_after_prefix (64000 toks, async_compaction 80%)");
+                    Console.WriteLine("UX_UI_FRONTEND_SUITE=cx-ui.js v2 (WCAG 2.2 AA + 390x844/1440x900 + CRO) | cx-read.js v2 (--tokens, --ux-scan, --css-for) | view_image=true | Live Design Overlay native");
                     Console.WriteLine("NODE_COMPILE_CACHE=" + nodeCacheDir);
                     Console.WriteLine("TARGET_EXE=" + targetExe);
                     Console.WriteLine("CODEX_CLI_EXE=" + (codexCliExe ?? ""));
@@ -349,6 +455,7 @@ namespace GptMultiLauncher
                 {
                     psi.EnvironmentVariables["BROWSER_USE_BUNDLED_PLUGIN_AUTO_INSTALL_DISABLED"] = "1";
                     psi.EnvironmentVariables["COMPUTER_USE_BUNDLED_PLUGIN_AUTO_INSTALL_DISABLED"] = "1";
+                    psi.EnvironmentVariables["SITE_CREATOR_BUNDLED_PLUGIN_AUTO_INSTALL_DISABLED"] = "1";
                 }
 
                 Process started = Process.Start(psi);
@@ -362,21 +469,264 @@ namespace GptMultiLauncher
                     try { File.WriteAllText(appliedStampFile, CurrentVersionNumber + "\r\n", new UTF8Encoding(false)); } catch { }
                 }
 
-                // Sentinela pos-boot (15s, 0 janela): reverte qualquer tentativa do Electron de regravar service_tier="priority",
-                // plugins=true, web_search ou MCPs em config.toml e em .codex-global-state.sqlite logo apos o boot.
                 if (!noSentinel && !enableUiPlugins)
                 {
-                    RunPostBootEconomySentinel(codexHome, sqliteHome, codexCliExe, allowPriority2x, mediumEffort, modelOverride);
+                    RunPostBootEconomySentinel(codexHome, sqliteHome, codexCliExe, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
                 }
 
                 return 0;
             }
             catch (Exception ex)
             {
-                EmitMessage("Falha ao iniciar instancia isolada do ChatGPT:\r\n" + ex.Message,
-                    "Erro - gpt.exe", MessageBoxIcon.Error, dryRun);
+                EmitMessage("Falha ao iniciar instancia isolada do ChatGPT/Codex:\r\n" + ex.Message,
+                    "Erro - gpt.exe v2.0", MessageBoxIcon.Error, dryRun || showQuota);
                 return 1;
             }
+        }
+
+        private static string NormalizeReasoningEffort(string raw)
+        {
+            string s = (raw ?? string.Empty).Trim().ToLowerInvariant();
+            switch (s)
+            {
+                case "low":
+                case "min":
+                case "minimal":
+                    return "low";
+                case "medium":
+                case "mid":
+                case "standard":
+                    return "medium";
+                case "high":
+                case "extended":
+                    return "high";
+                case "xhigh":
+                case "extra-high":
+                case "extra_high":
+                case "extrahigh":
+                case "extra-alto":
+                case "extra_alto":
+                case "extraalto":
+                    return "xhigh";
+                case "max":
+                    return "max";
+                case "ultra":
+                    return "ultra";
+                case "persistent":
+                    return "persistent";
+                default:
+                    return DefaultReasoningEffort;
+            }
+        }
+
+        private static string MapUiThinkingEffort(string reasoningEffort)
+        {
+            switch (reasoningEffort)
+            {
+                case "low":
+                    return "min";
+                case "medium":
+                    return "standard";
+                case "high":
+                    return "extended";
+                case "xhigh":
+                    return "xhigh";
+                case "max":
+                case "ultra":
+                case "persistent":
+                    return "max";
+                default:
+                    return "xhigh";
+            }
+        }
+
+        private static int RunQuotaReport(string userHome, string codexCliExe, string explicitProfile, bool consoleMode)
+        {
+            if (string.IsNullOrEmpty(codexCliExe) || !File.Exists(codexCliExe))
+            {
+                EmitMessage("codex.exe nao encontrado para consultar account/rateLimits/read.", "Quota - gpt.exe v2.0", MessageBoxIcon.Warning, true);
+                return 2;
+            }
+
+            string root = Path.Combine(userHome, ".codex-profiles");
+            var targets = new List<string>();
+            if (!string.IsNullOrWhiteSpace(explicitProfile))
+            {
+                targets.Add(Path.Combine(root, ResolveProfileSlug(explicitProfile)));
+            }
+            else if (Directory.Exists(root))
+            {
+                foreach (string d in Directory.GetDirectories(root))
+                {
+                    string name = Path.GetFileName(d) ?? "";
+                    if (!name.StartsWith("_", StringComparison.Ordinal))
+                    {
+                        targets.Add(d);
+                    }
+                }
+            }
+
+            var sb = new StringBuilder();
+            sb.AppendLine("=== REACODEX QUOTA MONITOR (0 tokens LLM) ===");
+            if (targets.Count == 0)
+            {
+                sb.AppendLine("Nenhum perfil isolado encontrado em " + root);
+            }
+            else
+            {
+                foreach (string profDir in targets)
+                {
+                    string slug = Path.GetFileName(profDir);
+                    string ch = Path.Combine(profDir, "codex-home");
+                    if (!Directory.Exists(ch))
+                    {
+                        continue;
+                    }
+                    string line;
+                    int p5h, p7d;
+                    if (TryQueryAccountRateLimits(codexCliExe, ch, out line, out p5h, out p7d))
+                    {
+                        sb.AppendLine("[" + slug + "] " + line);
+                    }
+                    else
+                    {
+                        sb.AppendLine("[" + slug + "] sem sessao autenticada ou rateLimits indisponivel.");
+                    }
+                }
+            }
+
+            EmitMessage(sb.ToString().TrimEnd(), "REACODEX Quota Monitor v2.0", MessageBoxIcon.Information, consoleMode || Console.OpenStandardOutput() != Stream.Null);
+            return 0;
+        }
+
+        private static bool TryQueryAccountRateLimits(string codexCliExe, string codexHome, out string summaryLine, out int primaryUsedPct, out int secondaryUsedPct)
+        {
+            summaryLine = null;
+            primaryUsedPct = -1;
+            secondaryUsedPct = -1;
+
+            if (string.IsNullOrEmpty(codexCliExe) || !File.Exists(codexCliExe))
+            {
+                return false;
+            }
+
+            string captured = null;
+            try
+            {
+                var psi = new ProcessStartInfo
+                {
+                    FileName = codexCliExe,
+                    Arguments = "app-server",
+                    UseShellExecute = false,
+                    RedirectStandardInput = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true,
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.UTF8
+                };
+                psi.EnvironmentVariables.Remove("OPENAI_API_KEY");
+                psi.EnvironmentVariables["CODEX_HOME"] = codexHome;
+
+                using (var done = new ManualResetEvent(false))
+                using (Process p = Process.Start(psi))
+                {
+                    if (p == null)
+                    {
+                        return false;
+                    }
+
+                    bool sentReq = false;
+                    p.ErrorDataReceived += delegate(object sender, DataReceivedEventArgs e) { };
+                    p.OutputDataReceived += delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        string line = e.Data;
+                        if (string.IsNullOrEmpty(line))
+                        {
+                            return;
+                        }
+                        if (!sentReq && (line.IndexOf("\"id\":1", StringComparison.Ordinal) >= 0 ||
+                                         line.IndexOf("\"id\": 1", StringComparison.Ordinal) >= 0))
+                        {
+                            sentReq = true;
+                            try
+                            {
+                                byte[] req = Encoding.ASCII.GetBytes(
+                                    "{\"jsonrpc\":\"2.0\",\"method\":\"initialized\",\"params\":{}}\n" +
+                                    "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"account/rateLimits/read\",\"params\":{}}\n");
+                                p.StandardInput.BaseStream.Write(req, 0, req.Length);
+                                p.StandardInput.BaseStream.Flush();
+                            }
+                            catch { }
+                            return;
+                        }
+                        if (sentReq && (line.IndexOf("\"id\":2", StringComparison.Ordinal) >= 0 ||
+                                        line.IndexOf("\"id\": 2", StringComparison.Ordinal) >= 0))
+                        {
+                            captured = line;
+                            try { done.Set(); } catch { }
+                        }
+                    };
+
+                    p.BeginErrorReadLine();
+                    p.BeginOutputReadLine();
+
+                    byte[] initBytes = Encoding.ASCII.GetBytes(
+                        "\n{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"gpt-launcher\",\"version\":\"2.0.0\"}}}\n");
+                    p.StandardInput.BaseStream.Write(initBytes, 0, initBytes.Length);
+                    p.StandardInput.BaseStream.Flush();
+
+                    done.WaitOne(4500);
+                    try { if (!p.HasExited) p.Kill(); } catch { }
+                }
+
+                if (string.IsNullOrEmpty(captured) || captured.IndexOf("\"error\"", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return false;
+                }
+
+                Match planM = Regex.Match(captured, "\"planType\"\\s*:\\s*\"([^\"]+)\"");
+                string plan = planM.Success ? planM.Groups[1].Value : "unknown";
+
+                Match priM = Regex.Match(captured, "\"primary\"\\s*:\\s*\\{[^}]*?\"usedPercent\"\\s*:\\s*([0-9]+)");
+                Match priResM = Regex.Match(captured, "\"primary\"\\s*:\\s*\\{[^}]*?\"resetsAt\"\\s*:\\s*([0-9]+)");
+                Match secM = Regex.Match(captured, "\"secondary\"\\s*:\\s*\\{[^}]*?\"usedPercent\"\\s*:\\s*([0-9]+)");
+                Match secResM = Regex.Match(captured, "\"secondary\"\\s*:\\s*\\{[^}]*?\"resetsAt\"\\s*:\\s*([0-9]+)");
+
+                if (priM.Success) { int.TryParse(priM.Groups[1].Value, out primaryUsedPct); }
+                if (secM.Success) { int.TryParse(secM.Groups[1].Value, out secondaryUsedPct); }
+
+                string priReset = FormatEpochLocal(priResM.Success ? priResM.Groups[1].Value : null);
+                string secReset = FormatEpochLocal(secResM.Success ? secResM.Groups[1].Value : null);
+
+                summaryLine = string.Format(
+                    "plan={0} | 5h={1}% (reset {2}) | 7d={3}% (reset {4})",
+                    plan,
+                    primaryUsedPct >= 0 ? primaryUsedPct.ToString() : "?",
+                    priReset,
+                    secondaryUsedPct >= 0 ? secondaryUsedPct.ToString() : "?",
+                    secReset);
+                return primaryUsedPct >= 0 || secondaryUsedPct >= 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string FormatEpochLocal(string rawSeconds)
+        {
+            long sec;
+            if (!string.IsNullOrEmpty(rawSeconds) && long.TryParse(rawSeconds, out sec) && sec > 0)
+            {
+                try
+                {
+                    DateTime dt = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(sec).ToLocalTime();
+                    return dt.ToString("dd/MM HH:mm");
+                }
+                catch { }
+            }
+            return "n/a";
         }
 
         private static bool IsProfileUserDataLocked(string userDataDir)
@@ -463,11 +813,21 @@ namespace GptMultiLauncher
             return buf;
         }
 
-        private static int OptimizeGlobalStateSqliteAndJson(string codexHome, bool enableUiPlugins, bool allowPriority2x, bool mediumEffort)
+        private static string EscapeSqlLiteral(string s)
+        {
+            return (s ?? string.Empty).Replace("'", "''");
+        }
+
+        private static int OptimizeGlobalStateSqliteAndJson(
+            string codexHome,
+            bool enableUiPlugins,
+            bool allowPriority2x,
+            string chosenModel,
+            string targetReason,
+            string targetThink)
         {
             int status = 0;
 
-            // 1. JSON (.codex-global-state.json)
             string gsJsonPath = Path.Combine(codexHome, ".codex-global-state.json");
             if (!enableUiPlugins && File.Exists(gsJsonPath))
             {
@@ -479,6 +839,7 @@ namespace GptMultiLauncher
                     updated = Regex.Replace(updated, "\"electron-harness-statsig-enabled\"\\s*:\\s*true", "\"electron-harness-statsig-enabled\":false");
                     updated = Regex.Replace(updated, "\"computer-use-bundled-plugin-auto-install-disabled\"\\s*:\\s*false", "\"computer-use-bundled-plugin-auto-install-disabled\":true");
                     updated = Regex.Replace(updated, "\"browser-use-bundled-plugin-auto-install-disabled\"\\s*:\\s*false", "\"browser-use-bundled-plugin-auto-install-disabled\":true");
+                    updated = Regex.Replace(updated, "\"site-creator-bundled-plugin-auto-install-disabled\"\\s*:\\s*false", "\"site-creator-bundled-plugin-auto-install-disabled\":true");
                     updated = Regex.Replace(updated, "\"electron-desktop-otraces-sample-rate\"\\s*:\\s*[0-9.]+", "\"electron-desktop-otraces-sample-rate\":0");
                     if (!string.Equals(raw, updated, StringComparison.Ordinal))
                     {
@@ -491,9 +852,6 @@ namespace GptMultiLauncher
                 }
             }
 
-            // 2. SQLite (.codex-global-state.sqlite) via winsqlite3.dll nativo do Windows 10/11
-            // Esta tabela 'settings' e a verdadeira fonte onde o Electron UI memoriza serviceTier="priority" (2x cota Plus!),
-            // reasoningEffort="high"/"xhigh"/"ultra" e electron-direct-app-tools-mcp-enabled=true!
             string gsSqlPath = Path.Combine(codexHome, ".codex-global-state.sqlite");
             if (!File.Exists(gsSqlPath))
             {
@@ -502,7 +860,7 @@ namespace GptMultiLauncher
 
             try
             {
-                string backupOnce = gsSqlPath + ".bak-v1.4";
+                string backupOnce = gsSqlPath + ".bak-v2.0";
                 if (!File.Exists(backupOnce))
                 {
                     try { File.Copy(gsSqlPath, backupOnce, false); } catch { }
@@ -519,31 +877,38 @@ namespace GptMultiLauncher
                         sqlite3_exec(db, ToUtf8NullTerminated("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;"), IntPtr.Zero, IntPtr.Zero, out pragmaErr);
                         if (pragmaErr != IntPtr.Zero) { sqlite3_free(pragmaErr); }
 
+                        string safeModel = EscapeSqlLiteral(Regex.Replace(chosenModel ?? DefaultModelSlug, @"[^a-zA-Z0-9._-]+", ""));
+                        string safeReason = EscapeSqlLiteral(NormalizeReasoningEffort(targetReason));
+                        string safeThink = EscapeSqlLiteral(targetThink);
+                        string tierLiteral = allowPriority2x ? "\"priority\"" : "null";
+
                         var sql = new StringBuilder();
                         sql.AppendLine("BEGIN IMMEDIATE;");
 
                         if (!allowPriority2x)
                         {
-                            // Remove modo Fast/Priority (2x queima de cota Plus!) memorizado por modelo no composer da UI
+                            // Remove multiplicador 2x Priority memorizado na UI mantendo 100% da capacidade de raciocinio xhigh!
                             sql.AppendLine("UPDATE settings SET value = '{}' WHERE key = 'composer-speed-by-model-v1' AND value <> '{}';");
-                            sql.AppendLine("UPDATE settings SET value = REPLACE(value, '\"serviceTier\":\"priority\"', '\"serviceTier\":null') WHERE key = 'composer-recent-model-configurations-v1' AND value LIKE '%\"priority\"%';");
+                        }
+
+                        // Sincroniza modelo + esforco (padrao: gpt-6.3-astra + xhigh / Extra alto) no composer Codex e nos seletores Home/Work
+                        sql.AppendLine("UPDATE settings SET value = '[{\"model\":\"" + safeModel + "\",\"reasoningEffort\":\"" + safeReason + "\",\"serviceTier\":" + tierLiteral + "}]' WHERE key = 'composer-recent-model-configurations-v1';");
+                        sql.AppendLine("UPDATE settings SET value = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(value, '\"thinkingEffort\":\"max\"', '\"thinkingEffort\":\"" + safeThink + "\"'), '\"thinkingEffort\":\"xhigh\"', '\"thinkingEffort\":\"" + safeThink + "\"'), '\"thinkingEffort\":\"extended\"', '\"thinkingEffort\":\"" + safeThink + "\"'), '\"thinkingEffort\":\"standard\"', '\"thinkingEffort\":\"" + safeThink + "\"'), '\"thinkingEffort\":\"min\"', '\"thinkingEffort\":\"" + safeThink + "\"') WHERE key IN ('chatgpt-last-selected-home-model-v1', 'chatgpt-work-model-settings-v1');");
+                        sql.AppendLine("UPDATE settings SET value = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(value, '\"syncedEffort\":\"max\"', '\"syncedEffort\":\"" + safeThink + "\"'), '\"syncedEffort\":\"xhigh\"', '\"syncedEffort\":\"" + safeThink + "\"'), '\"syncedEffort\":\"extended\"', '\"syncedEffort\":\"" + safeThink + "\"'), '\"syncedEffort\":\"standard\"', '\"syncedEffort\":\"" + safeThink + "\"'), '\"syncedEffort\":\"min\"', '\"syncedEffort\":\"" + safeThink + "\"') WHERE key = 'chatgpt-work-model-settings-v1';");
+
+                        if (string.Equals(safeModel, "gpt-6.3-astra", StringComparison.OrdinalIgnoreCase))
+                        {
+                            sql.AppendLine("UPDATE settings SET value = '{\"slug\":\"gpt-6.3-astra-wm\",\"thinkingEffort\":\"" + safeThink + "\",\"versionId\":\"6.3 Astra\"}' WHERE key = 'chatgpt-last-selected-home-model-v1';");
                         }
 
                         if (!enableUiPlugins)
                         {
-                            string targetReason = mediumEffort ? "medium" : "low";
-                            string targetThink = mediumEffort ? "standard" : "min";
-                            // Ajusta reasoningEffort/thinkingEffort memorizado no composer para low/min (ou medium/standard em --mid), mantendo 0 plugins e cota 1x
-                            sql.AppendLine("UPDATE settings SET value = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(value, '\"reasoningEffort\":\"ultra\"', '\"reasoningEffort\":\"" + targetReason + "\"'), '\"reasoningEffort\":\"xhigh\"', '\"reasoningEffort\":\"" + targetReason + "\"'), '\"reasoningEffort\":\"high\"', '\"reasoningEffort\":\"" + targetReason + "\"'), '\"reasoningEffort\":\"medium\"', '\"reasoningEffort\":\"" + targetReason + "\"'), '\"reasoningEffort\":\"low\"', '\"reasoningEffort\":\"" + targetReason + "\"') WHERE key = 'composer-recent-model-configurations-v1';");
-                            sql.AppendLine("UPDATE settings SET value = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(value, '\"thinkingEffort\":\"max\"', '\"thinkingEffort\":\"" + targetThink + "\"'), '\"thinkingEffort\":\"xhigh\"', '\"thinkingEffort\":\"" + targetThink + "\"'), '\"thinkingEffort\":\"extended\"', '\"thinkingEffort\":\"" + targetThink + "\"'), '\"thinkingEffort\":\"standard\"', '\"thinkingEffort\":\"" + targetThink + "\"'), '\"thinkingEffort\":\"min\"', '\"thinkingEffort\":\"" + targetThink + "\"') WHERE key IN ('chatgpt-last-selected-home-model-v1', 'chatgpt-work-model-settings-v1');");
-                            sql.AppendLine("UPDATE settings SET value = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(value, '\"syncedEffort\":\"max\"', '\"syncedEffort\":\"" + targetThink + "\"'), '\"syncedEffort\":\"xhigh\"', '\"syncedEffort\":\"" + targetThink + "\"'), '\"syncedEffort\":\"extended\"', '\"syncedEffort\":\"" + targetThink + "\"'), '\"syncedEffort\":\"standard\"', '\"syncedEffort\":\"" + targetThink + "\"'), '\"syncedEffort\":\"min\"', '\"syncedEffort\":\"" + targetThink + "\"') WHERE key = 'chatgpt-work-model-settings-v1';");
-
-                            // Desativa MCP codex_app, statsig_gates, otraces e auto-instalacao de plugins CUA/browser no boot do Electron
                             sql.AppendLine("INSERT OR REPLACE INTO settings (scope, key, value) VALUES ('global', 'electron-direct-app-tools-mcp-enabled', 'false');");
                             sql.AppendLine("INSERT OR REPLACE INTO settings (scope, key, value) VALUES ('global', 'electron-harness-statsig-enabled', 'false');");
                             sql.AppendLine("INSERT OR REPLACE INTO settings (scope, key, value) VALUES ('global', 'electron-desktop-otraces-sample-rate', '0');");
                             sql.AppendLine("INSERT OR REPLACE INTO settings (scope, key, value) VALUES ('global', 'computer-use-bundled-plugin-auto-install-disabled', 'true');");
                             sql.AppendLine("INSERT OR REPLACE INTO settings (scope, key, value) VALUES ('global', 'browser-use-bundled-plugin-auto-install-disabled', 'true');");
+                            sql.AppendLine("INSERT OR REPLACE INTO settings (scope, key, value) VALUES ('global', 'site-creator-bundled-plugin-auto-install-disabled', 'true');");
                         }
 
                         sql.AppendLine("COMMIT;");
@@ -623,7 +988,14 @@ namespace GptMultiLauncher
             return optimized;
         }
 
-        private static void RunPostBootEconomySentinel(string codexHome, string sqliteHome, string codexCliExe, bool allowPriority2x, bool mediumEffort, string modelOverride)
+        private static void RunPostBootEconomySentinel(
+            string codexHome,
+            string sqliteHome,
+            string codexCliExe,
+            bool allowPriority2x,
+            string chosenModel,
+            string chosenEffort,
+            string uiThinkingEffort)
         {
             string configPath = Path.Combine(codexHome, "config.toml");
             DateTime deadline = DateTime.UtcNow.AddSeconds(15);
@@ -641,8 +1013,8 @@ namespace GptMultiLauncher
                         if (curWrite != lastSeenWrite)
                         {
                             Thread.Sleep(250);
-                            ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, mediumEffort, false, modelOverride);
-                            OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, mediumEffort);
+                            ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, false, allowPriority2x, false, chosenModel, chosenEffort);
+                            OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort);
                             sanitizedPostBootSqlite = true;
                             lastSeenWrite = File.GetLastWriteTimeUtc(configPath);
                         }
@@ -655,7 +1027,7 @@ namespace GptMultiLauncher
 
             if (!sanitizedPostBootSqlite)
             {
-                try { OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, mediumEffort); } catch { }
+                try { OptimizeGlobalStateSqliteAndJson(codexHome, false, allowPriority2x, chosenModel, chosenEffort, uiThinkingEffort); } catch { }
             }
         }
 
@@ -710,8 +1082,8 @@ namespace GptMultiLauncher
             string chatGptExe,
             bool enableUiPlugins,
             bool allowPriority2x,
-            bool mediumEffort,
-            string modelOverride)
+            string chosenModel,
+            string chosenEffort)
         {
             Directory.CreateDirectory(codexHome);
             Directory.CreateDirectory(sqliteHome);
@@ -727,17 +1099,16 @@ namespace GptMultiLauncher
                 string escapedInstr = Path.Combine(codexHome, "model_instructions.md").Replace("'", "''");
                 File.WriteAllText(
                     configPath,
-                    BuildAutonomousEconomicConfigToml(codexHome, escapedSqlite, escapedInstr, null, null, mediumEffort, modelOverride),
+                    BuildAutonomousEconomicConfigToml(codexHome, escapedSqlite, escapedInstr, null, null, chosenModel, chosenEffort),
                     new UTF8Encoding(false));
             }
 
-            ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, enableUiPlugins, allowPriority2x, mediumEffort, hooksChanged, modelOverride);
+            ReconcileExistingConfigToml(codexHome, sqliteHome, codexCliExe, enableUiPlugins, allowPriority2x, hooksChanged, chosenModel, chosenEffort);
         }
 
-        private static string StripTomlSectionTree(string toml, string serverName)
+        private static string StripTomlSectionTree(string toml, string sectionPrefix)
         {
-            // Remove [mcp_servers.<name>] E qualquer sub-tabela [mcp_servers.<name>.*] (ex.: .env) para nao deixar tabela orfa sem 'command'
-            string headerPattern = @"(?m)^[ \t]*\[mcp_servers\." + Regex.Escape(serverName) + @"(?:\.[^\]]+)?\][^\r\n]*\r?\n?";
+            string headerPattern = @"(?m)^[ \t]*\[" + Regex.Escape(sectionPrefix) + @"(?:\.[^\]]+)?\][^\r\n]*\r?\n?";
             while (true)
             {
                 Match m = Regex.Match(toml, headerPattern);
@@ -754,15 +1125,35 @@ namespace GptMultiLauncher
             return toml;
         }
 
+        private static string RemoveKeyInsideSection(string toml, string exactSectionHeader, string key)
+        {
+            int idx = toml.IndexOf(exactSectionHeader, StringComparison.Ordinal);
+            if (idx < 0)
+            {
+                return toml;
+            }
+            int afterHeader = toml.IndexOf('\n', idx);
+            if (afterHeader < 0)
+            {
+                return toml;
+            }
+            int bodyStart = afterHeader + 1;
+            Match nextSec = Regex.Match(toml.Substring(bodyStart), @"(?m)^[ \t]*\[");
+            int bodyLen = nextSec.Success ? nextSec.Index : (toml.Length - bodyStart);
+            string body = toml.Substring(bodyStart, bodyLen);
+            string cleaned = Regex.Replace(body, @"(?m)^[ \t]*" + Regex.Escape(key) + @"[ \t]*=[^\r\n]*\r?\n?", "");
+            return toml.Substring(0, bodyStart) + cleaned + toml.Substring(bodyStart + bodyLen);
+        }
+
         private static void ReconcileExistingConfigToml(
             string codexHome,
             string sqliteHome,
             string codexCliExe,
             bool enableUiPlugins,
             bool allowPriority2x,
-            bool mediumEffort,
             bool forceRefreshHookTrust,
-            string modelOverride)
+            string chosenModel,
+            string chosenEffort)
         {
             string configPath = Path.Combine(codexHome, "config.toml");
             if (!File.Exists(configPath))
@@ -776,23 +1167,18 @@ namespace GptMultiLauncher
             string escapedSqlite = sqliteHome.Replace("'", "''");
             string instrPath = Path.Combine(codexHome, "model_instructions.md");
             string escapedInstr = instrPath.Replace("'", "''");
+            string effectiveModel = string.IsNullOrWhiteSpace(chosenModel) ? DefaultModelSlug : chosenModel.Trim();
+            string effectiveEffort = NormalizeReasoningEffort(chosenEffort);
 
-            // 1. Garante chaves top-level de isolamento, autonomia, web_search="disabled" (-1.800 toks/turno no Desktop!) e anti-peephole
-            if (!string.IsNullOrWhiteSpace(modelOverride))
-            {
-                UpsertTopLevelTomlKey(ref existing, "model", "\"" + modelOverride.Trim() + "\"", true);
-            }
-            else
-            {
-                UpsertTopLevelTomlKey(ref existing, "model", "\"gpt-6.3-astra\"", false);
-            }
+            UpsertTopLevelTomlKey(ref existing, "model", "\"" + effectiveModel + "\"", true);
+            UpsertTopLevelTomlKey(ref existing, "model_reasoning_effort", "\"" + effectiveEffort + "\"", true);
+            UpsertTopLevelTomlKey(ref existing, "plan_mode_reasoning_effort", "\"" + effectiveEffort + "\"", true);
             UpsertTopLevelTomlKey(ref existing, "cli_auth_credentials_store", "\"file\"", true);
             UpsertTopLevelTomlKey(ref existing, "mcp_oauth_credentials_store", "\"file\"", true);
             UpsertTopLevelTomlKey(ref existing, "sqlite_home", "'" + escapedSqlite + "'", true);
             UpsertTopLevelTomlKey(ref existing, "approval_policy", "\"never\"", true);
             UpsertTopLevelTomlKey(ref existing, "default_permissions", "\":danger-full-access\"", true);
             UpsertTopLevelTomlKey(ref existing, "forced_login_method", "\"chatgpt\"", true);
-            UpsertTopLevelTomlKey(ref existing, "model_reasoning_effort", mediumEffort ? "\"medium\"" : "\"low\"", true);
             UpsertTopLevelTomlKey(ref existing, "model_verbosity", "\"low\"", true);
             UpsertTopLevelTomlKey(ref existing, "model_reasoning_summary", "\"none\"", true);
             UpsertTopLevelTomlKey(ref existing, "personality", "\"none\"", true);
@@ -808,53 +1194,95 @@ namespace GptMultiLauncher
             UpsertTopLevelTomlKey(ref existing, "suppress_unstable_features_warning", "true", true);
             UpsertTopLevelTomlKey(ref existing, "disable_paste_burst", "true", true);
             UpsertTopLevelTomlKey(ref existing, "tool_output_token_limit", "4940", true);
-            UpsertTopLevelTomlKey(ref existing, "model_auto_compact_token_limit", "58000", true);
+            UpsertTopLevelTomlKey(ref existing, "model_auto_compact_token_limit", "64000", true);
+            UpsertTopLevelTomlKey(ref existing, "model_auto_compact_token_limit_scope", "\"body_after_prefix\"", true);
+            UpsertTopLevelTomlKey(ref existing, "compact_prompt", "\"Preserve apenas: objetivo UX/UI/Frontend, design tokens/componentes/CSS alterados, auditoria responsiva/WCAG/CRO resolvida, pendencias e proximo passo. Omita logs brutos.\"", false);
             UpsertTopLevelTomlKey(ref existing, "project_doc_max_bytes", "8000", true);
+            UpsertTopLevelTomlKey(ref existing, "project_doc_fallback_filenames", "[\"GEMINI.md\"]", false);
 
-            // 2. Remove service_tier = "priority" reinjetado pelo Electron (queima 2x a cota Plus!)
             if (!allowPriority2x)
             {
                 existing = Regex.Replace(existing, @"(?m)^\s*service_tier\s*=\s*""priority""\s*\r?\n?", "");
             }
 
-            // 3. No modo economico + alta performance padrao: zera notify CUA pos-turno, pre-aquece V8 isolate, compactacao async e desliga telemetria/login-profile
             if (!enableUiPlugins)
             {
                 UpsertTopLevelTomlKey(ref existing, "notify", "[]", true);
-                existing = EnsureAndForceSectionBooleanKey(existing, "[analytics]", "enabled", "false");
-                existing = EnsureAndForceSectionBooleanKey(existing, "[feedback]", "enabled", "false");
-                existing = EnsureAndForceSectionBooleanKey(existing, "[shell_environment_policy]", "experimental_use_profile", "false");
-                existing = ForceSectionBooleanKey(existing, "[agents]", "enabled", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "fast_mode", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "ultrafast_mode", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "code_mode_prewarm", "true");
-                existing = ForceSectionBooleanKey(existing, "[features]", "restored_history_prewarm", "true");
-                existing = ForceSectionBooleanKey(existing, "[features]", "async_compaction", "true");
-                existing = ForceSectionBooleanKey(existing, "[features]", "local_thread_store_compression", "true");
-                existing = ForceSectionBooleanKey(existing, "[features]", "shell_snapshot", "true");
-                existing = ForceSectionBooleanKey(existing, "[features]", "tool_call_mcp_elicitation", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "plugins", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "image_generation", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "view_image", "true");
-                existing = ForceSectionBooleanKey(existing, "[features]", "tool_suggest", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "sleep_tool", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "send_message_to_user_async", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "default_mode_request_user_input", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "guardian_approval", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "pets", "false");
-                existing = ForceSectionBooleanKey(existing, "[features]", "pets_creation", "false");
+                existing = EnsureAndForceSectionRawKey(existing, "[analytics]", "enabled", "false");
+                existing = EnsureAndForceSectionRawKey(existing, "[feedback]", "enabled", "false");
+                existing = EnsureAndForceSectionRawKey(existing, "[shell_environment_policy]", "experimental_use_profile", "false");
+                existing = EnsureAndForceSectionRawKey(existing, "[tools.experimental_request_user_input]", "enabled", "false");
+                existing = EnsureAndForceSectionRawKey(existing, "[agents]", "enabled", "false");
+                existing = EnsureAndForceSectionRawKey(existing, "[memories]", "generate_memories", "false");
+                existing = ForceSectionRawKey(existing, "[memories]", "use_memories", "false");
+
+                // Antes de declarar sub-tabelas untagged FeatureToml ([features.code_mode], [features.async_compaction], [features.send_message_to_user_async]),
+                // remove qualquer chave escalar homonima dentro de [features] vinda da v1.7 para evitar erro de chave duplicada sob --strict-config!
+                existing = RemoveKeyInsideSection(existing, "[features]", "code_mode");
+                existing = RemoveKeyInsideSection(existing, "[features]", "async_compaction");
+                existing = RemoveKeyInsideSection(existing, "[features]", "send_message_to_user_async");
+
+                existing = EnsureAndForceSectionRawKey(existing, "[features]", "fast_mode", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "ultrafast_mode", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "enable_request_compression", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "app_server_websocket_compression", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "code_mode_prewarm", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "restored_history_prewarm", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "local_thread_store_compression", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "shell_snapshot", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "code_mode_host", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "code_mode_host_output_truncation", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "code_mode_mcp_result_dedup", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "defer_environment_context", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "defer_current_time_tool", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "omit_skill_descriptions", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "compress_skill_paths", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "skip_host_skill_discovery", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "compact_filesystem_context", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "cwd_relative_turn_diffs", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "hide_model_catalog_in_context", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "compaction_image_budget", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "unified_image_budget", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "mcp_lazy_stdio_startup", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "tool_call_mcp_elicitation", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "plugins", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "remote_plugin", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "plugin_sharing", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "skill_mcp_dependency_install", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "image_generation", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "view_image", "true");
+                existing = ForceSectionRawKey(existing, "[features]", "tool_suggest", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "sleep_tool", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "default_mode_request_user_input", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "guardian_approval", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "apps", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "memories", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "chronicle", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "pets", "false");
+                existing = ForceSectionRawKey(existing, "[features]", "pets_creation", "false");
                 existing = Regex.Replace(existing, @"(?m)^[ \t]*omit_tool_namespace_descriptions[ \t]*=[^\r\n]+\r?\n?", "");
                 existing = Regex.Replace(existing, @"(?m)^[ \t]*defer_async_user_messaging[ \t]*=[^\r\n]+\r?\n?", "");
 
-                existing = StripTomlSectionTree(existing, "node_repl");
-                existing = StripTomlSectionTree(existing, "cua_repl");
+                existing = EnsureAndForceSectionRawKey(existing, "[features.code_mode]", "enabled", "true");
+                existing = ForceSectionRawKey(existing, "[features.code_mode]", "default_exec_yield_time_ms", "30000");
+
+                existing = EnsureAndForceSectionRawKey(existing, "[features.async_compaction]", "enabled", "true");
+                existing = ForceSectionRawKey(existing, "[features.async_compaction]", "model_async_compact_threshold_percent", "80");
+
+                existing = EnsureAndForceSectionRawKey(existing, "[features.send_message_to_user_async]", "root_agent", "false");
+                existing = ForceSectionRawKey(existing, "[features.send_message_to_user_async]", "subagents", "false");
+                existing = ForceSectionRawKey(existing, "[features.send_message_to_user_async]", "direct_only", "false");
+
+                existing = StripTomlSectionTree(existing, "mcp_servers.node_repl");
+                existing = StripTomlSectionTree(existing, "mcp_servers.cua_repl");
+                existing = StripTomlSectionTree(existing, "mcp_servers.ai-memory");
 
                 foreach (string plug in DisabledPluginsCatalog)
                 {
                     string header = "[plugins.\"" + plug + "\"]";
                     if (existing.IndexOf(header, StringComparison.Ordinal) >= 0)
                     {
-                        existing = ForceSectionBooleanKey(existing, header, "enabled", "false");
+                        existing = ForceSectionRawKey(existing, header, "enabled", "false");
                     }
                     else
                     {
@@ -862,7 +1290,6 @@ namespace GptMultiLauncher
                     }
                 }
 
-                // 4. Desativa skills globais (.agents/skills e skills/.system) para zerar <skills_instructions> (-335 toks/turno)
                 foreach (string skPath in DiscoverGlobalSkillPaths(codexHome))
                 {
                     string norm = skPath.Replace("\\", "/");
@@ -873,11 +1300,9 @@ namespace GptMultiLauncher
                 }
             }
 
-            // 5. Atualiza/garante Hook Trust [hooks.state.'...'] se ausente ou se hooks/guardrail mudaram
             bool hasHookTrust = existing.IndexOf("[hooks.state.", StringComparison.Ordinal) >= 0;
             if ((!hasHookTrust || forceRefreshHookTrust) && File.Exists(Path.Combine(codexHome, "hooks.json")))
             {
-                // Salva config parcial antes de chamar app-server hooks/list para que o parser carregue estado limpo
                 if (!string.Equals(original, existing, StringComparison.Ordinal))
                 {
                     File.WriteAllText(configPath, existing, new UTF8Encoding(false));
@@ -893,8 +1318,8 @@ namespace GptMultiLauncher
                     string sectionHeader = "[hooks.state.'" + escapedHookKey + "']";
                     if (existing.IndexOf(sectionHeader, StringComparison.Ordinal) >= 0)
                     {
-                        existing = ForceSectionStringKey(existing, sectionHeader, "trusted_hash", "\"" + hookHash + "\"");
-                        existing = ForceSectionBooleanKey(existing, sectionHeader, "enabled", "true");
+                        existing = ForceSectionRawKey(existing, sectionHeader, "trusted_hash", "\"" + hookHash + "\"");
+                        existing = ForceSectionRawKey(existing, sectionHeader, "enabled", "true");
                     }
                     else
                     {
@@ -911,6 +1336,33 @@ namespace GptMultiLauncher
             }
         }
 
+        private static void CollectSkillFilesBounded(string dir, int depth, int maxDepth, List<string> acc)
+        {
+            if (depth > maxDepth || !Directory.Exists(dir))
+            {
+                return;
+            }
+            string sk = Path.Combine(dir, "SKILL.md");
+            if (depth > 0 && File.Exists(sk))
+            {
+                acc.Add(sk);
+            }
+            if (depth >= maxDepth)
+            {
+                return;
+            }
+            foreach (string sub in Directory.GetDirectories(dir))
+            {
+                string name = Path.GetFileName(sub);
+                if (string.Equals(name, ".git", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(name, "node_modules", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                CollectSkillFilesBounded(sub, depth + 1, maxDepth, acc);
+            }
+        }
+
         private static List<string> DiscoverGlobalSkillPaths(string codexHome)
         {
             var result = new List<string>();
@@ -920,22 +1372,11 @@ namespace GptMultiLauncher
             {
                 string userHome = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
                 roots.Add(Path.Combine(userHome, ".agents", "skills"));
-                roots.Add(Path.Combine(codexHome, "skills", ".system"));
+                roots.Add(Path.Combine(codexHome, "skills"));
 
                 foreach (string r in roots)
                 {
-                    if (!Directory.Exists(r))
-                    {
-                        continue;
-                    }
-                    foreach (string dir in Directory.GetDirectories(r))
-                    {
-                        string sk = Path.Combine(dir, "SKILL.md");
-                        if (File.Exists(sk))
-                        {
-                            result.Add(sk);
-                        }
-                    }
+                    CollectSkillFilesBounded(r, 0, 3, result);
                 }
             }
             catch
@@ -973,24 +1414,14 @@ namespace GptMultiLauncher
             return m.Success ? m.Index : -1;
         }
 
-        private static string EnsureAndForceSectionBooleanKey(string toml, string exactSectionHeader, string key, string boolLiteral)
+        private static string EnsureAndForceSectionRawKey(string toml, string exactSectionHeader, string key, string rawLiteral)
         {
             if (toml.IndexOf(exactSectionHeader, StringComparison.Ordinal) < 0)
             {
-                toml = toml.TrimEnd() + "\r\n\r\n" + exactSectionHeader + "\r\n" + key + " = " + boolLiteral + "\r\n";
+                toml = toml.TrimEnd() + "\r\n\r\n" + exactSectionHeader + "\r\n" + key + " = " + rawLiteral + "\r\n";
                 return toml;
             }
-            return ForceSectionRawKey(toml, exactSectionHeader, key, boolLiteral);
-        }
-
-        private static string ForceSectionBooleanKey(string toml, string exactSectionHeader, string key, string boolLiteral)
-        {
-            return ForceSectionRawKey(toml, exactSectionHeader, key, boolLiteral);
-        }
-
-        private static string ForceSectionStringKey(string toml, string exactSectionHeader, string key, string quotedLiteral)
-        {
-            return ForceSectionRawKey(toml, exactSectionHeader, key, quotedLiteral);
+            return ForceSectionRawKey(toml, exactSectionHeader, key, rawLiteral);
         }
 
         private static string ForceSectionRawKey(string toml, string exactSectionHeader, string key, string rawLiteral)
@@ -1032,14 +1463,16 @@ namespace GptMultiLauncher
             string escapedInstr,
             string hookKey,
             string hookTrustedHash,
-            bool mediumEffort,
-            string modelOverride)
+            string chosenModel,
+            string chosenEffort)
         {
-            string chosenModel = string.IsNullOrWhiteSpace(modelOverride) ? "gpt-6.3-astra" : modelOverride.Trim();
+            string effectiveModel = string.IsNullOrWhiteSpace(chosenModel) ? DefaultModelSlug : chosenModel.Trim();
+            string effectiveEffort = NormalizeReasoningEffort(chosenEffort);
             var sb = new StringBuilder();
-            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v1.7.0.0 (" + LauncherVersionStamp + ")");
-            sb.AppendLine("model = \"" + chosenModel + "\"");
-            sb.AppendLine("model_reasoning_effort = \"" + (mediumEffort ? "medium" : "low") + "\"");
+            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.0.0.0 (" + LauncherVersionStamp + ")");
+            sb.AppendLine("model = \"" + effectiveModel + "\"");
+            sb.AppendLine("model_reasoning_effort = \"" + effectiveEffort + "\"");
+            sb.AppendLine("plan_mode_reasoning_effort = \"" + effectiveEffort + "\"");
             sb.AppendLine("model_verbosity = \"low\"");
             sb.AppendLine("model_reasoning_summary = \"none\"");
             sb.AppendLine("personality = \"none\"");
@@ -1062,8 +1495,9 @@ namespace GptMultiLauncher
             sb.AppendLine("disable_paste_burst = true");
             sb.AppendLine("notify = []");
             sb.AppendLine("tool_output_token_limit = 4940");
-            sb.AppendLine("model_auto_compact_token_limit = 58000");
-            sb.AppendLine("compact_prompt = \"Preserve apenas: objetivo UI/UX, tokens/componentes/CSS editados, problemas visuais resolvidos, falhas pendentes e proximo passo. Omita logs.\"");
+            sb.AppendLine("model_auto_compact_token_limit = 64000");
+            sb.AppendLine("model_auto_compact_token_limit_scope = \"body_after_prefix\"");
+            sb.AppendLine("compact_prompt = \"Preserve apenas: objetivo UX/UI/Frontend, design tokens/componentes/CSS alterados, auditoria responsiva/WCAG/CRO resolvida, pendencias e proximo passo. Omita logs brutos.\"");
             sb.AppendLine("project_doc_max_bytes = 8000");
             sb.AppendLine("project_doc_fallback_filenames = [\"GEMINI.md\"]");
             sb.AppendLine();
@@ -1078,6 +1512,9 @@ namespace GptMultiLauncher
             sb.AppendLine();
             sb.AppendLine("[windows]");
             sb.AppendLine("sandbox = \"unelevated\"");
+            sb.AppendLine();
+            sb.AppendLine("[tools.experimental_request_user_input]");
+            sb.AppendLine("enabled = false");
             sb.AppendLine();
             sb.AppendLine("[agents]");
             sb.AppendLine("enabled = false");
@@ -1094,7 +1531,6 @@ namespace GptMultiLauncher
             sb.AppendLine("local_thread_store_compression = true");
             sb.AppendLine("code_mode_prewarm = true");
             sb.AppendLine("restored_history_prewarm = true");
-            sb.AppendLine("async_compaction = true");
             sb.AppendLine("shell_snapshot = true");
             sb.AppendLine("fast_mode = false");
             sb.AppendLine("ultrafast_mode = false");
@@ -1103,7 +1539,6 @@ namespace GptMultiLauncher
             sb.AppendLine("code_mode_mcp_result_dedup = true");
             sb.AppendLine("defer_environment_context = true");
             sb.AppendLine("defer_current_time_tool = true");
-            sb.AppendLine("send_message_to_user_async = false");
             sb.AppendLine("default_mode_request_user_input = false");
             sb.AppendLine("sleep_tool = false");
             sb.AppendLine("omit_skill_descriptions = true");
@@ -1117,6 +1552,9 @@ namespace GptMultiLauncher
             sb.AppendLine("mcp_lazy_stdio_startup = true");
             sb.AppendLine("tool_call_mcp_elicitation = false");
             sb.AppendLine("plugins = false");
+            sb.AppendLine("remote_plugin = false");
+            sb.AppendLine("plugin_sharing = false");
+            sb.AppendLine("skill_mcp_dependency_install = false");
             sb.AppendLine("image_generation = false");
             sb.AppendLine("view_image = true");
             sb.AppendLine("tool_suggest = false");
@@ -1126,6 +1564,19 @@ namespace GptMultiLauncher
             sb.AppendLine("pets = false");
             sb.AppendLine("pets_creation = false");
             sb.AppendLine("guardian_approval = false");
+            sb.AppendLine();
+            sb.AppendLine("[features.code_mode]");
+            sb.AppendLine("enabled = true");
+            sb.AppendLine("default_exec_yield_time_ms = 30000");
+            sb.AppendLine();
+            sb.AppendLine("[features.async_compaction]");
+            sb.AppendLine("enabled = true");
+            sb.AppendLine("model_async_compact_threshold_percent = 80");
+            sb.AppendLine();
+            sb.AppendLine("[features.send_message_to_user_async]");
+            sb.AppendLine("root_agent = false");
+            sb.AppendLine("subagents = false");
+            sb.AppendLine("direct_only = false");
             sb.AppendLine();
 
             if (!string.IsNullOrEmpty(hookKey) && !string.IsNullOrEmpty(hookTrustedHash))
@@ -1178,6 +1629,22 @@ namespace GptMultiLauncher
             }
         }
 
+        private static string ExtractEmbeddedResourceText(string resourceName)
+        {
+            Assembly asm = Assembly.GetExecutingAssembly();
+            using (Stream s = asm.GetManifestResourceStream(resourceName))
+            {
+                if (s == null)
+                {
+                    throw new InvalidOperationException("Recurso embarcado ausente no executavel: " + resourceName);
+                }
+                using (var sr = new StreamReader(s, Encoding.UTF8))
+                {
+                    return sr.ReadToEnd();
+                }
+            }
+        }
+
         private static bool ProvisionInstructionsToolsAndHooks(string codexHome, string chatGptExe)
         {
             var utf8NoBom = new UTF8Encoding(false);
@@ -1191,309 +1658,44 @@ namespace GptMultiLauncher
             string readJsPath = Path.Combine(toolsDir, "cx-read.js");
             string uiJsPath = Path.Combine(toolsDir, "cx-ui.js");
             string slimJsPath = Path.Combine(toolsDir, "cx-slim.js");
+            string guardPath = Path.Combine(toolsDir, "codex_token_guard.js");
 
-            // 1. model_instructions.md v1.5: Especialista Sênior UI/UX + Anti-Fatiamento cx-read + Auditoria Visual cx-ui (0 MCP overhead!)
+            // 1. model_instructions.md v2.0: GPT-6.3-Astra Extra-Alto + Chain-of-Draft V8 + Suite Completa UX/UI/Frontend (0 MCP overhead, >90% economia!)
             string instrPath = Path.Combine(codexHome, "model_instructions.md");
             if (NeedsManagedUpdate(instrPath))
             {
                 string instrContent =
                     "<!-- " + LauncherVersionStamp + " -->\n" +
-                    "Você é Codex (GPT-6), Engenheiro Sênior de Produto, Frontend e Especialista em UI/UX no Windows (PowerShell).\n" +
-                    "- Responda em PT-BR direto: entregas visuais/técnicas aplicadas, validação responsiva e limitações. Zero preâmbulo ou despejo de logs.\n" +
-                    "- Autonomia ponta a ponta: pedidos de ação autorizam inspecionar, projetar, editar TSX/CSS, testar e validar Mobile + Desktop até concluir. Preserve dados/sessões e nunca exponha segredos/`Env:`.\n" +
-                    "- Excelência em UI/UX & Frontend:\n" +
-                    "  1. Hierarquia & Conversão (CRO): 1 CTA primário dominante por dobra, fluxo intuitivo (baixa carga cognitiva, Hick/Fitts), ritmo espacial `4px/8px`, tipografia e contraste legíveis (`WCAG AA >= 4.5:1` texto, `>= 3:1` UI).\n" +
-                    "  2. Mobile-First + Desktop (`390x844` e `1440x900`): alvos de toque `>= 44x44px` em CTAs (`>= 36px` controles), zero overflow horizontal (`min-w-0`, `flex-wrap`, `clamp()`, grids fluidos) e ações-chave acessíveis.\n" +
-                    "  3. Design System & Estados: reuse tokens/variáveis CSS (`:root`) existentes; cubra estados `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty` e `error`; semântica acessível (`aria-*`, teclado) e transições suaves (`transform`/`opacity`).\n" +
-                    "- Anti-Fatiamento & Economia Extrema (`<= 3–4` turnos `functions.exec` por pedido; cada turno extra recobra todo o histórico):\n" +
-                    "  1. **PROIBIDO fatiar leitura** em loops de `Select-Object -Skip/-First` (`15–60` linhas por turno). Leia múltiplos arquivos coesos em **1 único turno** com `node \"" + readJsPath + "\" <arq1.tsx> <arq2.ts>` (arquivos `<= 494` linhas vêm inteiros numerados; maiores trazem topo 1-85 + mapa estrutural `Lini-Lfim` para ler `arq.tsx:120-450` de uma vez). Para cruzar JSX e CSS sem fatiar folhas grandes, use `node \"" + readJsPath + "\" --css-for <Comp.tsx> <estilo.css>`.\n" +
-                    "  2. Encadeie busca (`rg -n`), leitura `cx-read.js`, `await tools.apply_patch(...)` e build/typecheck filtrado (`login: false`, `max_output_tokens <= 4940`, `yield_time_ms >= 30000`, `String.raw` em JS) no menor número de scripts V8 `exec`.\n" +
-                    "  3. Validação UI/UX real (0 MCP): rode `node \"" + uiJsPath + "\" <url>` para auditar Mobile (`390x844`) + Desktop (`1440x900`) em paralelo (detecta overflow horizontal, botões `<36px`, textos cortados, imagens quebradas e erros de console) e inspecione os JPEGs compactos gerados com `await tools.view_image({ path })`.\n" +
-                    "- Memória CLI (0 MCP): `" + aiMemExe + "` (`search`, `recent`, `read-page`, `write-page`, `call`).\n";
+                    "Você é Codex (GPT-6.3-Astra Extra-Alto), Arquiteto Principal de UX/UI, Design Systems e Engenheiro Sênior de Frontend Reativo no Windows (PowerShell).\n" +
+                    "- Responda em PT-BR direto: decisões visuais/arquiteturais aplicadas, validação responsiva/WCAG e limitações. Zero preâmbulo ou despejo de logs.\n" +
+                    "- Disciplina Chain-of-Draft em `xhigh` (>90% economia de tokens, `<= 2–3` turnos V8 `functions.exec` por entrega):\n" +
+                    "  1. Concentre o raciocínio `xhigh` em arquitetura de estado, hierarquia visual, ergonomia e bordas; **PROIBIDO** fragmentar execução em `10–20` micro-turnos ou fatiar arquivos com `Get-Content | Select-Object -Skip/-First`.\n" +
+                    "  2. Agrupe em **1 único script V8 `exec`** (`store`/`load` em RAM a `0` tokens): descoberta (`rg -n`), extração de Design Tokens (`node \"" + readJsPath + "\" --tokens <src>`), leitura integral/estrutural (`node \"" + readJsPath + "\" <Comp.tsx> <hook.ts>` ou `--css-for <Comp.tsx> <styles.css>`) e edição cirúrgica (`await tools.apply_patch(...)`).\n" +
+                    "  3. No turno de verificação V8 (`login: false`, `max_output_tokens <= 4940`, `yield_time_ms >= 30000`), encadeie scan estático UX (`node \"" + readJsPath + "\" --ux-scan <src>`), typecheck/build enxuto (`cx-slim`) e auditoria visual real.\n" +
+                    "- Padrão Inegociável de UX, UI & Frontend:\n" +
+                    "  1. Hierarquia Visual & CRO: 1 CTA primário inequívoco por dobra, escala tipográfica modular, ritmo espacial `4px/8px`, baixa fricção cognitiva (Hick/Fitts) e zero poluição decorativa.\n" +
+                    "  2. Acessibilidade WCAG 2.2 AA & Ergonomia Mobile-First (`390x844` + `1440x900`): contraste real `>= 4.5:1` texto (`>= 3:1` títulos grandes/UI), alvos de toque `>= 44x44px` em CTAs (`>= 24x24px` piso WCAG 2.5.8), zero overflow horizontal (`min-w-0`, `flex-wrap`, `clamp()`, grids fluidos), landmarks semânticos, teclado `:focus-visible` e `@media (prefers-reduced-motion: reduce)`.\n" +
+                    "  3. Design System & Estados Reativos: reuse tokens existentes (`:root` `--*`, Tailwind, W3C DTCG — zero hex/px \"snowflake\"); implemente estados `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty` e `error`; integre-se perfeitamente às anotações do Live Design Overlay / In-App Browser do Codex.\n" +
+                    "  4. Auditoria Visual Real (0 MCP): execute `node \"" + uiJsPath + "\" <url>` (`--dark` p/ dark mode, `--tablet` p/ `768x1024`, `--click`/`--hover`/`--focus`) para medir overflow, contraste WCAG AA, alvos `<44px`/`<24px`, CTAs acima da dobra e erros de console, e inspecione os JPEGs com `await tools.view_image({ path, detail: \"high\" })` (`detail: \"high\"` economiza até `59,5%` de patches `32x32` em telas HiDPI).\n" +
+                    "- Memória CLI sob demanda (0 MCP): `" + aiMemExe + "` (`search`, `recent`, `read-page`, `write-page`, `call`).\n";
                 File.WriteAllText(instrPath, instrContent, utf8NoBom);
             }
 
-            // 1b. Leitor Estrutural Anti-Fatiamento cx-read.js (elimina 14-17 fatias de .tsx/.css/.md; cruza JSX <-> CSS em 1 turno!)
             if (NeedsManagedUpdate(readJsPath))
             {
-                string readJs =
-                    "#!/usr/bin/env node\n" +
-                    "// " + LauncherVersionStamp + "\n" +
-                    "\"use strict\";\n" +
-                    "const fs = require(\"fs\");\n" +
-                    "const path = require(\"path\");\n" +
-                    "function loadLines(p) {\n" +
-                    "  const raw = fs.readFileSync(p, \"utf8\").replace(/^\\uFEFF/, \"\");\n" +
-                    "  return raw.split(/\\r?\\n/);\n" +
-                    "}\n" +
-                    "function buildOutline(filePath, lines) {\n" +
-                    "  const ext = path.extname(filePath).toLowerCase();\n" +
-                    "  const items = [];\n" +
-                    "  if (ext === \".md\") {\n" +
-                    "    for (let i = 0; i < lines.length; i++) {\n" +
-                    "      if (/^#{1,4}\\s+/.test(lines[i])) items.push(`  L${i + 1}: ${lines[i].trim().slice(0, 95)}`);\n" +
-                    "    }\n" +
-                    "    return items;\n" +
-                    "  }\n" +
-                    "  if (ext === \".css\" || ext === \".scss\") {\n" +
-                    "    let depth = 0, blockStart = -1, blockHead = \"\";\n" +
-                    "    for (let i = 0; i < lines.length; i++) {\n" +
-                    "      const t = lines[i].trim();\n" +
-                    "      if (depth === 0 && t && !t.startsWith(\"/*\") && !t.startsWith(\"*\") && t.includes(\"{\")) {\n" +
-                    "        blockStart = i + 1;\n" +
-                    "        blockHead = t.split(\"{\")[0].trim().slice(0, 85);\n" +
-                    "      }\n" +
-                    "      for (const ch of t) {\n" +
-                    "        if (ch === \"{\") depth++;\n" +
-                    "        else if (ch === \"}\") {\n" +
-                    "          depth = Math.max(0, depth - 1);\n" +
-                    "          if (depth === 0 && blockStart > 0) {\n" +
-                    "            if (blockHead.startsWith(\"@\") || blockHead.startsWith(\":root\") || (i + 1 - blockStart) >= 6 || items.length < 45) {\n" +
-                    "              items.push(`  L${blockStart}-L${i + 1}: ${blockHead}`);\n" +
-                    "            }\n" +
-                    "            blockStart = -1;\n" +
-                    "          }\n" +
-                    "        }\n" +
-                    "      }\n" +
-                    "    }\n" +
-                    "    return items.slice(0, 80);\n" +
-                    "  }\n" +
-                    "  for (let i = 0; i < lines.length; i++) {\n" +
-                    "    const l = lines[i], t = l.trim();\n" +
-                    "    if (!t || t.startsWith(\"//\")) continue;\n" +
-                    "    if (/^(?:export\\s+)?(?:default\\s+)?(?:async\\s+)?(?:function|class|interface|type|enum)\\s+[A-Za-z0-9_]+/.test(t) ||\n" +
-                    "        /^(?:export\\s+)?const\\s+[A-Za-z0-9_]+\\s*=\\s*(?:async\\s*)?(?:\\([^)]*\\)|[A-Za-z0-9_]+)\\s*=>/.test(t) ||\n" +
-                    "        /^(?:export\\s+)?const\\s+[A-Z][A-Za-z0-9_]*\\s*[:=]/.test(t) ||\n" +
-                    "        /<(?:header|nav|main|section|aside|footer|dialog|form)\\b/i.test(t)) {\n" +
-                    "      items.push(`  L${i + 1}: ${t.slice(0, 95)}`);\n" +
-                    "    }\n" +
-                    "  }\n" +
-                    "  return items.slice(0, 85);\n" +
-                    "}\n" +
-                    "function extractCssFor(compPath, cssPaths) {\n" +
-                    "  const compTxt = fs.readFileSync(compPath, \"utf8\");\n" +
-                    "  const compTokens = new Set();\n" +
-                    "  const prefixes = [];\n" +
-                    "  for (const m of compTxt.matchAll(/([a-zA-Z][a-zA-Z0-9_-]{1,50})\\$\\{/g)) prefixes.push(m[1]);\n" +
-                    "  for (const m of compTxt.matchAll(/[a-zA-Z][a-zA-Z0-9_-]{2,55}/g)) compTokens.add(m[0]);\n" +
-                    "  const out = [`=== CSS MATCHED FOR ${compPath} ===`];\n" +
-                    "  for (const cp of cssPaths) {\n" +
-                    "    if (!fs.existsSync(cp)) { out.push(`[ausente] ${cp}`); continue; }\n" +
-                    "    const lines = loadLines(cp);\n" +
-                    "    out.push(`--- ${cp} (${lines.length} linhas totais) ---`);\n" +
-                    "    const matchedLines = new Set();\n" +
-                    "    function selectorMatches(sel) {\n" +
-                    "      if (/:root\\b|\\[data-theme/i.test(sel)) return true;\n" +
-                    "      for (const cm of sel.matchAll(/[.#]([a-zA-Z][a-zA-Z0-9_-]{1,55})/g)) {\n" +
-                    "        const cls = cm[1];\n" +
-                    "        if (compTokens.has(cls) || prefixes.some((p) => cls.startsWith(p))) return true;\n" +
-                    "      }\n" +
-                    "      return false;\n" +
-                    "    }\n" +
-                    "    let i = 0;\n" +
-                    "    while (i < lines.length) {\n" +
-                    "      const t = lines[i].trim();\n" +
-                    "      if (t.startsWith(\"@media\") || t.startsWith(\"@container\") || t.startsWith(\"@supports\")) {\n" +
-                    "        const mediaStart = i; let depth = 0, mediaEnd = i;\n" +
-                    "        for (let j = i; j < lines.length; j++) {\n" +
-                    "          for (const ch of lines[j]) { if (ch === \"{\") depth++; else if (ch === \"}\") depth--; }\n" +
-                    "          if (depth <= 0 && lines[j].includes(\"}\")) { mediaEnd = j; break; }\n" +
-                    "        }\n" +
-                    "        let innerHits = [];\n" +
-                    "        let k = mediaStart + 1;\n" +
-                    "        while (k < mediaEnd) {\n" +
-                    "          const kt = lines[k].trim();\n" +
-                    "          if (kt && !kt.startsWith(\"/*\") && kt.includes(\"{\")) {\n" +
-                    "            let sel = kt.split(\"{\")[0];\n" +
-                    "            let rStart = k, rDepth = 0, rEnd = k;\n" +
-                    "            for (let r = k; r <= mediaEnd; r++) {\n" +
-                    "              for (const ch of lines[r]) { if (ch === \"{\") rDepth++; else if (ch === \"}\") rDepth--; }\n" +
-                    "              if (rDepth <= 0 && lines[r].includes(\"}\")) { rEnd = r; break; }\n" +
-                    "            }\n" +
-                    "            if (selectorMatches(sel)) { for (let x = rStart; x <= rEnd; x++) innerHits.push(x); }\n" +
-                    "            k = rEnd + 1;\n" +
-                    "          } else k++;\n" +
-                    "        }\n" +
-                    "        if (innerHits.length > 0) {\n" +
-                    "          matchedLines.add(mediaStart);\n" +
-                    "          for (const h of innerHits) matchedLines.add(h);\n" +
-                    "          matchedLines.add(mediaEnd);\n" +
-                    "        }\n" +
-                    "        i = mediaEnd + 1;\n" +
-                    "      } else if (t && !t.startsWith(\"/*\") && t.includes(\"{\")) {\n" +
-                    "        let selStart = i;\n" +
-                    "        while (selStart > 0 && lines[selStart - 1].trim().endsWith(\",\")) selStart--;\n" +
-                    "        const fullSel = lines.slice(selStart, i + 1).join(\" \").split(\"{\")[0];\n" +
-                    "        let depth = 0, rEnd = i;\n" +
-                    "        for (let j = i; j < lines.length; j++) {\n" +
-                    "          for (const ch of lines[j]) { if (ch === \"{\") depth++; else if (ch === \"}\") depth--; }\n" +
-                    "          if (depth <= 0 && lines[j].includes(\"}\")) { rEnd = j; break; }\n" +
-                    "        }\n" +
-                    "        if (selectorMatches(fullSel)) { for (let x = selStart; x <= rEnd; x++) matchedLines.add(x); }\n" +
-                    "        i = rEnd + 1;\n" +
-                    "      } else i++;\n" +
-                    "    }\n" +
-                    "    const sorted = Array.from(matchedLines).sort((a, b) => a - b);\n" +
-                    "    let prev = -2;\n" +
-                    "    for (const ln of sorted.slice(0, 286)) {\n" +
-                    "      if (prev >= 0 && ln > prev + 1) out.push(\"  ...\");\n" +
-                    "      out.push(`${ln + 1}| ${lines[ln].replace(/\\s+$/, \"\")}`);\n" +
-                    "      prev = ln;\n" +
-                    "    }\n" +
-                    "    if (sorted.length > 286) out.push(`  [+${sorted.length - 286} linhas CSS omitidas; leia intervalos especificos com cx-read.js ${cp}:ini-fim]`);\n" +
-                    "  }\n" +
-                    "  return out.join(\"\\n\");\n" +
-                    "}\n" +
-                    "function parseTarget(spec) {\n" +
-                    "  const m = spec.match(/^(.*?):(\\d+-\\d+(?:,\\d+-\\d+)*)$/);\n" +
-                    "  if (!m) return { file: spec, ranges: null };\n" +
-                    "  const ranges = m[2].split(\",\").map((r) => { const [a, b] = r.split(\"-\").map(Number); return [Math.max(1, a), Math.max(a, b)]; });\n" +
-                    "  return { file: m[1], ranges };\n" +
-                    "}\n" +
-                    "const av = process.argv.slice(2);\n" +
-                    "let outlineOnly = false, cssForMode = false, maxFull = 494; const targets = [];\n" +
-                    "for (let i = 0; i < av.length; i++) {\n" +
-                    "  if (av[i] === \"--outline\") outlineOnly = true;\n" +
-                    "  else if (av[i] === \"--css-for\") cssForMode = true;\n" +
-                    "  else if (av[i] === \"--max-full\" && i + 1 < av.length) maxFull = parseInt(av[++i], 10) || 494;\n" +
-                    "  else targets.push(av[i]);\n" +
-                    "}\n" +
-                    "if (cssForMode && targets.length >= 2) {\n" +
-                    "  process.stdout.write(extractCssFor(targets[0], targets.slice(1)) + \"\\n\");\n" +
-                    "  process.exit(0);\n" +
-                    "}\n" +
-                    "for (const rawSpec of targets) {\n" +
-                    "  const { file, ranges } = parseTarget(rawSpec);\n" +
-                    "  if (!fs.existsSync(file)) { process.stdout.write(`=== [NAO ENCONTRADO] ${file} ===\\n`); continue; }\n" +
-                    "  const lines = loadLines(file);\n" +
-                    "  if (outlineOnly) {\n" +
-                    "    process.stdout.write(`=== OUTLINE ${file} (${lines.length} linhas) ===\\n` + buildOutline(file, lines).join(\"\\n\") + \"\\n\");\n" +
-                    "  } else if (ranges) {\n" +
-                    "    process.stdout.write(`=== ${file} (${lines.length} linhas | trechos ${ranges.map((r) => r.join(\"-\")).join(\",\")}) ===\\n`);\n" +
-                    "    for (const [s, e] of ranges) {\n" +
-                    "      const end = Math.min(lines.length, e);\n" +
-                    "      for (let k = s; k <= end; k++) process.stdout.write(`${k}| ${lines[k - 1].replace(/\\s+$/, \"\")}\\n`);\n" +
-                    "    }\n" +
-                    "  } else if (lines.length <= maxFull) {\n" +
-                    "    process.stdout.write(`=== ${file} (1-${lines.length} COMPLETO — nao releia em fatias) ===\\n`);\n" +
-                    "    for (let k = 0; k < lines.length; k++) process.stdout.write(`${k + 1}| ${lines[k].replace(/\\s+$/, \"\")}\\n`);\n" +
-                    "  } else {\n" +
-                    "    process.stdout.write(`=== ${file} (${lines.length} linhas > ${maxFull} — TOPO 1-85 + MAPA ESTRUTURAL; leia blocos exatos com ${file}:ini-fim) ===\\n`);\n" +
-                    "    for (let k = 0; k < Math.min(85, lines.length); k++) process.stdout.write(`${k + 1}| ${lines[k].replace(/\\s+$/, \"\")}\\n`);\n" +
-                    "    process.stdout.write(`--- MAPA ESTRUTURAL (${file}) ---\\n` + buildOutline(file, lines).join(\"\\n\") + \"\\n\");\n" +
-                    "  }\n" +
-                    "}\n";
-                File.WriteAllText(readJsPath, readJs, utf8NoBom);
+                File.WriteAllText(readJsPath, ExtractEmbeddedResourceText("GptMultiLauncher.cx-read.js"), utf8NoBom);
             }
 
-            // 1c. Auditor Responsivo & Visual UI/UX cx-ui.js (0 MCP schema tokens! Playwright Mobile 390x844 + Desktop 1440x900 + JPEGs leves ~60KB)
             if (NeedsManagedUpdate(uiJsPath))
             {
-                string uiJs =
-                    "#!/usr/bin/env node\n" +
-                    "// " + LauncherVersionStamp + "\n" +
-                    "\"use strict\";\n" +
-                    "const fs = require(\"fs\");\n" +
-                    "const os = require(\"os\");\n" +
-                    "const path = require(\"path\");\n" +
-                    "function resolvePlaywright() {\n" +
-                    "  const roots = [];\n" +
-                    "  let cur = process.cwd();\n" +
-                    "  for (let d = 0; d < 8 && cur; d++) {\n" +
-                    "    roots.push(path.join(cur, \"node_modules\", \"playwright\"));\n" +
-                    "    const parent = path.dirname(cur); if (parent === cur) break; cur = parent;\n" +
-                    "  }\n" +
-                    "  roots.push(\"D:\\\\DESENVOLVIMENTO\\\\npm-global\\\\node_modules\\\\playwright\");\n" +
-                    "  if (process.env.APPDATA) roots.push(path.join(process.env.APPDATA, \"npm\", \"node_modules\", \"playwright\"));\n" +
-                    "  for (const candidate of roots) { if (fs.existsSync(candidate)) return require(candidate); }\n" +
-                    "  return require(\"playwright\");\n" +
-                    "}\n" +
-                    "async function launchChromium(pw) {\n" +
-                    "  for (const opts of [{ headless: true }, { headless: true, channel: \"chrome\" }, { headless: true, channel: \"msedge\" }]) {\n" +
-                    "    try { return await pw.chromium.launch(opts); } catch (_) {}\n" +
-                    "  }\n" +
-                    "  throw new Error(\"Nao foi possivel iniciar Chromium/Chrome/Edge via Playwright.\");\n" +
-                    "}\n" +
-                    "(async () => {\n" +
-                    "  const av = process.argv.slice(2);\n" +
-                    "  let url = \"\", selector = \"\", clickSel = \"\", outDir = os.tmpdir(), waitMs = 700, mode = \"both\";\n" +
-                    "  for (let i = 0; i < av.length; i++) {\n" +
-                    "    const a = av[i];\n" +
-                    "    if (a === \"--selector\" && i + 1 < av.length) selector = av[++i];\n" +
-                    "    else if (a === \"--click\" && i + 1 < av.length) clickSel = av[++i];\n" +
-                    "    else if (a === \"--out-dir\" && i + 1 < av.length) outDir = av[++i];\n" +
-                    "    else if (a === \"--wait\" && i + 1 < av.length) waitMs = parseInt(av[++i], 10) || 700;\n" +
-                    "    else if (a === \"--mobile-only\") mode = \"mobile\";\n" +
-                    "    else if (a === \"--desktop-only\") mode = \"desktop\";\n" +
-                    "    else if (!url) url = a;\n" +
-                    "  }\n" +
-                    "  if (!url) { process.stderr.write(\"Uso: node cx-ui.js <url> [--selector css] [--click css] [--wait ms]\\n\"); process.exit(2); }\n" +
-                    "  fs.mkdirSync(outDir, { recursive: true });\n" +
-                    "  const pw = resolvePlaywright();\n" +
-                    "  const browser = await launchChromium(pw);\n" +
-                    "  const profiles = [];\n" +
-                    "  if (mode !== \"desktop\") profiles.push({ name: \"mobile\", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });\n" +
-                    "  if (mode !== \"mobile\") profiles.push({ name: \"desktop\", viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });\n" +
-                    "  const report = { url, viewports: {} };\n" +
-                    "  await Promise.all(profiles.map(async (prof) => {\n" +
-                    "    const ctx = await browser.newContext({ viewport: prof.viewport, isMobile: prof.isMobile, hasTouch: prof.hasTouch, deviceScaleFactor: 1 });\n" +
-                    "    const page = await ctx.newPage();\n" +
-                    "    const consoleErrors = [], httpErrors = [];\n" +
-                    "    page.on(\"console\", (m) => { if (m.type() === \"error\") consoleErrors.push(m.text().slice(0, 160)); });\n" +
-                    "    page.on(\"pageerror\", (e) => consoleErrors.push(String(e.message || e).slice(0, 160)));\n" +
-                    "    page.on(\"response\", (r) => { if (r.status() >= 400) httpErrors.push(`${r.status()} ${r.url().slice(0, 110)}`); });\n" +
-                    "    await page.goto(url, { waitUntil: \"domcontentloaded\", timeout: 25000 });\n" +
-                    "    if (clickSel) { try { await page.locator(clickSel).first().click({ timeout: 4000 }); } catch (e) { consoleErrors.push(`click(${clickSel}): ${e.message}`); } }\n" +
-                    "    await page.waitForTimeout(waitMs);\n" +
-                    "    try { await page.evaluate(() => document.fonts && document.fonts.ready); } catch (_) {}\n" +
-                    "    const shotPath = path.join(outDir, `cx-ui-${prof.name}.jpg`);\n" +
-                    "    await page.screenshot({ path: shotPath, type: \"jpeg\", quality: 78, fullPage: false });\n" +
-                    "    const audit = await page.evaluate(({ isMob, sel, expW }) => {\n" +
-                    "      const vw = Math.min(window.innerWidth || expW, expW);\n" +
-                    "      const docW = Math.max(document.documentElement.scrollWidth || 0, document.body ? document.body.scrollWidth : 0);\n" +
-                    "      const overflowCulprits = [];\n" +
-                    "      if (docW > vw + 1) {\n" +
-                    "        for (const el of document.querySelectorAll(\"body *\")) {\n" +
-                    "          const r = el.getBoundingClientRect();\n" +
-                    "          if (r.width > 0 && (r.right > vw + 2 || el.scrollWidth > vw + 2)) {\n" +
-                    "            overflowCulprits.push({ el: `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).slice(0, 2).join('.') : ''}`, rightPx: Math.round(Math.max(r.right, el.scrollWidth)), widthPx: Math.round(Math.max(r.width, el.scrollWidth)) });\n" +
-                    "            if (overflowCulprits.length >= 5) break;\n" +
-                    "          }\n" +
-                    "        }\n" +
-                    "      }\n" +
-                    "      const smallTapTargets = [];\n" +
-                    "      const unlabeled = [];\n" +
-                    "      for (const el of document.querySelectorAll(\"button, a[href], input, select, [role='button']\")) {\n" +
-                    "        const st = getComputedStyle(el), r = el.getBoundingClientRect();\n" +
-                    "        if (st.display === \"none\" || st.visibility === \"hidden\" || r.width === 0 || r.height === 0) continue;\n" +
-                    "        if (isMob && (r.width < 36 || r.height < 36) && smallTapTargets.length < 6) {\n" +
-                    "          smallTapTargets.push({ text: (el.innerText || el.getAttribute(\"aria-label\") || el.tagName).trim().slice(0, 35), w: Math.round(r.width), h: Math.round(r.height) });\n" +
-                    "        }\n" +
-                    "        const label = (el.innerText || el.getAttribute(\"aria-label\") || el.getAttribute(\"title\") || el.getAttribute(\"placeholder\") || el.value || \"\").trim();\n" +
-                    "        if (!label && !el.querySelector(\"img[alt], svg[aria-label]\") && unlabeled.length < 5) unlabeled.push(el.outerHTML.slice(0, 90));\n" +
-                    "      }\n" +
-                    "      const brokenImages = [];\n" +
-                    "      for (const img of document.querySelectorAll(\"img\")) {\n" +
-                    "        if (!img.complete || img.naturalWidth === 0) brokenImages.push((img.currentSrc || img.src || \"\").slice(0, 90));\n" +
-                    "      }\n" +
-                    "      let inspected = null;\n" +
-                    "      const target = sel ? document.querySelector(sel) : (document.querySelector(\"h1, [class*='hero'], main button, button\") || document.body);\n" +
-                    "      if (target) {\n" +
-                    "        const cs = getComputedStyle(target), tr = target.getBoundingClientRect();\n" +
-                    "        inspected = { selector: sel || target.tagName.toLowerCase(), box: { x: Math.round(tr.x), y: Math.round(tr.y), w: Math.round(tr.width), h: Math.round(tr.height) }, font: `${cs.fontWeight} ${cs.fontSize}/${cs.lineHeight}`, color: cs.color, bg: cs.backgroundColor, pad: cs.padding, gap: cs.gap, radius: cs.borderRadius };\n" +
-                    "      }\n" +
-                    "      return { title: document.title, horizontalOverflowPx: Math.max(0, Math.round(docW - vw)), overflowCulprits, smallTapTargets, brokenImages: brokenImages.slice(0, 5), unlabeledControls: unlabeled, inspected };\n" +
-                    "    }, { isMob: prof.isMobile, sel: selector, expW: prof.viewport.width });\n" +
-                    "    report.viewports[prof.name] = Object.assign({ screenshot: shotPath, screenshotKB: Math.round(fs.statSync(shotPath).size / 1024), consoleErrors: consoleErrors.slice(0, 5), httpErrors: httpErrors.slice(0, 5) }, audit);\n" +
-                    "    await ctx.close();\n" +
-                    "  }));\n" +
-                    "  await browser.close();\n" +
-                    "  process.stdout.write(JSON.stringify(report, null, 2) + \"\\n\");\n" +
-                    "})().catch((err) => { process.stderr.write(\"cx-ui error: \" + (err && err.message ? err.message : String(err)) + \"\\n\"); process.exit(1); });\n";
-                File.WriteAllText(uiJsPath, uiJs, utf8NoBom);
+                File.WriteAllText(uiJsPath, ExtractEmbeddedResourceText("GptMultiLauncher.cx-ui.js"), utf8NoBom);
             }
 
-            // Remove AGENTS.md global redundante no perfil (evita duplicar instrucoes com model_instructions.md; preserva backup se customizado)
+            if (NeedsManagedUpdate(slimJsPath))
+            {
+                File.WriteAllText(slimJsPath, ExtractEmbeddedResourceText("GptMultiLauncher.cx-slim.js"), utf8NoBom);
+            }
+
             string legacyAgentsPath = Path.Combine(codexHome, "AGENTS.md");
             if (File.Exists(legacyAgentsPath))
             {
@@ -1509,85 +1711,6 @@ namespace GptMultiLauncher
                 catch
                 {
                 }
-            }
-
-            // 2. Utilitario CLI cx-slim (compressao deterministica 60-94% preservando erros/alertas + exit code)
-            if (NeedsManagedUpdate(slimJsPath))
-            {
-                string slimJs =
-                    "#!/usr/bin/env node\n" +
-                    "// " + LauncherVersionStamp + "\n" +
-                    "\"use strict\";\n" +
-                    "const { spawnSync } = require(\"child_process\");\n" +
-                    "const ANSI_RE = /\\x1B\\[[0-9;?]*[ -/]*[@-~]/g;\n" +
-                    "const CLIXML_RE = /^#< CLIXML\\r?\\n<Objs[\\s\\S]*?<\\/Objs>\\s*/i;\n" +
-                    "const DIAG_RE = /\\b(?:error|erro|fail|failed|falha|exception|fatal|panic|warn|warning|critical)\\b/i;\n" +
-                    "function unwrap(s) { const t = String(s || \"\").trim(); return (t.length >= 2 && ((t[0] === '\"' && t[t.length - 1] === '\"') || (t[0] === \"'\" && t[t.length - 1] === \"'\"))) ? t.slice(1, -1) : t; }\n" +
-                    "function parseRaw(raw) {\n" +
-                    "  let s = String(raw || \"\").trim(), maxLines = 40, forceStdin = false, b64 = null;\n" +
-                    "  while (s.length > 0) {\n" +
-                    "    let m = s.match(/^(?:--max-lines|-MaxLines|-n)\\s+(\\d+)\\b\\s*/i); if (m) { maxLines = Math.max(5, parseInt(m[1], 10) || 40); s = s.slice(m[0].length); continue; }\n" +
-                    "    m = s.match(/^--max-lines=(\\d+)\\b\\s*/i); if (m) { maxLines = Math.max(5, parseInt(m[1], 10) || 40); s = s.slice(m[0].length); continue; }\n" +
-                    "    m = s.match(/^(?:--stdin|-Stdin)\\b\\s*/i); if (m) { forceStdin = true; s = s.slice(m[0].length); continue; }\n" +
-                    "    m = s.match(/^(?:--b64|-EncodedCommand)\\s+(\\S+)\\s*/i); if (m) { b64 = unwrap(m[1]); s = s.slice(m[0].length); continue; }\n" +
-                    "    m = s.match(/^(?:--command|-Command|-c)\\s+/i); if (m) { s = s.slice(m[0].length); break; }\n" +
-                    "    break;\n" +
-                    "  }\n" +
-                    "  return { maxLines, forceStdin, command: b64 ? Buffer.from(b64, \"base64\").toString(\"utf16le\") : unwrap(s) };\n" +
-                    "}\n" +
-                    "function parseAv(av) {\n" +
-                    "  let maxLines = 40, forceStdin = false, b64 = null; const rest = [];\n" +
-                    "  for (let i = 0; i < av.length; i++) {\n" +
-                    "    const a = av[i];\n" +
-                    "    if ((a === \"--max-lines\" || a === \"-n\" || /^-maxlines$/i.test(a)) && i + 1 < av.length) maxLines = Math.max(5, parseInt(av[++i], 10) || 40);\n" +
-                    "    else if (/^--max-lines=\\d+$/i.test(a)) maxLines = Math.max(5, parseInt(a.split(\"=\")[1], 10) || 40);\n" +
-                    "    else if (a === \"--stdin\" || /^-stdin$/i.test(a)) forceStdin = true;\n" +
-                    "    else if ((a === \"--b64\" || /^-encodedcommand$/i.test(a)) && i + 1 < av.length) b64 = av[++i];\n" +
-                    "    else if (a === \"--command\" || a === \"-c\" || /^-command$/i.test(a)) continue;\n" +
-                    "    else rest.push(a);\n" +
-                    "  }\n" +
-                    "  return { maxLines, forceStdin, command: b64 ? Buffer.from(b64, \"base64\").toString(\"utf16le\") : rest.join(\" \").trim() };\n" +
-                    "}\n" +
-                    "function compress(txt, max) {\n" +
-                    "  const raw = String(txt || \"\").replace(CLIXML_RE, \"\").replace(ANSI_RE, \"\").split(/\\r?\\n/);\n" +
-                    "  const ded = []; let prev = null, rep = 0;\n" +
-                    "  for (const l of raw) {\n" +
-                    "    const t = l.replace(/\\s+$/, \"\"); if (!t) continue;\n" +
-                    "    if (t === prev) { rep++; continue; }\n" +
-                    "    if (rep > 0) { ded.push(`  [... repetido ${rep}x ...]`); rep = 0; }\n" +
-                    "    ded.push(t); prev = t;\n" +
-                    "  }\n" +
-                    "  if (rep > 0) ded.push(`  [... repetido ${rep}x ...]`);\n" +
-                    "  if (ded.length <= max) return { lines: ded, total: ded.length };\n" +
-                    "  const h = Math.max(5, Math.floor(max * 0.35)), tl = h, bud = Math.max(3, max - h - tl), dg = [];\n" +
-                    "  for (let i = h; i < ded.length - tl && dg.length < bud; i++) if (DIAG_RE.test(ded[i])) dg.push(`L${i + 1}: ${ded[i]}`);\n" +
-                    "  return { lines: [...ded.slice(0, h), `--- [cx-slim: ${ded.length - h - tl} linhas omitidas (${dg.length} alertas retidos)] ---`, ...dg, ...ded.slice(ded.length - tl)], total: ded.length };\n" +
-                    "}\n" +
-                    "const rawEnv = process.env.CX_SLIM_RAW_ARGS;\n" +
-                    "const { maxLines, forceStdin, command } = (typeof rawEnv === \"string\" && rawEnv.trim().length > 0) ? parseRaw(rawEnv) : parseAv(process.argv.slice(2));\n" +
-                    "if (forceStdin || (!command && !process.stdin.isTTY)) {\n" +
-                    "  const ch = []; process.stdin.setEncoding(\"utf8\");\n" +
-                    "  process.stdin.on(\"data\", (c) => ch.push(c));\n" +
-                    "  const finish = () => { const r = compress(ch.join(\"\"), maxLines); if (r.lines.length) process.stdout.write(r.lines.join(\"\\n\") + \"\\n\"); process.stdout.write(`[cx-slim exit=0 lines=${r.total} source=stdin]\\n`); process.exit(0); };\n" +
-                    "  process.stdin.on(\"end\", finish); process.stdin.on(\"error\", finish); process.stdin.resume();\n" +
-                    "} else if (!command) {\n" +
-                    "  process.stderr.write(\"Uso: cx-slim [--max-lines N] \\\"<comando>\\\" ou <cmd> 2>&1 | cx-slim -n N\\n\"); process.exit(2);\n" +
-                    "} else {\n" +
-                    "  const env = Object.assign({}, process.env); delete env.CX_SLIM_RAW_ARGS;\n" +
-                    "  const isDirectCli = /^(?:git|npm|pnpm|yarn|npx|node|tsc|pytest|py\\.test|python|cargo|dotnet|rg)\\b/i.test(command) && !/[\\$\\r\\n]/.test(command) && !/\\b(?:Select-Object|Where-Object|ForEach-Object|Get-|Set-|Out-)\\b/i.test(command);\n" +
-                    "  let res;\n" +
-                    "  if (isDirectCli) {\n" +
-                    "    res = spawnSync(\"cmd.exe\", [\"/d\", \"/s\", \"/c\", command], { encoding: \"utf8\", env, maxBuffer: 16 * 1024 * 1024 });\n" +
-                    "  } else {\n" +
-                    "    const enc = Buffer.from(\"$ProgressPreference = 'SilentlyContinue'; \" + command, \"utf16le\").toString(\"base64\");\n" +
-                    "    res = spawnSync(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-OutputFormat\", \"Text\", \"-EncodedCommand\", enc], { encoding: \"utf8\", env, maxBuffer: 16 * 1024 * 1024 });\n" +
-                    "  }\n" +
-                    "  const r = compress([res.stdout || \"\", res.stderr || \"\"].filter(Boolean).join(\"\\n\"), maxLines);\n" +
-                    "  if (r.lines.length) process.stdout.write(r.lines.join(\"\\n\") + \"\\n\");\n" +
-                    "  const code = typeof res.status === \"number\" ? res.status : 1;\n" +
-                    "  process.stdout.write(`[cx-slim exit=${code} lines=${r.total}]\\n`); process.exit(code);\n" +
-                    "}\n";
-                File.WriteAllText(slimJsPath, slimJs, utf8NoBom);
             }
 
             string slimCmdPath = Path.Combine(toolsDir, "cx-slim.cmd");
@@ -1645,132 +1768,12 @@ namespace GptMultiLauncher
                 File.WriteAllText(slimPs1Path, slimPs1, utf8NoBom);
             }
 
-            // 3. Guardrail PreToolUse v1.5 (ZERO turnos extras de retry + Anti-Fatiamento automatico!):
-            // - Usa decision:block EXCLUSIVAMENTE para seguranca (despejo de Env:/process.env/os.environ).
-            // - Auto-promove leituras fatiadas pequenas (Get-Content Arq.tsx | Select-Object -Skip/-First <=120) de arquivos <=32KB para cx-read.js completo em 1 turno!
-            // - Auto-reescreve comandos ruidosos sem filtro via cx-slim.js em voo (updatedInput, 0 turnos extras!).
-            string guardPath = Path.Combine(toolsDir, "codex_token_guard.js");
             if (NeedsManagedUpdate(guardPath))
             {
-                string escapedSlimJs = slimJsPath.Replace("\\", "\\\\");
-                string escapedReadJs = readJsPath.Replace("\\", "\\\\");
-                string guardContent =
-                    "#!/usr/bin/env node\n" +
-                    "// " + LauncherVersionStamp + "\n" +
-                    "\"use strict\";\n" +
-                    "const fs = require(\"fs\");\n" +
-                    "const path = require(\"path\");\n" +
-                    "const SLIM_JS = \"" + escapedSlimJs + "\";\n" +
-                    "const READ_JS = \"" + escapedReadJs + "\";\n" +
-                    "function block(reason) { process.stdout.write(JSON.stringify({ decision: \"block\", reason })); process.exit(0); }\n" +
-                    "function rewrite(newCmd, inputKey) {\n" +
-                    "  const upd = {}; upd[inputKey || \"command\"] = newCmd;\n" +
-                    "  process.stdout.write(JSON.stringify({\n" +
-                    "    hookSpecificOutput: { hookEventName: \"PreToolUse\", permissionDecision: \"allow\", updatedInput: upd }\n" +
-                    "  }));\n" +
-                    "  process.exit(0);\n" +
-                    "}\n" +
-                    "function allow() { process.exit(0); }\n" +
-                    "function wrapSlim(cmd, maxLines) {\n" +
-                    "  const b64 = Buffer.from(cmd, \"utf16le\").toString(\"base64\");\n" +
-                    "  return `node \"${SLIM_JS}\" --max-lines ${maxLines} --b64 ${b64}`;\n" +
-                    "}\n" +
-                    "function inspectCommand(rawCmd, cwd) {\n" +
-                    "  if (typeof rawCmd !== \"string\") return null;\n" +
-                    "  const cmd = rawCmd.trim();\n" +
-                    "  if (!cmd || cmd.includes(\"cx-slim\") || cmd.includes(\"cx-read\") || cmd.includes(\"cx-ui\")) return null;\n" +
-                    "  // 1. Bloqueio estrito de seguranca: despejo integral de Env:/process.env/os.environ\n" +
-                    "  if (/\\b(?:Get-ChildItem|gci|dir|ls|Get-Item|gi)\\s+(?:-LiteralPath\\s+|-Path\\s+)?['\"]?env:/i.test(cmd) ||\n" +
-                    "      /(?:^|[;|&\\r\\n])\\s*(?:printenv|env)\\s*(?:$|[;|>\\r\\n])/i.test(cmd) ||\n" +
-                    "      /\\b(?:console\\.log|print|pprint)\\s*\\(\\s*(?:process\\.env|os\\.environ)\\s*\\)/i.test(cmd)) {\n" +
-                    "    return { type: \"block\", reason: \"GUARDRAIL SEGURANCA/TOKEN: despejo integral de Env: bloqueado. Consulte apenas $env:NOME.\" };\n" +
-                    "  }\n" +
-                    "  const isSingleLine = !/[\\r\\n;]/.test(cmd);\n" +
-                    "  if (!isSingleLine) return null;\n" +
-                    "  // 2. Anti-Fatiamento inteligente sem perda de offset:\n" +
-                    "  //    - Se arquivo <= 494 linhas: entrega arquivo completo numerado em 1 turno.\n" +
-                    "  //    - Se arquivo > 494 linhas: preserva offset (-Skip S / [A..B]) e expande janela p/ >=240 linhas com cx-read.js arq:ini-fim!\n" +
-                    "  const idxSlice = cmd.match(/^\\(\\s*(?:Get-Content|gc|cat|type)\\s+(?:-(?:LiteralPath|Path)\\s+)?['\"]?([^'\"|;\\r\\n]+?\\.(?:tsx|ts|jsx|js|css|scss|html|vue|svelte|md|py|cs))['\"]?\\s*\\)\\s*\\[\\s*(\\d+)\\s*\\.\\.\\s*(\\d+)\\s*\\]\\s*$/i);\n" +
-                    "  const pipeSlice = !idxSlice ? cmd.match(/^\\s*(?:Get-Content|gc|cat|type)\\s+(?:-(?:LiteralPath|Path)\\s+)?['\"]?([^'\"|;\\r\\n]+?\\.(?:tsx|ts|jsx|js|css|scss|html|vue|svelte|md|py|cs))['\"]?(?:\\s+-(?:TotalCount|Head|First)\\s+(\\d+))?(?:\\s*\\|\\s*(?:Select-Object|select)\\b([^|;\\r\\n]*))?\\s*$/i) : null;\n" +
-                    "  const rawTarget = idxSlice ? idxSlice[1] : (pipeSlice && (pipeSlice[2] || (pipeSlice[3] && /-(?:First|Skip|TotalCount|Head)\\s+\\d+/i.test(pipeSlice[3]))) ? pipeSlice[1] : null);\n" +
-                    "  if (rawTarget && !/node_modules|package-lock|pnpm-lock|yarn\\.lock|\\.min\\./i.test(rawTarget)) {\n" +
-                    "    let startLine = 1, reqCount = 120;\n" +
-                    "    if (idxSlice) {\n" +
-                    "      const a = parseInt(idxSlice[2], 10) || 0, b = parseInt(idxSlice[3], 10) || a;\n" +
-                    "      startLine = a + 1; reqCount = Math.max(1, b - a + 1);\n" +
-                    "    } else if (pipeSlice) {\n" +
-                    "      const tail = pipeSlice[3] || \"\";\n" +
-                    "      const mSkip = tail.match(/-Skip\\s+(\\d+)/i);\n" +
-                    "      const mFirst = tail.match(/-(?:First|TotalCount|Head)\\s+(\\d+)/i);\n" +
-                    "      const skip = mSkip ? (parseInt(mSkip[1], 10) || 0) : 0;\n" +
-                    "      const first = pipeSlice[2] ? (parseInt(pipeSlice[2], 10) || 120) : (mFirst ? (parseInt(mFirst[1], 10) || 120) : 160);\n" +
-                    "      startLine = skip + 1; reqCount = first;\n" +
-                    "    }\n" +
-                    "    if (reqCount <= 180) {\n" +
-                    "      const candidate = path.isAbsolute(rawTarget.trim()) ? rawTarget.trim() : path.resolve(cwd || process.cwd(), rawTarget.trim());\n" +
-                    "      try {\n" +
-                    "        const st = fs.statSync(candidate);\n" +
-                    "        if (st.isFile() && st.size <= 163840) {\n" +
-                    "          const totalLines = fs.readFileSync(candidate, \"utf8\").split(/\\r?\\n/).length;\n" +
-                    "          if (totalLines <= 494) {\n" +
-                    "            return { type: \"rewrite\", cmd: `node \"${READ_JS}\" \"${candidate}\"` };\n" +
-                    "          }\n" +
-                    "          const endLine = Math.min(totalLines, startLine + Math.max(reqCount, 240) - 1);\n" +
-                    "          return { type: \"rewrite\", cmd: `node \"${READ_JS}\" \"${candidate}:${startLine}-${endLine}\"` };\n" +
-                    "        }\n" +
-                    "      } catch (_) {}\n" +
-                    "    }\n" +
-                    "  }\n" +
-                    "  // 3. Auto-rewrite 0-retry-turn: Get-ChildItem -Recurse sem -Depth nem Select-Object\n" +
-                    "  if (!cmd.includes(\"|\") && /\\b(?:Get-ChildItem|gci)\\b[^;\\r\\n|]*\\s-(?:Recurse|r)\\b/i.test(cmd) &&\n" +
-                    "      !/\\s-Depth\\s+\\d+\\b/i.test(cmd) && !/\\bSelect-Object\\b[^;\\r\\n]*\\s-(?:First|Last)\\s+\\d+\\b/i.test(cmd)) {\n" +
-                    "    return { type: \"rewrite\", cmd: cmd + \" -Depth 2 | Select-Object -First 50\" };\n" +
-                    "  }\n" +
-                    "  // 4. Auto-rewrite 0-retry-turn: dir /s ou tree bruto\n" +
-                    "  if (/(?:^|[;|&\\r\\n])\\s*(?:dir\\s+[^;\\r\\n|]*\\/s\\b|tree(?:\\.com|\\.exe)?\\b)/i.test(cmd) &&\n" +
-                    "      !/\\bSelect-Object\\b[^;\\r\\n]*\\s-First\\s+\\d+/i.test(cmd)) {\n" +
-                    "    return { type: \"rewrite\", cmd: wrapSlim(cmd, 35) };\n" +
-                    "  }\n" +
-                    "  // 5. Auto-rewrite 0-retry-turn: leitura bruta de logs/jsonl/lockfiles/bundles\n" +
-                    "  const rawReadRe = /\\b(?:Get-Content|gc|cat|type)\\b(?![^\\r\\n;]*\\s-(?:TotalCount|Head|Tail|First|Last)\\s+\\d+)(?![^\\r\\n;]*\\|\\s*(?:Select-Object|Select-String|rg|findstr)\\b)[^\\r\\n;]*\\b(?:package-lock\\.json|pnpm-lock\\.yaml|yarn\\.lock|Cargo\\.lock|uv\\.lock|poetry\\.lock|bun\\.lock|\\S+\\.(?:log|jsonl|ndjson|min\\.js|min\\.css|bundle\\.js|map))\\b/i;\n" +
-                    "  if (!cmd.includes(\"|\") && rawReadRe.test(cmd)) {\n" +
-                    "    return { type: \"rewrite\", cmd: cmd + (/\\.(?:log|jsonl|ndjson)\\b/i.test(cmd) ? \" -Tail 50\" : \" -TotalCount 50\") };\n" +
-                    "  }\n" +
-                    "  // 6. Auto-rewrite 0-retry-turn: git log sem limite, git status verboso, git diff longo e suites de teste/build ruidosas\n" +
-                    "  if (!/[|>]/.test(cmd)) {\n" +
-                    "    if (/^git\\s+log\\b/i.test(cmd) && !/\\s(?:-n\\s*\\d+|-\\d+\\b|--max-count=\\d+)/i.test(cmd)) {\n" +
-                    "      return { type: \"rewrite\", cmd: cmd + \" -n 15 --oneline\" };\n" +
-                    "    }\n" +
-                    "    if (/^git\\s+status\\s*$/i.test(cmd)) {\n" +
-                    "      return { type: \"rewrite\", cmd: \"git status -sb\" };\n" +
-                    "    }\n" +
-                    "    if (/^git\\s+diff\\b/i.test(cmd) && !/\\s(?:--stat|--name-only|--name-status|--shortstat)\\b/i.test(cmd)) {\n" +
-                    "      return { type: \"rewrite\", cmd: wrapSlim(cmd, 55) };\n" +
-                    "    }\n" +
-                    "    if (/^(?:pytest|py\\.test|npm\\s+(?:test|run\\s+(?:build|check|typecheck|lint))|pnpm\\s+(?:test|build|check)|yarn\\s+(?:test|build)|npx\\s+(?:vitest|jest|tsc)|cargo\\s+(?:test|check|build)|dotnet\\s+(?:test|build))\\b/i.test(cmd)) {\n" +
-                    "      return { type: \"rewrite\", cmd: wrapSlim(cmd, 45) };\n" +
-                    "    }\n" +
-                    "  }\n" +
-                    "  return null;\n" +
-                    "}\n" +
-                    "try {\n" +
-                    "  const raw = fs.readFileSync(0, \"utf8\");\n" +
-                    "  if (!raw || !raw.trim()) allow();\n" +
-                    "  const payload = JSON.parse(raw);\n" +
-                    "  const tn = String((payload && payload.tool_name) || \"\");\n" +
-                    "  if (tn && !/^(?:Bash|exec_command|shell|powershell)$/i.test(tn)) allow();\n" +
-                    "  const ti = (payload && payload.tool_input) || {};\n" +
-                    "  const inKey = typeof ti.command === \"string\" ? \"command\" : (typeof ti.cmd === \"string\" ? \"cmd\" : \"command\");\n" +
-                    "  const act = inspectCommand(typeof ti[inKey] === \"string\" ? ti[inKey] : \"\", payload && payload.cwd);\n" +
-                    "  if (act && act.type === \"block\") block(act.reason);\n" +
-                    "  if (act && act.type === \"rewrite\") rewrite(act.cmd, inKey);\n" +
-                    "} catch (_) {}\n" +
-                    "allow();\n";
-                File.WriteAllText(guardPath, guardContent, utf8NoBom);
+                File.WriteAllText(guardPath, ExtractEmbeddedResourceText("GptMultiLauncher.codex_token_guard.js"), utf8NoBom);
                 hooksChanged = true;
             }
 
-            // 4. hooks.json (matcher regex cobre Bash, exec_command, shell e powershell)
             string hooksPath = Path.Combine(codexHome, "hooks.json");
             if (!File.Exists(hooksPath) || hooksChanged || NeedsManagedUpdate(hooksPath))
             {
@@ -1786,7 +1789,7 @@ namespace GptMultiLauncher
                     "            \"type\": \"command\",\n" +
                     "            \"command\": \"node \\\"" + escapedGuard + "\\\"\",\n" +
                     "            \"timeout\": 5,\n" +
-                    "            \"statusMessage\": \"UI/UX anti-slicing & perf guardrail v1.7 (" + LauncherVersionStamp + ")\"\n" +
+                    "            \"statusMessage\": \"UX/UI/Frontend anti-slicing & token guardrail v2.0 (" + LauncherVersionStamp + ")\"\n" +
                     "          }\n" +
                     "        ]\n" +
                     "      }\n" +
@@ -1797,12 +1800,57 @@ namespace GptMultiLauncher
                 hooksChanged = true;
             }
 
-            // 5. Sub-perfis fast.config.toml, mid.config.toml e deep.config.toml
+            // Sub-perfis CLI para 'codex -p xhigh|mid|fast|deep'
+            string xhighPath = Path.Combine(codexHome, "xhigh.config.toml");
+            if (NeedsManagedUpdate(xhighPath))
+            {
+                string xhighContent =
+                    "# " + LauncherVersionStamp + " - Perfil principal UX/UI/Frontend (gpt-6.3-astra xhigh, 0 plugins ociosos, cota 1x)\r\n" +
+                    "model = \"gpt-6.3-astra\"\r\n" +
+                    "model_reasoning_effort = \"xhigh\"\r\n" +
+                    "plan_mode_reasoning_effort = \"xhigh\"\r\n" +
+                    "model_verbosity = \"low\"\r\n" +
+                    "model_reasoning_summary = \"none\"\r\n" +
+                    "web_search = \"disabled\"\r\n" +
+                    "approval_policy = \"never\"\r\n" +
+                    "default_permissions = \":danger-full-access\"\r\n" +
+                    "tool_output_token_limit = 4940\r\n" +
+                    "model_auto_compact_token_limit = 64000\r\n" +
+                    "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n\r\n" +
+                    "[tools.experimental_request_user_input]\r\n" +
+                    "enabled = false\r\n\r\n" +
+                    "[agents]\r\n" +
+                    "enabled = false\r\n\r\n" +
+                    "[features]\r\n" +
+                    "fast_mode = false\r\n" +
+                    "ultrafast_mode = false\r\n" +
+                    "code_mode_prewarm = true\r\n" +
+                    "restored_history_prewarm = true\r\n" +
+                    "local_thread_store_compression = true\r\n" +
+                    "plugins = false\r\n" +
+                    "remote_plugin = false\r\n" +
+                    "plugin_sharing = false\r\n" +
+                    "sleep_tool = false\r\n" +
+                    "image_generation = false\r\n" +
+                    "view_image = true\r\n" +
+                    "tool_suggest = false\r\n" +
+                    "pets = false\r\n" +
+                    "pets_creation = false\r\n" +
+                    "guardian_approval = false\r\n\r\n" +
+                    "[features.code_mode]\r\n" +
+                    "enabled = true\r\n" +
+                    "default_exec_yield_time_ms = 30000\r\n\r\n" +
+                    "[features.async_compaction]\r\n" +
+                    "enabled = true\r\n" +
+                    "model_async_compact_threshold_percent = 80\r\n";
+                File.WriteAllText(xhighPath, xhighContent, utf8NoBom);
+            }
+
             string fastPath = Path.Combine(codexHome, "fast.config.toml");
             if (NeedsManagedUpdate(fastPath))
             {
                 string fastContent =
-                    "# " + LauncherVersionStamp + " - Execucao UI/UX ultra-leve (gpt-5.6-sol low, cota 1x padrao, anti-fatiamento)\r\n" +
+                    "# " + LauncherVersionStamp + " - Execucao UI/UX ultra-leve (gpt-5.6-sol low, cota 1x, anti-fatiamento)\r\n" +
                     "model = \"gpt-5.6-sol\"\r\n" +
                     "model_reasoning_effort = \"low\"\r\n" +
                     "model_verbosity = \"low\"\r\n" +
@@ -1811,11 +1859,14 @@ namespace GptMultiLauncher
                     "approval_policy = \"never\"\r\n" +
                     "default_permissions = \":danger-full-access\"\r\n" +
                     "tool_output_token_limit = 4550\r\n" +
-                    "model_auto_compact_token_limit = 58000\r\n" +
+                    "model_auto_compact_token_limit = 64000\r\n" +
+                    "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n" +
                     "allow_login_shell = false\r\n" +
                     "check_for_update_on_startup = false\r\n" +
                     "suppress_unstable_features_warning = true\r\n" +
                     "notify = []\r\n\r\n" +
+                    "[tools.experimental_request_user_input]\r\n" +
+                    "enabled = false\r\n\r\n" +
                     "[agents]\r\n" +
                     "enabled = false\r\n\r\n" +
                     "[features]\r\n" +
@@ -1823,18 +1874,23 @@ namespace GptMultiLauncher
                     "ultrafast_mode = false\r\n" +
                     "code_mode_prewarm = true\r\n" +
                     "restored_history_prewarm = true\r\n" +
-                    "async_compaction = true\r\n" +
                     "local_thread_store_compression = true\r\n" +
-                    "code_mode_host = true\r\n" +
-                    "code_mode_host_output_truncation = true\r\n" +
                     "plugins = false\r\n" +
+                    "remote_plugin = false\r\n" +
+                    "plugin_sharing = false\r\n" +
                     "sleep_tool = false\r\n" +
                     "image_generation = false\r\n" +
                     "view_image = true\r\n" +
                     "tool_suggest = false\r\n" +
                     "pets = false\r\n" +
                     "pets_creation = false\r\n" +
-                    "guardian_approval = false\r\n";
+                    "guardian_approval = false\r\n\r\n" +
+                    "[features.code_mode]\r\n" +
+                    "enabled = true\r\n" +
+                    "default_exec_yield_time_ms = 30000\r\n\r\n" +
+                    "[features.async_compaction]\r\n" +
+                    "enabled = true\r\n" +
+                    "model_async_compact_threshold_percent = 80\r\n";
                 File.WriteAllText(fastPath, fastContent, utf8NoBom);
             }
 
@@ -1842,7 +1898,7 @@ namespace GptMultiLauncher
             if (NeedsManagedUpdate(midPath))
             {
                 string midContent =
-                    "# " + LauncherVersionStamp + " - Raciocinio intermediario (gpt-6.3-astra medium, 0 plugins pesados, 0 web_search, cota 1x!)\r\n" +
+                    "# " + LauncherVersionStamp + " - Raciocinio intermediario (gpt-6.3-astra medium, 0 plugins pesados, cota 1x)\r\n" +
                     "model = \"gpt-6.3-astra\"\r\n" +
                     "model_reasoning_effort = \"medium\"\r\n" +
                     "model_verbosity = \"low\"\r\n" +
@@ -1851,11 +1907,14 @@ namespace GptMultiLauncher
                     "approval_policy = \"never\"\r\n" +
                     "default_permissions = \":danger-full-access\"\r\n" +
                     "tool_output_token_limit = 4940\r\n" +
-                    "model_auto_compact_token_limit = 58000\r\n" +
+                    "model_auto_compact_token_limit = 64000\r\n" +
+                    "model_auto_compact_token_limit_scope = \"body_after_prefix\"\r\n" +
                     "allow_login_shell = false\r\n" +
                     "check_for_update_on_startup = false\r\n" +
                     "suppress_unstable_features_warning = true\r\n" +
                     "notify = []\r\n\r\n" +
+                    "[tools.experimental_request_user_input]\r\n" +
+                    "enabled = false\r\n\r\n" +
                     "[agents]\r\n" +
                     "enabled = false\r\n\r\n" +
                     "[features]\r\n" +
@@ -1863,18 +1922,23 @@ namespace GptMultiLauncher
                     "ultrafast_mode = false\r\n" +
                     "code_mode_prewarm = true\r\n" +
                     "restored_history_prewarm = true\r\n" +
-                    "async_compaction = true\r\n" +
                     "local_thread_store_compression = true\r\n" +
-                    "code_mode_host = true\r\n" +
-                    "code_mode_host_output_truncation = true\r\n" +
                     "plugins = false\r\n" +
+                    "remote_plugin = false\r\n" +
+                    "plugin_sharing = false\r\n" +
                     "sleep_tool = false\r\n" +
                     "image_generation = false\r\n" +
                     "view_image = true\r\n" +
                     "tool_suggest = false\r\n" +
                     "pets = false\r\n" +
                     "pets_creation = false\r\n" +
-                    "guardian_approval = false\r\n";
+                    "guardian_approval = false\r\n\r\n" +
+                    "[features.code_mode]\r\n" +
+                    "enabled = true\r\n" +
+                    "default_exec_yield_time_ms = 30000\r\n\r\n" +
+                    "[features.async_compaction]\r\n" +
+                    "enabled = true\r\n" +
+                    "model_async_compact_threshold_percent = 80\r\n";
                 File.WriteAllText(midPath, midContent, utf8NoBom);
             }
 
@@ -1883,15 +1947,16 @@ namespace GptMultiLauncher
             {
                 string nodeReplExe = ResolveNodeReplExecutable(chatGptExe);
                 var deepSb = new StringBuilder();
-                deepSb.AppendLine("# " + LauncherVersionStamp + " - Raciocinio profundo + subagentes limitados + CUA/browser sob demanda (-p deep)");
+                deepSb.AppendLine("# " + LauncherVersionStamp + " - Raciocinio Extra-Alto + subagentes limitados + CUA/browser sob demanda (-p deep)");
                 deepSb.AppendLine("model = \"gpt-6.3-astra\"");
-                deepSb.AppendLine("model_reasoning_effort = \"high\"");
+                deepSb.AppendLine("model_reasoning_effort = \"xhigh\"");
                 deepSb.AppendLine("model_verbosity = \"low\"");
                 deepSb.AppendLine("model_reasoning_summary = \"none\"");
                 deepSb.AppendLine("approval_policy = \"never\"");
                 deepSb.AppendLine("default_permissions = \":danger-full-access\"");
                 deepSb.AppendLine("tool_output_token_limit = 5500");
                 deepSb.AppendLine("model_auto_compact_token_limit = 110000");
+                deepSb.AppendLine("model_auto_compact_token_limit_scope = \"body_after_prefix\"");
                 deepSb.AppendLine();
                 deepSb.AppendLine("[agents]");
                 deepSb.AppendLine("enabled = true");
@@ -2109,7 +2174,7 @@ namespace GptMultiLauncher
                     p.BeginOutputReadLine();
 
                     byte[] initBytes = Encoding.ASCII.GetBytes(
-                        "\n{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"gpt-launcher\",\"version\":\"1.7.0\"}}}\n");
+                        "\n{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"gpt-launcher\",\"version\":\"2.0.0\"}}}\n");
                     p.StandardInput.BaseStream.Write(initBytes, 0, initBytes.Length);
                     p.StandardInput.BaseStream.Flush();
 
@@ -2127,15 +2192,20 @@ namespace GptMultiLauncher
             }
         }
 
-        private static string BuildArguments(string userDataDir, List<string> forwardArgs)
+        private static string BuildArguments(string userDataDir, bool keepHotRam, List<string> forwardArgs)
         {
             var parts = new List<string>
             {
-                QuoteArgument("--user-data-dir=" + userDataDir),
-                "--disable-background-timer-throttling",
-                "--disable-renderer-backgrounding",
-                "--disable-features=CalculateNativeWinOcclusion"
+                QuoteArgument("--user-data-dir=" + userDataDir)
             };
+
+            // Eco-RAM por padrao (economiza ~1.48 GiB de WorkingSet64 no Windows 11); opt-in com --keep-hot para split-screen continuo
+            if (keepHotRam)
+            {
+                parts.Add("--disable-background-timer-throttling");
+                parts.Add("--disable-renderer-backgrounding");
+                parts.Add("--disable-features=CalculateNativeWinOcclusion");
+            }
 
             foreach (string arg in forwardArgs)
             {

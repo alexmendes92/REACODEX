@@ -21,8 +21,8 @@ Repositório central para investigação forense, medição de protocolo (`/resp
 
 ## Estrutura do Projeto
 
-- `src/launcher/gpt_launcher.cs` e `src/launcher/build.ps1`: código-fonte canônico C# x64 (`gpt.exe v1.7.0.0`) e script de build/deploy sincronizado para `.codex/tools/gpt.exe`, `AppData/Local/agy/bin/gpt.exe` e `Desktop/gpt.exe`.
-- `src/runtime-tools/`: ferramentas zero-MCP injetadas nos perfis isolados (`cx-read.js`, `cx-ui.js`, `cx-slim.js`, `codex_token_guard.js`).
+- `gpt.exe`, `src/launcher/gpt_launcher.cs` e `src/launcher/build.ps1`: launcher personalizado C# x64 (`gpt.exe v2.0.0.0`, edição **Astra 6.3 Extra-Alto + UX/UI/Frontend**, `>90%` economia de tokens, Eco-RAM `-1,48 GiB`, `--quota` e `--auto`) compilado diretamente na raiz `C:/Users/conta/Projetos/REACODEX/gpt.exe` (preservando a Conta 1 `100%` intocada).
+- `src/runtime-tools/`: ferramentas zero-MCP embarcadas no `gpt.exe` e auto-provisionadas nos perfis isolados (`cx-read.js` v2 com `--tokens`, `--ux-scan` e `--css-for`; `cx-ui.js` v2 com auditoria Playwright `390x844`/`1440x900`, contraste WCAG 2.2 AA sRGB, alvos `44px`/`24px` e hierarquia CRO; `cx-slim.js` v2 e `codex_token_guard.js` v2).
 - `forensics/`: manifesto de hashes SHA-256 e `evidence_id`s REA (`targets-manifest.json`), referência sanitizada da Conta 1 e suíte de benchmark HTTP `/responses` (`benchmarks/`).
 - `docs/`: mapeamento Conta 1 vs perfis isolados, dossiê científico de redução >90% de tokens, dissecação interna do `codex.exe`/`app.asar` e ranking empírico de consumo das tools.
 - `scripts/rea-inspect-codex.ps1`: diagnóstico reproduzível e não-destrutivo dos binários Codex instalados, verificação de integridade da Conta 1 e medição `prompt-input`.
