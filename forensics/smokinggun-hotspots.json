@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-18T18:37:06.990522+00:00",
+  "tool": "smokinggun",
+  "version": "smokinggun/5.0.0 win32-x64 node-v24.22.1",
+  "target": "REACODEX (src + forensics/benchmarks)",
+  "read_only_offline": true,
+  "raw_top_level_keys": [
+    "assumptions",
+    "configDigest",
+    "coverage",
+    "diagnostics",
+    "filesModified",
+    "findings",
+    "inventory",
+    "nextAction",
+    "rawArtifacts",
+    "repository",
+    "schemaVersion",
+    "sourceDigest",
+    "timings",
+    "tool"
+  ],
+  "coverage": [
+    {
+      "scanner": "smokinggun.structural",
+      "version": "1.0.0",
+      "language": "mixed",
+      "filesDiscovered": 9,
+      "filesAnalyzed": 9,
+      "skippedFiles": [],
+      "parseStatus": "complete"
+    },
+    {
+      "scanner": "smokinggun.tree-sitter",
+      "version": "0.26.11",
+      "language": "csharp",
+      "filesDiscovered": 1,
+      "filesAnalyzed": 1,
+      "skippedFiles": [],
+      "parseStatus": "complete"
+    },
+    {
+      "scanner": "smokinggun.tree-sitter",
+      "version": "0.26.11",
+      "language": "javascript",
+      "filesDiscovered": 4,
+      "filesAnalyzed": 4,
+      "skippedFiles": [],
+      "parseStatus": "complete"
+    },
+    {
+      "scanner": "smokinggun.tree-sitter",
+      "version": "0.26.11",
+      "language": "python",
+      "filesDiscovered": 4,
+      "filesAnalyzed": 4,
+      "skippedFiles": [],
+      "parseStatus": "complete"
+    },
+    {
+      "scanner": "smokinggun.typescript-semantic",
+      "version": "1.0.0",
+      "language": "typescript-javascript",
+      "filesDiscovered": 4,
+      "filesAnalyzed": 4,
+      "skippedFiles": [],
+      "parseStatus": "partial",
+      "reason": "TypeScript sources were analyzed from immutable bytes without a captured project configuration or library set."
+    },
+    {
+      "scanner": "smokinggun.python-semantic",
+      "version": "1.0.0",
+      "language": "python",
+      "filesDiscovered": 4,
+      "filesAnalyzed": 4,
+      "skippedFiles": [],
+      "parseStatus": "complete"
+    }
+  ],
+  "total_findings": 68,
+  "by_severity": {
+    "high": 1,
+    "medium": 67
+  },
+  "by_rule": {
+    "sort-in-loop": 1,
+    "nested-or-callback-loop": 32,
+    "membership-in-loop": 20,
+    "typescript-collection-operation-in-loop": 15
+  },
+  "top_findings": [
+    {
+      "rule_id": "sort-in-loop",
+      "severity": "high",
+      "file": "forensics/benchmarks/codex_wire_bench.py",
+      "line": 43,
+      "message": "Tree-sitter found sorting inside iterative code."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_wire_bench.py",
+      "line": 305,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_wire_bench.py",
+      "line": 307,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_wire_bench.py",
+      "line": 483,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_wire_bench.py",
+      "line": 521,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/codex_wire_bench.py",
+      "line": 525,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/responses_cot_probe.py",
+      "line": 464,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "forensics/benchmarks/responses_cot_probe.py",
+      "line": 477,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "src/launcher/gpt_launcher.cs",
+      "line": 1330,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/launcher/gpt_launcher.cs",
+      "line": 3016,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 155,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 172,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 383,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 384,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 421,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "typescript-collection-operation-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 421,
+      "message": "Collection operation find appears inside a loop; the receiver type is unresolved."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 422,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "typescript-collection-operation-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 422,
+      "message": "Collection operation find appears inside a loop; the receiver type is unresolved."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 528,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 558,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "nested-or-callback-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 558,
+      "message": "Tree-sitter found an iterative region inside another iterative region."
+    },
+    {
+      "rule_id": "typescript-collection-operation-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 558,
+      "message": "Collection operation includes appears inside a loop; the receiver type is unresolved."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 709,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    },
+    {
+      "rule_id": "typescript-collection-operation-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 709,
+      "message": "Collection operation includes appears inside a loop; the receiver type is unresolved."
+    },
+    {
+      "rule_id": "membership-in-loop",
+      "severity": "medium",
+      "file": "src/runtime-tools/cx-read.js",
+      "line": 798,
+      "message": "Tree-sitter found a membership or search operation inside iterative code."
+    }
+  ]
+}

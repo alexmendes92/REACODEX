@@ -1,0 +1,336 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-18T18:35:55.379051+00:00",
+  "tokenizer": "o200k_base",
+  "paid_llm_tokens": 0,
+  "base_prefix_tokens": 4580,
+  "v23_historical_baseline": {
+    "version": "2.3.0.0",
+    "total_tool_output_o200k": 7313,
+    "cumulative_wire_input_o200k": 40688
+  },
+  "arms": {
+    "raw_full_read": {
+      "turn_count": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "label": "T1: raw Get-Content gpt_launcher.cs",
+          "tool_output_o200k": 31411,
+          "wire_input_o200k": 35991,
+          "chars": 150791
+        },
+        {
+          "turn": 2,
+          "label": "T2: raw Get-Content codex_token_guard.js",
+          "tool_output_o200k": 4125,
+          "wire_input_o200k": 40116,
+          "chars": 12111
+        },
+        {
+          "turn": 3,
+          "label": "T3: raw re-read codex_token_guard.js",
+          "tool_output_o200k": 4125,
+          "wire_input_o200k": 44241,
+          "chars": 12111
+        },
+        {
+          "turn": 4,
+          "label": "T4: raw Get-Content targets-manifest.json",
+          "tool_output_o200k": 9711,
+          "wire_input_o200k": 53952,
+          "chars": 22533
+        }
+      ],
+      "total_tool_output_o200k": 49372,
+      "cumulative_wire_input_o200k": 174300
+    },
+    "cx_read_v22_no_dedup": {
+      "turn_count": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "label": "T1: cx-read v2.2 large file gpt_launcher.cs",
+          "tool_output_o200k": 3204,
+          "wire_input_o200k": 7784,
+          "chars": 11633
+        },
+        {
+          "turn": 2,
+          "label": "T2: cx-read v2.2 full codex_token_guard.js",
+          "tool_output_o200k": 4656,
+          "wire_input_o200k": 12440,
+          "chars": 13283
+        },
+        {
+          "turn": 3,
+          "label": "T3: cx-read v2.2 re-read codex_token_guard.js (no dedup)",
+          "tool_output_o200k": 4656,
+          "wire_input_o200k": 17096,
+          "chars": 13283
+        },
+        {
+          "turn": 4,
+          "label": "T4: cx-read v2.2 large file targets-manifest.json",
+          "tool_output_o200k": 2055,
+          "wire_input_o200k": 19151,
+          "chars": 4720
+        }
+      ],
+      "total_tool_output_o200k": 14571,
+      "cumulative_wire_input_o200k": 56471
+    },
+    "cx_read_v23_numbered": {
+      "turn_count": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "label": "T1: v2.3-style --numbered --context (budget 1600)",
+          "tool_output_o200k": 1304,
+          "wire_input_o200k": 5884,
+          "chars": 4097
+        },
+        {
+          "turn": 2,
+          "label": "T2: v2.3-style --numbered full codex_token_guard.js",
+          "tool_output_o200k": 4656,
+          "wire_input_o200k": 10540,
+          "chars": 13283
+        },
+        {
+          "turn": 3,
+          "label": "T3: v2.3-style re-read codex_token_guard.js (SHA-256 UNCHANGED)",
+          "tool_output_o200k": 31,
+          "wire_input_o200k": 10571,
+          "chars": 92
+        },
+        {
+          "turn": 4,
+          "label": "T4: v2.3-style --json-query targets-manifest.json",
+          "tool_output_o200k": 183,
+          "wire_input_o200k": 10754,
+          "chars": 506
+        }
+      ],
+      "total_tool_output_o200k": 6174,
+      "cumulative_wire_input_o200k": 37749
+    },
+    "cx_read_v24_4turn": {
+      "turn_count": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "label": "T1: cx-read v2.5 --context (noise-filtered, true budget 1600)",
+          "tool_output_o200k": 1198,
+          "wire_input_o200k": 5778,
+          "chars": 3875
+        },
+        {
+          "turn": 2,
+          "label": "T2: cx-read v2.5 --symbol (AST cache SHA-256)",
+          "tool_output_o200k": 3400,
+          "wire_input_o200k": 9178,
+          "chars": 9724
+        },
+        {
+          "turn": 3,
+          "label": "T3: cx-read v2.5 re-read --symbol (SHA-256 UNCHANGED receipt)",
+          "tool_output_o200k": 61,
+          "wire_input_o200k": 9239,
+          "chars": 195
+        },
+        {
+          "turn": 4,
+          "label": "T4: cx-read v2.5 --json-query (V8 native fast-path)",
+          "tool_output_o200k": 183,
+          "wire_input_o200k": 9422,
+          "chars": 506
+        }
+      ],
+      "total_tool_output_o200k": 4842,
+      "cumulative_wire_input_o200k": 33617
+    },
+    "cx_read_v24_v8_batched_2turn": {
+      "turn_count": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "label": "T1 (V8 Promise.all batch): context + symbol + json-query",
+          "tool_output_o200k": 4782,
+          "wire_input_o200k": 9362,
+          "chars": 14109
+        },
+        {
+          "turn": 2,
+          "label": "T2 (dedup check): --symbol + --json-query SHA-256 UNCHANGED",
+          "tool_output_o200k": 87,
+          "wire_input_o200k": 9449,
+          "chars": 279
+        }
+      ],
+      "total_tool_output_o200k": 4869,
+      "cumulative_wire_input_o200k": 18811
+    }
+  },
+  "savings": {
+    "tool_output_v24_vs_raw_pct": 90.19,
+    "tool_output_v24_vs_v22_pct": 66.77,
+    "tool_output_v24_vs_v23_numbered_pct": 21.57,
+    "tool_output_v24_vs_v23_historical_pct": 33.79,
+    "cumulative_wire_v24_4turn_vs_raw_pct": 80.71,
+    "cumulative_wire_v24_4turn_vs_v23_historical_pct": 17.38,
+    "cumulative_wire_v24_v8_2turn_vs_raw_pct": 89.21,
+    "cumulative_wire_v24_v8_2turn_vs_v23_historical_pct": 53.77,
+    "cumulative_wire_v24_v8_2turn_vs_v24_4turn_pct": 44.04,
+    "turn3_reread_dedup_saved_tokens": 4595,
+    "v25_json_repeat_receipt_tokens": 26,
+    "v25_guard_large_code_raw_tokens": 31411,
+    "v25_guard_large_code_rewritten_tokens": 3021,
+    "v25_guard_large_code_saved_pct": 90.38
+  },
+  "leantoken_episode_audit": {
+    "schema_version": 1,
+    "report_kind": "episode_audit",
+    "diagnostic_only": true,
+    "adapter": {
+      "name": "mcp_wire_report",
+      "version": 2,
+      "input_schema_version": 2
+    },
+    "source": {
+      "input_blake3": "75bd0fe673bb74fb52e1476977a3229f4a291757390199837c8905a2a6a69c67",
+      "artifact_bindings": [
+        {
+          "kind": "trace_content",
+          "algorithm": "blake3",
+          "digest": "59553d909ff6d4f63f09feefb32cc35c23f2c5fbe899ade54f0e254f022f01ed"
+        },
+        {
+          "kind": "trace_file",
+          "algorithm": "blake3",
+          "digest": "44c9007d5d832842a41f8ede90c93c9ee2d0ac701915e9cb5cf7548526a26421"
+        }
+      ]
+    },
+    "bounds": {
+      "max_input_bytes": 67108864,
+      "max_episodes": 10000,
+      "max_tool_calls": 100000,
+      "max_events": 100000,
+      "max_ranges": 100000,
+      "max_artifact_bindings": 4096
+    },
+    "summary": {
+      "episodes": 1,
+      "successful_episodes": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "model_calls": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "tool_calls": {
+        "value": 4,
+        "coverage": "complete"
+      },
+      "provider_input_tokens": {
+        "value": 33617,
+        "coverage": "complete"
+      },
+      "mcp_result_bytes": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "mcp_source_tokens": {
+        "value": 1198,
+        "coverage": "complete"
+      },
+      "tool_output_tokens": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "mcp_wire_tokens": {
+        "value": 4842,
+        "coverage": "complete"
+      },
+      "duplicated_result_tokens": {
+        "value": 0,
+        "coverage": "complete"
+      },
+      "evidence_ranges": {
+        "value": 1,
+        "coverage": "complete"
+      },
+      "generation_changes": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "receipt_events": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "retry_events": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "failure_events": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "compactions": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "downstream_signal_ranges": {
+        "value": null,
+        "coverage": "unavailable"
+      },
+      "no_observed_downstream_signal_ranges": {
+        "value": null,
+        "coverage": "unavailable"
+      }
+    },
+    "classifier_coverage": [
+      {
+        "code": "repeated_exact_evidence",
+        "evidence": "exact"
+      },
+      {
+        "code": "overlapping_reread",
+        "evidence": "exact"
+      },
+      {
+        "code": "repeated_or_subsumed_exact_query",
+        "evidence": "unavailable"
+      },
+      {
+        "code": "fixed_plan_materialize_pair",
+        "evidence": "unavailable"
+      },
+      {
+        "code": "index_retry_without_new_progress",
+        "evidence": "unavailable"
+      },
+      {
+        "code": "dual_result_duplication",
+        "evidence": "exact"
+      },
+      {
+        "code": "tool_validation_retry",
+        "evidence": "unavailable"
+      },
+      {
+        "code": "unchanged_diagnostic_replay",
+        "evidence": "unavailable"
+      }
+    ],
+    "findings": [],
+    "limitations": [
+      "MCP wire tokens are exact for the declared local tokenizer, not provider billing tokens.",
+      "Provider input remains null unless the wire trace exported an authoritative provider total.",
+      "Protocol framing outside serialized JSON messages is not represented.",
+      "Result-mode and range findings are limited to events visible at the captured MCP boundary."
+    ]
+  }
+}

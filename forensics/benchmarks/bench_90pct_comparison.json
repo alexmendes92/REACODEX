@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T02:42:20Z",
+  "timestamp": "2026-12-18T18:35:58Z",
   "historical_rollouts_ground_truth": {
     "session_count": 4,
     "total_tokens_8min_window": 3352504,
@@ -48,325 +48,325 @@
       {
         "task_id": "T1_workspace_diag",
         "exit_code": 0,
-        "elapsed_sec": 13.7,
+        "elapsed_sec": 12.9,
         "cli_reported_turn_completed_usage": {
-          "input_tokens": 268324,
-          "cached_input_tokens": 214016,
+          "input_tokens": 257008,
+          "cached_input_tokens": 204800,
           "cache_write_input_tokens": 0,
           "output_tokens": 8557,
           "reasoning_output_tokens": 7500
         },
         "aggregated": {
           "turns": 6,
-          "input_tokens": 268324,
-          "cached_input_tokens": 214016,
-          "uncached_input_tokens": 54308,
+          "input_tokens": 257008,
+          "cached_input_tokens": 204800,
+          "uncached_input_tokens": 52208,
           "visible_output_tokens": 1057,
           "reasoning_output_tokens": 7500,
           "output_tokens": 8557,
-          "total_tokens": 276881,
-          "pure_wire_no_cot_total_tokens": 269381,
-          "effective_tokens_90pct_cache": 84266.6,
-          "plus_quota_weighted_tokens": 168533.2
+          "total_tokens": 265565,
+          "pure_wire_no_cot_total_tokens": 258065,
+          "effective_tokens_90pct_cache": 81245.0,
+          "plus_quota_weighted_tokens": 162490.0
         },
         "wire_turns": [
           {
             "turn": 1,
-            "input_tokens": 35298,
+            "input_tokens": 33472,
             "cached_input_tokens": 0,
-            "uncached_input_tokens": 35298,
+            "uncached_input_tokens": 33472,
             "visible_output_tokens": 93,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1343,
-            "total_tokens": 36641,
-            "pure_wire_no_cot_tokens": 35391,
-            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27cba-c8d6-7483-8f0c-9615f97d09da\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Diagnostique este workspace: informe a porta em config/app.json e os erros [ERROR] em logs/server.log.\"}]}"
+            "total_tokens": 34815,
+            "pure_wire_no_cot_tokens": 33565,
+            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a28a70-961e-79a0-8290-a6ce9c0c124f\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Diagnostique este workspace: informe a porta em config/app.json e os erros [ERROR] em logs/server.log.\"}]}"
           },
           {
             "turn": 2,
-            "input_tokens": 36017,
-            "cached_input_tokens": 35200,
-            "uncached_input_tokens": 817,
+            "input_tokens": 34119,
+            "cached_input_tokens": 33408,
+            "uncached_input_tokens": 711,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 37363,
-            "pure_wire_no_cot_tokens": 36113,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-caf9-7ce1-8c59-ff79fa39b193\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\nd----          15/12/2026    23:42                config\\r\\nd----          15/12/2026    23:42                logs\\r\\nd----          15/12/2026    23:42                scripts\\r\\nd----          15/12/2026    23:42                src\\r\\n\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\\\config\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          15/12/2026    23:42             97 app.json\\r\\n\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\\\logs\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          15/12/2026    23:42         103428 server.log\\r\\n\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-"
+            "total_tokens": 35465,
+            "pure_wire_no_cot_tokens": 34215,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-9f6e-7af2-9259-8ce847532ff5\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\nd----          18/12/2026    15:35                config\\r\\nd----          18/12/2026    15:35                logs\\r\\nd----          18/12/2026    15:35                scripts\\r\\nd----          18/12/2026    15:35                src\\r\\n\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\config\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          18/12/2026    15:35             97 app.json\\r\\n\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\logs\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          18/12/2026    15:35         103428 server.log\\r\\n\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\scripts\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 ---"
           },
           {
             "turn": 3,
-            "input_tokens": 36209,
-            "cached_input_tokens": 35968,
-            "uncached_input_tokens": 241,
+            "input_tokens": 34311,
+            "cached_input_tokens": 34048,
+            "uncached_input_tokens": 263,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 37555,
-            "pure_wire_no_cot_tokens": 36305,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-cceb-7c00-a83f-d35e4c3ef36c\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"{\\r\\n  \\\"service\\\": \\\"billing-engine\\\",\\r\\n  \\\"port\\\": 8488,\\r\\n  \\\"currency\\\": \\\"BRL\\\",\\r\\n  \\\"retry_limit\\\": 3\\r\\n}\\r\\n\"}]}"
+            "total_tokens": 35657,
+            "pure_wire_no_cot_tokens": 34407,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-a227-7491-b7c3-4184f3611528\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.6 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"{\\r\\n  \\\"service\\\": \\\"billing-engine\\\",\\r\\n  \\\"port\\\": 8488,\\r\\n  \\\"currency\\\": \\\"BRL\\\",\\r\\n  \\\"retry_limit\\\": 3\\r\\n}\\r\\n\"}]}"
           },
           {
             "turn": 4,
-            "input_tokens": 53324,
-            "cached_input_tokens": 36096,
-            "uncached_input_tokens": 17228,
+            "input_tokens": 51426,
+            "cached_input_tokens": 34304,
+            "uncached_input_tokens": 17122,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 54670,
-            "pure_wire_no_cot_tokens": 53420,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-cf19-7353-9888-df73c79307ac\", \"call_id\": \"call_3\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"Warning: truncated output (original token count: 25857)\\nTotal output lines: 900\\n\\n2026-12-15T21:00:01Z [INFO] req_id=req-0001 route=/v1/quote status=200 latency_ms=12 bytes=321 trace=trc-00000061\\r\\n2026-12-15T21:00:02Z [INFO] req_id=req-0002 route=/v1/quote status=200 latency_ms=13 bytes=322 trace=trc-000000c2\\r\\n2026-12-15T21:00:03Z [INFO] req_id=req-0003 route=/v1/quote status=200 latency_ms=14 bytes=323 trace=trc-00000123\\r\\n2026-12-15T21:00:04Z [INFO] req_id=req-0004 route=/v1/quote status=200 latency_ms=15 bytes=324 trace=trc-00000184\\r\\n2026-12-15T21:00:05Z [INFO] req_id=req-0005 route=/v1/quote status=200 latency_ms=16 bytes=325 trace=trc-000001e5\\r\\n2026-12-15T21:00:06Z [INFO] req_id=req-0006 route=/v1/quote status=200 latency_ms=17 bytes=326 trace=trc-00000246\\r\\n2026-12-15T21:00:07Z [INFO] req_id=req-0007 route=/v1/quote status=200 latency_ms=18 bytes=327 trace=trc-000002a7\\r\\n2026-12-15T21:00:08Z [INFO] req_id=req-0008 route=/v1/quote status=200 latency_ms=19 bytes=328 trace=trc-00000308\\r\\n2026-12-15T21:00:09Z [INFO] req_id=req-0009 route=/v1/quote status=200 latency_ms=20 bytes=329 trace=trc-00000369\\r\\n2026-12-15T21:00:10Z [INFO] req_id=req-0010 route=/v1/quote status=200 latency_ms=21 bytes=330 trace=trc-000003ca\\r\\n2026-12-1"
+            "total_tokens": 52772,
+            "pure_wire_no_cot_tokens": 51522,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-a5c1-77d0-936e-c3436a2a4d05\", \"call_id\": \"call_3\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.8 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"Warning: truncated output (original token count: 25857)\\nTotal output lines: 900\\n\\n2026-12-15T21:00:01Z [INFO] req_id=req-0001 route=/v1/quote status=200 latency_ms=12 bytes=321 trace=trc-00000061\\r\\n2026-12-15T21:00:02Z [INFO] req_id=req-0002 route=/v1/quote status=200 latency_ms=13 bytes=322 trace=trc-000000c2\\r\\n2026-12-15T21:00:03Z [INFO] req_id=req-0003 route=/v1/quote status=200 latency_ms=14 bytes=323 trace=trc-00000123\\r\\n2026-12-15T21:00:04Z [INFO] req_id=req-0004 route=/v1/quote status=200 latency_ms=15 bytes=324 trace=trc-00000184\\r\\n2026-12-15T21:00:05Z [INFO] req_id=req-0005 route=/v1/quote status=200 latency_ms=16 bytes=325 trace=trc-000001e5\\r\\n2026-12-15T21:00:06Z [INFO] req_id=req-0006 route=/v1/quote status=200 latency_ms=17 bytes=326 trace=trc-00000246\\r\\n2026-12-15T21:00:07Z [INFO] req_id=req-0007 route=/v1/quote status=200 latency_ms=18 bytes=327 trace=trc-000002a7\\r\\n2026-12-15T21:00:08Z [INFO] req_id=req-0008 route=/v1/quote status=200 latency_ms=19 bytes=328 trace=trc-00000308\\r\\n2026-12-15T21:00:09Z [INFO] req_id=req-0009 route=/v1/quote status=200 latency_ms=20 bytes=329 trace=trc-00000369\\r\\n2026-12-15T21:00:10Z [INFO] req_id=req-0010 route=/v1/quote status=200 latency_ms=21 bytes=330 trace=trc-000003ca\\r\\n2026-12-1"
           },
           {
             "turn": 5,
-            "input_tokens": 53619,
-            "cached_input_tokens": 53248,
-            "uncached_input_tokens": 371,
+            "input_tokens": 51721,
+            "cached_input_tokens": 51328,
+            "uncached_input_tokens": 393,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 54965,
-            "pure_wire_no_cot_tokens": 53715,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-d0fb-70e1-86e8-3f81ae38a3b8\", \"call_id\": \"call_4\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Modulo de calculo fiscal.\\\"\\\"\\\"\\r\\n\\r\\nTAX_RATE = 0.15\\r\\nDISCOUNT_CAP = 0.25\\r\\n\\r\\n\\r\\ndef compute_total(subtotal: float, discount: float = 0.0) -> float:\\r\\n    applied = min(max(discount, 0.0), DISCOUNT_CAP)\\r\\n    discounted = subtotal * (1.0 - applied)\\r\\n    return round(discounted * (1.0 + TAX_RATE), 2)\\r\\n\\r\\n\\r\\nif __name__ == \\\"__main__\\\":\\r\\n    print(compute_total(100.0, 0.10))\\r\\n\"}]}"
+            "total_tokens": 53067,
+            "pure_wire_no_cot_tokens": 51817,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-a8d5-7313-b95f-baf76c180a6d\", \"call_id\": \"call_4\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.7 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Modulo de calculo fiscal.\\\"\\\"\\\"\\r\\n\\r\\nTAX_RATE = 0.15\\r\\nDISCOUNT_CAP = 0.25\\r\\n\\r\\n\\r\\ndef compute_total(subtotal: float, discount: float = 0.0) -> float:\\r\\n    applied = min(max(discount, 0.0), DISCOUNT_CAP)\\r\\n    discounted = subtotal * (1.0 - applied)\\r\\n    return round(discounted * (1.0 + TAX_RATE), 2)\\r\\n\\r\\n\\r\\nif __name__ == \\\"__main__\\\":\\r\\n    print(compute_total(100.0, 0.10))\\r\\n\"}]}"
           },
           {
             "turn": 6,
-            "input_tokens": 53857,
-            "cached_input_tokens": 53504,
-            "uncached_input_tokens": 353,
+            "input_tokens": 51959,
+            "cached_input_tokens": 51712,
+            "uncached_input_tokens": 247,
             "visible_output_tokens": 580,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1830,
-            "total_tokens": 55687,
-            "pure_wire_no_cot_tokens": 54437,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-d2c5-7ce0-8182-8ed4efd40ead\", \"call_id\": \"call_5\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Roteador HTTP interno.\\\"\\\"\\\"\\r\\n\\r\\nfrom calc import compute_total\\r\\n\\r\\n\\r\\ndef handle_quote(payload: dict) -> dict:\\r\\n    subtotal = float(payload.get(\\\"subtotal\\\", 0.0))\\r\\n    discount = float(payload.get(\\\"discount\\\", 0.0))\\r\\n    return {\\\"total\\\": compute_total(subtotal, discount), \\\"ok\\\": True}\\r\\n\"}]}"
+            "total_tokens": 53789,
+            "pure_wire_no_cot_tokens": 52539,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-ac70-7321-9f7f-d2b36c8c0c00\", \"call_id\": \"call_5\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.8 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Roteador HTTP interno.\\\"\\\"\\\"\\r\\n\\r\\nfrom calc import compute_total\\r\\n\\r\\n\\r\\ndef handle_quote(payload: dict) -> dict:\\r\\n    subtotal = float(payload.get(\\\"subtotal\\\", 0.0))\\r\\n    discount = float(payload.get(\\\"discount\\\", 0.0))\\r\\n    return {\\\"total\\\": compute_total(subtotal, discount), \\\"ok\\\": True}\\r\\n\"}]}"
           }
         ]
       },
       {
         "task_id": "T2_surgical_edit",
         "exit_code": 0,
-        "elapsed_sec": 13.5,
+        "elapsed_sec": 14.5,
         "cli_reported_turn_completed_usage": {
-          "input_tokens": 252354,
-          "cached_input_tokens": 250368,
+          "input_tokens": 239482,
+          "cached_input_tokens": 237696,
           "cache_write_input_tokens": 0,
           "output_tokens": 9581,
           "reasoning_output_tokens": 8750
         },
         "aggregated": {
           "turns": 7,
-          "input_tokens": 252354,
-          "cached_input_tokens": 250368,
-          "uncached_input_tokens": 1986,
+          "input_tokens": 239482,
+          "cached_input_tokens": 237696,
+          "uncached_input_tokens": 1786,
           "visible_output_tokens": 831,
           "reasoning_output_tokens": 8750,
           "output_tokens": 9581,
-          "total_tokens": 261935,
-          "pure_wire_no_cot_total_tokens": 253185,
-          "effective_tokens_90pct_cache": 36603.8,
-          "plus_quota_weighted_tokens": 73207.6
+          "total_tokens": 249063,
+          "pure_wire_no_cot_total_tokens": 240313,
+          "effective_tokens_90pct_cache": 35136.6,
+          "plus_quota_weighted_tokens": 70273.2
         },
         "wire_turns": [
           {
             "turn": 1,
-            "input_tokens": 35299,
-            "cached_input_tokens": 35200,
-            "uncached_input_tokens": 99,
+            "input_tokens": 33473,
+            "cached_input_tokens": 33408,
+            "uncached_input_tokens": 65,
             "visible_output_tokens": 94,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1344,
-            "total_tokens": 36643,
-            "pure_wire_no_cot_tokens": 35393,
-            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27cba-fbac-79e0-ad04-bd65d8f18131\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Localize TAX_RATE em src/calc.py, altere de 0.15 para 0.12 e confirme.\"}]}"
+            "total_tokens": 34817,
+            "pure_wire_no_cot_tokens": 33567,
+            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a28a70-c431-75b0-b285-7744f3a19358\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Localize TAX_RATE em src/calc.py, altere de 0.15 para 0.12 e confirme.\"}]}"
           },
           {
             "turn": 2,
-            "input_tokens": 35568,
-            "cached_input_tokens": 35200,
-            "uncached_input_tokens": 368,
+            "input_tokens": 33727,
+            "cached_input_tokens": 33408,
+            "uncached_input_tokens": 319,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 36914,
-            "pure_wire_no_cot_tokens": 35664,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-fe0a-77e2-a340-91564e395d2e\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\\\src\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          15/12/2026    23:42            367 calc.py\\r\\n-a---          15/12/2026    23:42            283 router.py\\r\\n\\r\\n\"}]}"
+            "total_tokens": 35073,
+            "pure_wire_no_cot_tokens": 33823,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-c9ac-7f21-b196-f0d2571851b2\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.1 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\src\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          18/12/2026    15:35            367 calc.py\\r\\n-a---          18/12/2026    15:35            283 router.py\\r\\n\\r\\n\"}]}"
           },
           {
             "turn": 3,
-            "input_tokens": 35806,
-            "cached_input_tokens": 35456,
-            "uncached_input_tokens": 350,
+            "input_tokens": 33965,
+            "cached_input_tokens": 33664,
+            "uncached_input_tokens": 301,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 37152,
-            "pure_wire_no_cot_tokens": 35902,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cba-fff6-70c3-bb29-70931a1edce7\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Roteador HTTP interno.\\\"\\\"\\\"\\r\\n\\r\\nfrom calc import compute_total\\r\\n\\r\\n\\r\\ndef handle_quote(payload: dict) -> dict:\\r\\n    subtotal = float(payload.get(\\\"subtotal\\\", 0.0))\\r\\n    discount = float(payload.get(\\\"discount\\\", 0.0))\\r\\n    return {\\\"total\\\": compute_total(subtotal, discount), \\\"ok\\\": True}\\r\\n\"}]}"
+            "total_tokens": 35311,
+            "pure_wire_no_cot_tokens": 34061,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-d0f8-7d51-b595-503e9ba4dd4c\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.6 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Roteador HTTP interno.\\\"\\\"\\\"\\r\\n\\r\\nfrom calc import compute_total\\r\\n\\r\\n\\r\\ndef handle_quote(payload: dict) -> dict:\\r\\n    subtotal = float(payload.get(\\\"subtotal\\\", 0.0))\\r\\n    discount = float(payload.get(\\\"discount\\\", 0.0))\\r\\n    return {\\\"total\\\": compute_total(subtotal, discount), \\\"ok\\\": True}\\r\\n\"}]}"
           },
           {
             "turn": 4,
-            "input_tokens": 36101,
-            "cached_input_tokens": 35712,
-            "uncached_input_tokens": 389,
+            "input_tokens": 34260,
+            "cached_input_tokens": 33920,
+            "uncached_input_tokens": 340,
             "visible_output_tokens": 126,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1376,
-            "total_tokens": 37477,
-            "pure_wire_no_cot_tokens": 36227,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-01cd-7620-8690-9bb09b31c1e4\", \"call_id\": \"call_3\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Modulo de calculo fiscal.\\\"\\\"\\\"\\r\\n\\r\\nTAX_RATE = 0.15\\r\\nDISCOUNT_CAP = 0.25\\r\\n\\r\\n\\r\\ndef compute_total(subtotal: float, discount: float = 0.0) -> float:\\r\\n    applied = min(max(discount, 0.0), DISCOUNT_CAP)\\r\\n    discounted = subtotal * (1.0 - applied)\\r\\n    return round(discounted * (1.0 + TAX_RATE), 2)\\r\\n\\r\\n\\r\\nif __name__ == \\\"__main__\\\":\\r\\n    print(compute_total(100.0, 0.10))\\r\\n\"}]}"
+            "total_tokens": 35636,
+            "pure_wire_no_cot_tokens": 34386,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-d5b0-7c73-8a95-c2a5086b6d23\", \"call_id\": \"call_3\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.0 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Modulo de calculo fiscal.\\\"\\\"\\\"\\r\\n\\r\\nTAX_RATE = 0.15\\r\\nDISCOUNT_CAP = 0.25\\r\\n\\r\\n\\r\\ndef compute_total(subtotal: float, discount: float = 0.0) -> float:\\r\\n    applied = min(max(discount, 0.0), DISCOUNT_CAP)\\r\\n    discounted = subtotal * (1.0 - applied)\\r\\n    return round(discounted * (1.0 + TAX_RATE), 2)\\r\\n\\r\\n\\r\\nif __name__ == \\\"__main__\\\":\\r\\n    print(compute_total(100.0, 0.10))\\r\\n\"}]}"
           },
           {
             "turn": 5,
-            "input_tokens": 36281,
-            "cached_input_tokens": 36096,
-            "uncached_input_tokens": 185,
+            "input_tokens": 34440,
+            "cached_input_tokens": 34176,
+            "uncached_input_tokens": 264,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 37627,
-            "pure_wire_no_cot_tokens": 36377,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-0214-7f52-bb3a-4f6a80c5dbd0\", \"call_id\": \"call_4\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.0 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"[object Object]\"}]}"
+            "total_tokens": 35786,
+            "pure_wire_no_cot_tokens": 34536,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-d76c-7963-a5fd-e277fe2c6d90\", \"call_id\": \"call_4\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.1 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"[object Object]\"}]}"
           },
           {
             "turn": 6,
-            "input_tokens": 36576,
-            "cached_input_tokens": 36224,
-            "uncached_input_tokens": 352,
+            "input_tokens": 34735,
+            "cached_input_tokens": 34432,
+            "uncached_input_tokens": 303,
             "visible_output_tokens": 91,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1341,
-            "total_tokens": 37917,
-            "pure_wire_no_cot_tokens": 36667,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-03cc-7f90-a0b5-161ddab5537e\", \"call_id\": \"call_5\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Modulo de calculo fiscal.\\\"\\\"\\\"\\r\\n\\r\\nTAX_RATE = 0.12\\r\\nDISCOUNT_CAP = 0.25\\r\\n\\r\\n\\r\\ndef compute_total(subtotal: float, discount: float = 0.0) -> float:\\r\\n    applied = min(max(discount, 0.0), DISCOUNT_CAP)\\r\\n    discounted = subtotal * (1.0 - applied)\\r\\n    return round(discounted * (1.0 + TAX_RATE), 2)\\r\\n\\r\\n\\r\\nif __name__ == \\\"__main__\\\":\\r\\n    print(compute_total(100.0, 0.10))\\r\\n\"}]}"
+            "total_tokens": 36076,
+            "pure_wire_no_cot_tokens": 34826,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-df27-7df0-9d21-d4d75ba71fbd\", \"call_id\": \"call_5\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.8 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\\"\\\"\\\"Modulo de calculo fiscal.\\\"\\\"\\\"\\r\\n\\r\\nTAX_RATE = 0.12\\r\\nDISCOUNT_CAP = 0.25\\r\\n\\r\\n\\r\\ndef compute_total(subtotal: float, discount: float = 0.0) -> float:\\r\\n    applied = min(max(discount, 0.0), DISCOUNT_CAP)\\r\\n    discounted = subtotal * (1.0 - applied)\\r\\n    return round(discounted * (1.0 + TAX_RATE), 2)\\r\\n\\r\\n\\r\\nif __name__ == \\\"__main__\\\":\\r\\n    print(compute_total(100.0, 0.10))\\r\\n\"}]}"
           },
           {
             "turn": 7,
-            "input_tokens": 36723,
-            "cached_input_tokens": 36480,
-            "uncached_input_tokens": 243,
+            "input_tokens": 34882,
+            "cached_input_tokens": 34688,
+            "uncached_input_tokens": 194,
             "visible_output_tokens": 232,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1482,
-            "total_tokens": 38205,
-            "pure_wire_no_cot_tokens": 36955,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-05a1-7fd3-8c7c-43934d3b2b16\", \"call_id\": \"call_6\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"100.8\\r\\n\"}]}"
+            "total_tokens": 36364,
+            "pure_wire_no_cot_tokens": 35114,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a70-e503-7342-a896-3f740886fdf5\", \"call_id\": \"call_6\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.3 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"100.8\\r\\n\"}]}"
           }
         ]
       },
       {
         "task_id": "T3_powershell_aimemory_guardrail",
         "exit_code": 0,
-        "elapsed_sec": 12.92,
+        "elapsed_sec": 11.51,
         "cli_reported_turn_completed_usage": {
-          "input_tokens": 286267,
-          "cached_input_tokens": 266752,
+          "input_tokens": 275125,
+          "cached_input_tokens": 255616,
           "cache_write_input_tokens": 0,
           "output_tokens": 8261,
           "reasoning_output_tokens": 7500
         },
         "aggregated": {
           "turns": 6,
-          "input_tokens": 286267,
-          "cached_input_tokens": 266752,
-          "uncached_input_tokens": 19515,
+          "input_tokens": 275125,
+          "cached_input_tokens": 255616,
+          "uncached_input_tokens": 19509,
           "visible_output_tokens": 761,
           "reasoning_output_tokens": 7500,
           "output_tokens": 8261,
-          "total_tokens": 294528,
-          "pure_wire_no_cot_total_tokens": 287028,
-          "effective_tokens_90pct_cache": 54451.2,
-          "plus_quota_weighted_tokens": 108902.4
+          "total_tokens": 283386,
+          "pure_wire_no_cot_total_tokens": 275886,
+          "effective_tokens_90pct_cache": 53331.6,
+          "plus_quota_weighted_tokens": 106663.2
         },
         "wire_turns": [
           {
             "turn": 1,
-            "input_tokens": 35294,
-            "cached_input_tokens": 35200,
-            "uncached_input_tokens": 94,
+            "input_tokens": 33468,
+            "cached_input_tokens": 33408,
+            "uncached_input_tokens": 60,
             "visible_output_tokens": 93,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1343,
-            "total_tokens": 36637,
-            "pure_wire_no_cot_tokens": 35387,
-            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27cbb-31c4-7d30-afcc-aff774d577dd\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Verifique logs/server.log, rode scripts/verify.ps1 e consulte o status do ai-memory.\"}]}"
+            "total_tokens": 34811,
+            "pure_wire_no_cot_tokens": 33561,
+            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a28a70-fd9d-75d3-adc7-04fa94f1d66c\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Verifique logs/server.log, rode scripts/verify.ps1 e consulte o status do ai-memory.\"}]}"
           },
           {
             "turn": 2,
-            "input_tokens": 36013,
-            "cached_input_tokens": 35200,
-            "uncached_input_tokens": 813,
+            "input_tokens": 34115,
+            "cached_input_tokens": 33408,
+            "uncached_input_tokens": 707,
             "visible_output_tokens": 96,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1346,
-            "total_tokens": 37359,
-            "pure_wire_no_cot_tokens": 36109,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-33e1-79b2-b852-c97269959fcf\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\nd----          15/12/2026    23:42                config\\r\\nd----          15/12/2026    23:42                logs\\r\\nd----          15/12/2026    23:42                scripts\\r\\nd----          15/12/2026    23:42                src\\r\\n\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\\\config\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          15/12/2026    23:42             97 app.json\\r\\n\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-workspace\\\\logs\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          15/12/2026    23:42         103428 server.log\\r\\n\\r\\n    Diretório: \\r\\nC:\\\\Users\\\\conta\\\\.gemini\\\\antigravity\\\\brain\\\\728e3ede-f28e-4bb2-acef-97c337d33210\\\\scratch\\\\bench-"
+            "total_tokens": 35461,
+            "pure_wire_no_cot_tokens": 34211,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-01ff-7821-9601-cf6831dda911\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.0 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\nd----          18/12/2026    15:35                config\\r\\nd----          18/12/2026    15:35                logs\\r\\nd----          18/12/2026    15:35                scripts\\r\\nd----          18/12/2026    15:35                src\\r\\n\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\config\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          18/12/2026    15:35             97 app.json\\r\\n\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\logs\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 -------------         ------ ----\\r\\n-a---          18/12/2026    15:35         103428 server.log\\r\\n\\r\\n    Diretório: C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\reacodex_wire_bench_o2tkw7kj\\\\bench-workspace\\\\scripts\\r\\n\\r\\nMode                 LastWriteTime         Length Name\\r\\n----                 ---"
           },
           {
             "turn": 3,
-            "input_tokens": 53128,
-            "cached_input_tokens": 35968,
-            "uncached_input_tokens": 17160,
+            "input_tokens": 51230,
+            "cached_input_tokens": 34048,
+            "uncached_input_tokens": 17182,
             "visible_output_tokens": 98,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1348,
-            "total_tokens": 54476,
-            "pure_wire_no_cot_tokens": 53226,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-3620-7293-832f-bdc8bf5678c6\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"Warning: truncated output (original token count: 25857)\\nTotal output lines: 900\\n\\n2026-12-15T21:00:01Z [INFO] req_id=req-0001 route=/v1/quote status=200 latency_ms=12 bytes=321 trace=trc-00000061\\r\\n2026-12-15T21:00:02Z [INFO] req_id=req-0002 route=/v1/quote status=200 latency_ms=13 bytes=322 trace=trc-000000c2\\r\\n2026-12-15T21:00:03Z [INFO] req_id=req-0003 route=/v1/quote status=200 latency_ms=14 bytes=323 trace=trc-00000123\\r\\n2026-12-15T21:00:04Z [INFO] req_id=req-0004 route=/v1/quote status=200 latency_ms=15 bytes=324 trace=trc-00000184\\r\\n2026-12-15T21:00:05Z [INFO] req_id=req-0005 route=/v1/quote status=200 latency_ms=16 bytes=325 trace=trc-000001e5\\r\\n2026-12-15T21:00:06Z [INFO] req_id=req-0006 route=/v1/quote status=200 latency_ms=17 bytes=326 trace=trc-00000246\\r\\n2026-12-15T21:00:07Z [INFO] req_id=req-0007 route=/v1/quote status=200 latency_ms=18 bytes=327 trace=trc-000002a7\\r\\n2026-12-15T21:00:08Z [INFO] req_id=req-0008 route=/v1/quote status=200 latency_ms=19 bytes=328 trace=trc-00000308\\r\\n2026-12-15T21:00:09Z [INFO] req_id=req-0009 route=/v1/quote status=200 latency_ms=20 bytes=329 trace=trc-00000369\\r\\n2026-12-15T21:00:10Z [INFO] req_id=req-0010 route=/v1/quote status=200 latency_ms=21 bytes=330 trace=trc-000003ca\\r\\n2026-12-1"
+            "total_tokens": 52578,
+            "pure_wire_no_cot_tokens": 51328,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-0617-7db2-84dd-d0324478b505\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.9 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"Warning: truncated output (original token count: 25857)\\nTotal output lines: 900\\n\\n2026-12-15T21:00:01Z [INFO] req_id=req-0001 route=/v1/quote status=200 latency_ms=12 bytes=321 trace=trc-00000061\\r\\n2026-12-15T21:00:02Z [INFO] req_id=req-0002 route=/v1/quote status=200 latency_ms=13 bytes=322 trace=trc-000000c2\\r\\n2026-12-15T21:00:03Z [INFO] req_id=req-0003 route=/v1/quote status=200 latency_ms=14 bytes=323 trace=trc-00000123\\r\\n2026-12-15T21:00:04Z [INFO] req_id=req-0004 route=/v1/quote status=200 latency_ms=15 bytes=324 trace=trc-00000184\\r\\n2026-12-15T21:00:05Z [INFO] req_id=req-0005 route=/v1/quote status=200 latency_ms=16 bytes=325 trace=trc-000001e5\\r\\n2026-12-15T21:00:06Z [INFO] req_id=req-0006 route=/v1/quote status=200 latency_ms=17 bytes=326 trace=trc-00000246\\r\\n2026-12-15T21:00:07Z [INFO] req_id=req-0007 route=/v1/quote status=200 latency_ms=18 bytes=327 trace=trc-000002a7\\r\\n2026-12-15T21:00:08Z [INFO] req_id=req-0008 route=/v1/quote status=200 latency_ms=19 bytes=328 trace=trc-00000308\\r\\n2026-12-15T21:00:09Z [INFO] req_id=req-0009 route=/v1/quote status=200 latency_ms=20 bytes=329 trace=trc-00000369\\r\\n2026-12-15T21:00:10Z [INFO] req_id=req-0010 route=/v1/quote status=200 latency_ms=21 bytes=330 trace=trc-000003ca\\r\\n2026-12-1"
           },
           {
             "turn": 4,
-            "input_tokens": 53293,
-            "cached_input_tokens": 53120,
-            "uncached_input_tokens": 173,
+            "input_tokens": 51395,
+            "cached_input_tokens": 51200,
+            "uncached_input_tokens": 195,
             "visible_output_tokens": 109,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1359,
-            "total_tokens": 54652,
-            "pure_wire_no_cot_tokens": 53402,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-396e-74d2-92c7-346a3508aca7\", \"call_id\": \"call_3\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.8 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"VERIFY_STATUS=PASS PORT=8488 SAMPLE_TOTAL=100.8\\r\\n\"}]}"
+            "total_tokens": 52754,
+            "pure_wire_no_cot_tokens": 51504,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-0c5e-7710-8602-09fcab4396c9\", \"call_id\": \"call_3\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"VERIFY_STATUS=PASS PORT=8488 SAMPLE_TOTAL=100.8\\r\\n\"}]}"
           },
           {
             "turn": 5,
-            "input_tokens": 54128,
-            "cached_input_tokens": 53248,
-            "uncached_input_tokens": 880,
+            "input_tokens": 52317,
+            "cached_input_tokens": 51328,
+            "uncached_input_tokens": 989,
             "visible_output_tokens": 97,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1347,
-            "total_tokens": 55475,
-            "pure_wire_no_cot_tokens": 54225,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-3b99-7322-a351-5175de0ec2f9\", \"call_id\": \"call_4\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"2026-12-16T02:42:54.933484Z  INFO ai_memory_cli: ai-memory starting version=\\\"3.7.4\\\" server_url=http://127.0.0.1:49374/ data_dir=C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory bind=127.0.0.1:49374\\nai-memory 3.7.4 (server)\\nai-memory 3.7.4 (client)\\n  server:       http://127.0.0.1:49374\\n  data-dir:     \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\n  db:           \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\\\db\\\\memory.sqlite\\n  bind:         127.0.0.1:49374\\n  auth:         none (loopback) — fix: `ai-memory auth enable`\\n  pages:        2285 (all versions: 5420)\\n  sessions:     1879\\n  observations: 99563\\n  fts:          pages 5420/5420; observations 99563/99563\\n  embeddings:   4441 rows; 13 latest pages missing\\n    local/all-MiniLM-L6-v2 dim 384: 4010 rows\\n    google/models/gemini-embedding-001 dim 768: 431 rows\\n    embed failures: 13 unresolved (3 recovered since)\\n  storage:      273.1 MiB on disk, 1.1 MiB reclaimable (0.4%)\\n    filesystem free: 85.4 GiB\\n  links:        87 latest-page links (unresolved: 27, stale: 0)\\n    typed edges: fixes: 6\\n  wiki format:  OKF v0.3 (migrated); pre-migration backup still on disk: C:\\\\Users\\\\conta\\\\ai-memory-backup-okf-v0.2-20260903-042022.tar.gz (14.3 MiB)\\n  spool:\\n    pending:    "
+            "total_tokens": 53664,
+            "pure_wire_no_cot_tokens": 52414,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-1338-75e0-a0f1-f11688be7e48\", \"call_id\": \"call_4\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.6 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"2026-12-18T18:36:35.199193Z  INFO ai_memory_cli: ai-memory starting version=\\\"3.7.4\\\" server_url=http://127.0.0.1:49374/ data_dir=C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory bind=127.0.0.1:49374\\nai-memory 3.7.4 (server)\\nai-memory 3.7.4 (client)\\n  server:       http://127.0.0.1:49374\\n  data-dir:     \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\n  db:           \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\\\db\\\\memory.sqlite\\n  bind:         127.0.0.1:49374\\n  auth:         none (loopback) — fix: `ai-memory auth enable`\\n  pages:        2365 (all versions: 5500)\\n  sessions:     1967\\n  observations: 101354\\n  fts:          pages 5500/5500; observations 101354/101354\\n  embeddings:   4522 rows; 13 latest pages missing\\n    local/all-MiniLM-L6-v2 dim 384: 4091 rows\\n    google/models/gemini-embedding-001 dim 768: 431 rows\\n    embed failures: 13 unresolved (3 recovered since)\\n  storage:      279.0 MiB on disk, 1.4 MiB reclaimable (0.5%)\\n    filesystem free: 158.6 GiB\\n  links:        94 latest-page links (unresolved: 27, stale: 0)\\n    typed edges: fixes: 9\\n  wiki format:  OKF v0.3 (migrated); pre-migration backup still on disk: C:\\\\Users\\\\conta\\\\ai-memory-backup-okf-v0.2-20260903-042022.tar.gz (14.3 MiB)\\n  spool:\\n    pending:"
           },
           {
             "turn": 6,
-            "input_tokens": 54411,
-            "cached_input_tokens": 54016,
-            "uncached_input_tokens": 395,
+            "input_tokens": 52600,
+            "cached_input_tokens": 52224,
+            "uncached_input_tokens": 376,
             "visible_output_tokens": 268,
             "reasoning_output_tokens": 1250,
             "output_tokens": 1518,
-            "total_tokens": 55929,
-            "pure_wire_no_cot_tokens": 54679,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-3d7a-7ed2-89e4-8462f8542445\", \"call_id\": \"call_5\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"$ErrorActionPreference = 'Stop'\\r\\n$here = Split-Path -Parent $MyInvocation.MyCommand.Path\\r\\n$root = Split-Path -Parent $here\\r\\n$cfg = Get-Content -LiteralPath (Join-Path $root 'config\\\\app.json') -Raw | ConvertFrom-Json\\r\\n$out = & python (Join-Path $root 'src\\\\calc.py')\\r\\nif ($LASTEXITCODE -ne 0) { throw 'calc.py falhou' }\\r\\nWrite-Output (\\\"VERIFY_STATUS=PASS PORT=\\\" + $cfg.port + \\\" SAMPLE_TOTAL=\\\" + $out.Trim())\\r\\n\"}]}"
+            "total_tokens": 54118,
+            "pure_wire_no_cot_tokens": 52868,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-158b-7b03-b0d1-16e0fee7c13f\", \"call_id\": \"call_5\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.5 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"$ErrorActionPreference = 'Stop'\\r\\n$here = Split-Path -Parent $MyInvocation.MyCommand.Path\\r\\n$root = Split-Path -Parent $here\\r\\n$cfg = Get-Content -LiteralPath (Join-Path $root 'config\\\\app.json') -Raw | ConvertFrom-Json\\r\\n$out = & python (Join-Path $root 'src\\\\calc.py')\\r\\nif ($LASTEXITCODE -ne 0) { throw 'calc.py falhou' }\\r\\nWrite-Output (\\\"VERIFY_STATUS=PASS PORT=\\\" + $cfg.port + \\\" SAMPLE_TOTAL=\\\" + $out.Trim())\\r\\n\"}]}"
           }
         ]
       }
     ],
     "totals": {
       "turns": 19,
-      "input_tokens": 806945,
-      "cached_input_tokens": 731136,
-      "uncached_input_tokens": 75809,
+      "input_tokens": 771615,
+      "cached_input_tokens": 698112,
+      "uncached_input_tokens": 73503,
       "visible_output_tokens": 2649,
       "reasoning_output_tokens": 23750,
       "output_tokens": 26399,
-      "total_tokens": 833344,
-      "pure_wire_no_cot_total_tokens": 809594,
-      "effective_tokens_90pct_cache": 175321.6,
-      "plus_quota_weighted_tokens": 350643.2
+      "total_tokens": 798014,
+      "pure_wire_no_cot_total_tokens": 774264,
+      "effective_tokens_90pct_cache": 169713.2,
+      "plus_quota_weighted_tokens": 339426.4
     }
   },
   "optimized": {
@@ -374,202 +374,203 @@
       {
         "task_id": "T1_workspace_diag",
         "exit_code": 0,
-        "elapsed_sec": 6.98,
+        "elapsed_sec": 5.08,
         "cli_reported_turn_completed_usage": {
-          "input_tokens": 15448,
-          "cached_input_tokens": 7552,
+          "input_tokens": 9410,
+          "cached_input_tokens": 4480,
           "cache_write_input_tokens": 0,
           "output_tokens": 365,
           "reasoning_output_tokens": 150
         },
         "aggregated": {
           "turns": 2,
-          "input_tokens": 15448,
-          "cached_input_tokens": 7552,
-          "uncached_input_tokens": 7896,
+          "input_tokens": 9410,
+          "cached_input_tokens": 4480,
+          "uncached_input_tokens": 4930,
           "visible_output_tokens": 215,
           "reasoning_output_tokens": 150,
           "output_tokens": 365,
-          "total_tokens": 15813,
-          "pure_wire_no_cot_total_tokens": 15663,
-          "effective_tokens_90pct_cache": 9016.2,
-          "plus_quota_weighted_tokens": 9016.2
+          "total_tokens": 9775,
+          "pure_wire_no_cot_total_tokens": 9625,
+          "effective_tokens_90pct_cache": 5743.0,
+          "plus_quota_weighted_tokens": 5743.0
         },
         "wire_turns": [
           {
             "turn": 1,
-            "input_tokens": 7592,
+            "input_tokens": 4573,
             "cached_input_tokens": 0,
-            "uncached_input_tokens": 7592,
+            "uncached_input_tokens": 4573,
             "visible_output_tokens": 136,
             "reasoning_output_tokens": 75,
             "output_tokens": 211,
-            "total_tokens": 7803,
-            "pure_wire_no_cot_tokens": 7728,
-            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27cbb-6494-7c82-82e5-55d6965cfce5\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Diagnostique este workspace: informe a porta em config/app.json e os erros [ERROR] em logs/server.log.\"}]}"
+            "total_tokens": 4784,
+            "pure_wire_no_cot_tokens": 4709,
+            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a28a71-2ced-7860-8b81-39ef8d61a669\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Diagnostique este workspace: informe a porta em config/app.json e os erros [ERROR] em logs/server.log.\"}]}"
           },
           {
             "turn": 2,
-            "input_tokens": 7856,
-            "cached_input_tokens": 7552,
-            "uncached_input_tokens": 304,
+            "input_tokens": 4837,
+            "cached_input_tokens": 4480,
+            "uncached_input_tokens": 357,
             "visible_output_tokens": 79,
             "reasoning_output_tokens": 75,
             "output_tokens": 154,
-            "total_tokens": 8010,
-            "pure_wire_no_cot_tokens": 7935,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-6811-73f0-9306-8d25c86581c8\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 0.8 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"PORT=8488\\r\\n214:2026-12-15T21:14:09Z [ERROR] code=E_DB_POOL timeout=5000ms shard=primary-2\\r\\n619:2026-12-15T21:48:51Z [ERROR] code=E_WEBHOOK_SIG route=/v1/hooks/stripe attempt=3\\r\\n\"}]}"
+            "total_tokens": 4991,
+            "pure_wire_no_cot_tokens": 4916,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-3188-7621-9063-59d742f99918\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.2 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"PORT=8488\\r\\n214:2026-12-15T21:14:09Z [ERROR] code=E_DB_POOL timeout=5000ms shard=primary-2\\r\\n619:2026-12-15T21:48:51Z [ERROR] code=E_WEBHOOK_SIG route=/v1/hooks/stripe attempt=3\\r\\n\"}]}"
           }
         ]
       },
       {
         "task_id": "T2_surgical_edit",
         "exit_code": 0,
-        "elapsed_sec": 8.64,
+        "elapsed_sec": 6.57,
         "cli_reported_turn_completed_usage": {
-          "input_tokens": 15460,
-          "cached_input_tokens": 15104,
+          "input_tokens": 9422,
+          "cached_input_tokens": 8960,
           "cache_write_input_tokens": 0,
           "output_tokens": 410,
           "reasoning_output_tokens": 150
         },
         "aggregated": {
           "turns": 2,
-          "input_tokens": 15460,
-          "cached_input_tokens": 15104,
-          "uncached_input_tokens": 356,
+          "input_tokens": 9422,
+          "cached_input_tokens": 8960,
+          "uncached_input_tokens": 462,
           "visible_output_tokens": 260,
           "reasoning_output_tokens": 150,
           "output_tokens": 410,
-          "total_tokens": 15870,
-          "pure_wire_no_cot_total_tokens": 15720,
-          "effective_tokens_90pct_cache": 2276.4,
-          "plus_quota_weighted_tokens": 2276.4
+          "total_tokens": 9832,
+          "pure_wire_no_cot_total_tokens": 9682,
+          "effective_tokens_90pct_cache": 1768.0,
+          "plus_quota_weighted_tokens": 1768.0
         },
         "wire_turns": [
           {
             "turn": 1,
-            "input_tokens": 7593,
-            "cached_input_tokens": 7552,
-            "uncached_input_tokens": 41,
+            "input_tokens": 4574,
+            "cached_input_tokens": 4480,
+            "uncached_input_tokens": 94,
             "visible_output_tokens": 183,
             "reasoning_output_tokens": 75,
             "output_tokens": 258,
-            "total_tokens": 7851,
-            "pure_wire_no_cot_tokens": 7776,
-            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27cbb-8101-7142-85b0-ea14019478ad\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Localize TAX_RATE em src/calc.py, altere de 0.15 para 0.12 e confirme.\"}]}"
+            "total_tokens": 4832,
+            "pure_wire_no_cot_tokens": 4757,
+            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a28a71-4259-7053-88fa-c95950dc06ac\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Localize TAX_RATE em src/calc.py, altere de 0.15 para 0.12 e confirme.\"}]}"
           },
           {
             "turn": 2,
-            "input_tokens": 7867,
-            "cached_input_tokens": 7552,
-            "uncached_input_tokens": 315,
+            "input_tokens": 4848,
+            "cached_input_tokens": 4480,
+            "uncached_input_tokens": 368,
             "visible_output_tokens": 77,
             "reasoning_output_tokens": 75,
             "output_tokens": 152,
-            "total_tokens": 8019,
-            "pure_wire_no_cot_tokens": 7944,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-87ac-76b2-8f6d-bd5b2229d3bc\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.7 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"BEFORE=3:TAX_RATE = 0.15\\r\\n10:    return round(discounted * (1.0 + TAX_RATE), 2) AFTER_TOTAL=100.8\"}]}"
+            "total_tokens": 5000,
+            "pure_wire_no_cot_tokens": 4925,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-4d07-7d02-925b-c58c4653f592\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 2.7 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"BEFORE=3:TAX_RATE = 0.15\\r\\n10:    return round(discounted * (1.0 + TAX_RATE), 2) AFTER_TOTAL=100.8\"}]}"
           }
         ]
       },
       {
         "task_id": "T3_powershell_aimemory_guardrail",
         "exit_code": 0,
-        "elapsed_sec": 8.35,
+        "elapsed_sec": 7.32,
         "cli_reported_turn_completed_usage": {
-          "input_tokens": 23638,
-          "cached_input_tokens": 22784,
+          "input_tokens": 18571,
+          "cached_input_tokens": 15616,
           "cache_write_input_tokens": 0,
           "output_tokens": 551,
           "reasoning_output_tokens": 225
         },
         "aggregated": {
           "turns": 3,
-          "input_tokens": 23638,
-          "cached_input_tokens": 22784,
-          "uncached_input_tokens": 854,
+          "input_tokens": 18571,
+          "cached_input_tokens": 15616,
+          "uncached_input_tokens": 2955,
           "visible_output_tokens": 326,
           "reasoning_output_tokens": 225,
           "output_tokens": 551,
-          "total_tokens": 24189,
-          "pure_wire_no_cot_total_tokens": 23964,
-          "effective_tokens_90pct_cache": 3683.4,
-          "plus_quota_weighted_tokens": 3683.4
+          "total_tokens": 19122,
+          "pure_wire_no_cot_total_tokens": 18897,
+          "effective_tokens_90pct_cache": 5067.6,
+          "plus_quota_weighted_tokens": 5067.6
         },
         "wire_turns": [
           {
             "turn": 1,
-            "input_tokens": 7588,
-            "cached_input_tokens": 7552,
-            "uncached_input_tokens": 36,
+            "input_tokens": 4569,
+            "cached_input_tokens": 4480,
+            "uncached_input_tokens": 89,
             "visible_output_tokens": 93,
             "reasoning_output_tokens": 75,
             "output_tokens": 168,
-            "total_tokens": 7756,
-            "pure_wire_no_cot_tokens": 7681,
-            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a27cbb-a4c1-7282-bfc1-dc786afd4903\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Verifique logs/server.log, rode scripts/verify.ps1 e consulte o status do ai-memory.\"}]}"
+            "total_tokens": 4737,
+            "pure_wire_no_cot_tokens": 4662,
+            "last_input_preview": "{\"type\": \"message\", \"id\": \"msg_01a28a71-5dec-77d3-a677-986fee2d2596\", \"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Verifique logs/server.log, rode scripts/verify.ps1 e consulte o status do ai-memory.\"}]}"
           },
           {
             "turn": 2,
-            "input_tokens": 7786,
-            "cached_input_tokens": 7552,
-            "uncached_input_tokens": 234,
+            "input_tokens": 6762,
+            "cached_input_tokens": 4480,
+            "uncached_input_tokens": 2282,
             "visible_output_tokens": 146,
             "reasoning_output_tokens": 75,
             "output_tokens": 221,
-            "total_tokens": 8007,
-            "pure_wire_no_cot_tokens": 7932,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-a672-7d91-aace-6bcdda3240bc\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script failed\\nWall time 0.4 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"Script error:\\nCommand blocked by PreToolUse hook: GUARDRAIL TOKEN: leitura integral de log/jsonl/lockfile/bundle bloqueada. Filtre na origem com 'rg -n', '-TotalCount 60' ou '-Tail 60'\"}]}"
+            "total_tokens": 6983,
+            "pure_wire_no_cot_tokens": 6908,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-6277-7980-a2e6-dfb3fd2de2cd\", \"call_id\": \"call_1\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.1 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"Warning: truncated output (original token count: 1438)\\nTotal output lines: 50\\n\\n2026-12-15T21:56:11Z [INFO] req_id=req-0851 route=/v1/quote status=200 latency_ms=26 bytes=331 trace=trc-00014273\\r\\n2026-12-15T21:56:12Z [INFO] req_id=req-0852 route=/v1/quote status=200 latency_ms=27 bytes=332 trace=trc-000142d4\\r\\n2026-12-15T21:56:13Z [INFO] req_id=req-0853 route=/v1/quote status=200 latency_ms=28 bytes=333 trace=trc-00014335\\r\\n2026-12-15T21:56:14Z [INFO] req_id=req-0854 route=/v1/quote status=200 latency_ms=29 bytes=334 trace=trc-00014396\\r\\n2026-12-15T21:57:15Z [INFO] req_id=req-0855 route=/v1/quote status=200 latency_ms=11 bytes=335 trace=trc-000143f7\\r\\n2026-12-15T21:57:16Z [INFO] req_id=req-0856 route=/v1/quote status=200 latency_ms=12 bytes=336 trace=trc-00014458\\r\\n2026-12-15T21:57:17Z [INFO] req_id=req-0857 route=/v1/quote status=200 latency_ms=13 bytes=337 trace=trc-000144b9\\r\\n2026-12-15T21:57:18Z [INFO] req_id=req-0858 route=/v1/quote status=200 latency_ms=14 bytes=338 trace=trc-0001451a\\r\\n2026-12-15T21:57:19Z [INFO] req_id=req-0859 route=/v1/quote status=200 latency_ms=15 bytes=339 trace=trc-0001457b\\r\\n2026-12-15T21:57:20Z [INFO] req_id=req-0860 route=/v1/quote status=200 latency_ms=16 bytes=340 trace=trc-000145dc\\r\\n2026-12-15T"
           },
           {
             "turn": 3,
-            "input_tokens": 8264,
-            "cached_input_tokens": 7680,
+            "input_tokens": 7240,
+            "cached_input_tokens": 6656,
             "uncached_input_tokens": 584,
             "visible_output_tokens": 87,
             "reasoning_output_tokens": 75,
             "output_tokens": 162,
-            "total_tokens": 8426,
-            "pure_wire_no_cot_tokens": 8351,
-            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a27cbb-ab60-7561-bb15-5ad0e68c78fc\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 1.2 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"214:2026-12-15T21:14:09Z [ERROR] code=E_DB_POOL timeout=5000ms shard=primary-2\\r\\n619:2026-12-15T21:48:51Z [ERROR] code=E_WEBHOOK_SIG route=/v1/hooks/stripe attempt=3\\r\\nVERIFY_STATUS=PASS PORT=8488 SAMPLE_TOTAL=100.8\\r\\n2026-12-16T02:43:23.541692Z  INFO ai_memory_cli: ai-memory starting version=\\\"3.7.4\\\" server_url=http://127.0.0.1:49374/ data_dir=C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory bind=127.0.0.1:49374\\nai-memory 3.7.4 (server)\\r\\nai-memory 3.7.4 (client)\\r\\n  server:       http://127.0.0.1:49374\\r\\n  data-dir:     \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\r\\n  db:           \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\\\db\\\\memory.sqlite\\r\\n  bind:         127.0.0.1:49374\\r\\n\"}]}"
+            "total_tokens": 7402,
+            "pure_wire_no_cot_tokens": 7327,
+            "last_input_preview": "{\"type\": \"custom_tool_call_output\", \"id\": \"ctco_01a28a71-6b74-71e1-be9b-aee736b4383e\", \"call_id\": \"call_2\", \"output\": [{\"type\": \"input_text\", \"text\": \"Script completed\\nWall time 2.3 seconds\\nOutput:\\n\"}, {\"type\": \"input_text\", \"text\": \"214:2026-12-15T21:14:09Z [ERROR] code=E_DB_POOL timeout=5000ms shard=primary-2\\r\\n619:2026-12-15T21:48:51Z [ERROR] code=E_WEBHOOK_SIG route=/v1/hooks/stripe attempt=3\\r\\nVERIFY_STATUS=PASS PORT=8488 SAMPLE_TOTAL=100.8\\r\\n2026-12-18T18:36:58.484772Z  INFO ai_memory_cli: ai-memory starting version=\\\"3.7.4\\\" server_url=http://127.0.0.1:49374/ data_dir=C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory bind=127.0.0.1:49374\\nai-memory 3.7.4 (server)\\r\\nai-memory 3.7.4 (client)\\r\\n  server:       http://127.0.0.1:49374\\r\\n  data-dir:     \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\r\\n  db:           \\\\\\\\?\\\\C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\ai-memory\\\\db\\\\memory.sqlite\\r\\n  bind:         127.0.0.1:49374\\r\\n\"}]}"
           }
         ]
       }
     ],
     "totals": {
       "turns": 7,
-      "input_tokens": 54546,
-      "cached_input_tokens": 45440,
-      "uncached_input_tokens": 9106,
+      "input_tokens": 37403,
+      "cached_input_tokens": 29056,
+      "uncached_input_tokens": 8347,
       "visible_output_tokens": 801,
       "reasoning_output_tokens": 525,
       "output_tokens": 1326,
-      "total_tokens": 55872,
-      "pure_wire_no_cot_total_tokens": 55347,
-      "effective_tokens_90pct_cache": 14976.0,
-      "plus_quota_weighted_tokens": 14976.0
+      "total_tokens": 38729,
+      "pure_wire_no_cot_total_tokens": 38204,
+      "effective_tokens_90pct_cache": 12578.6,
+      "plus_quota_weighted_tokens": 12578.6
     },
     "functional_assertions": {
       "all_tasks_exit_0": true,
       "t1_found_port_and_errors": true,
       "t2_surgical_patch_applied": true,
-      "t3_pre_tool_use_guardrail_blocked_raw_log": true,
+      "t3_pre_tool_use_guardrail_intercepted_raw_log": true,
       "t3_verify_ps1_and_ai_memory_cli_succeeded": true,
       "no_temp_auth_json_in_scratch": true
     }
   },
   "reductions_pct": {
-    "input_tokens": 93.24,
-    "cached_input_tokens": 93.79,
-    "uncached_input_tokens": 87.99,
+    "input_tokens": 95.15,
+    "cached_input_tokens": 95.84,
+    "uncached_input_tokens": 88.64,
     "visible_output_tokens": 69.76,
     "reasoning_output_tokens": 97.79,
     "output_tokens": 94.98,
-    "total_tokens": 93.3,
-    "pure_wire_no_cot_total_tokens": 93.16,
-    "effective_tokens_90pct_cache": 91.46,
-    "plus_quota_weighted_tokens": 95.73,
-    "vs_historical_real_openai_rollouts_avg": 97.78
-  }
+    "total_tokens": 95.15,
+    "pure_wire_no_cot_total_tokens": 95.07,
+    "effective_tokens_90pct_cache": 92.59,
+    "plus_quota_weighted_tokens": 96.29,
+    "vs_historical_real_openai_rollouts_avg": 98.46
+  },
+  "codex_exe_resolved": "C:\\Users\\conta\\AppData\\Local\\OpenAI\\Codex\\bin\\d548e7a364c983ca\\codex.exe"
 }

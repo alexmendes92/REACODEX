@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-18T18:35:57.942189+00:00",
+  "mode": "offline_local_mock_127_0_0_1",
+  "paid_llm_tokens": 0,
+  "tokenizer": "o200k_base",
+  "model": "gpt-5.6-sol",
+  "note_check": {
+    "exit_code": 0,
+    "recorded": true,
+    "stderr_tokens": 9,
+    "stdout_receipt_tokens": 33
+  },
+  "observe_check": {
+    "architecture": "internalcot_2round_tool",
+    "exit_code": 0,
+    "http_rounds": 2,
+    "round1_tool_choice": "required",
+    "round2_previous_response_id": "resp_mock_01",
+    "stdout_answer": "391",
+    "stderr_has_scratchpad": true,
+    "stream_separation_ok": true,
+    "o200k_accounting": {
+      "instructions_tokens": 140,
+      "tool_schema_tokens": 106,
+      "fixed_turn_overhead_tokens": 246,
+      "fixed_overhead_all_rounds_tokens": 492,
+      "prompt_tokens": 14,
+      "round2_tool_output_tokens": 56,
+      "scratchpad_stderr_tokens": 69,
+      "final_answer_stdout_tokens": 1,
+      "cumulative_wire_tokens": 715,
+      "scratchpad_to_answer_ratio": 69.0
+    }
+  },
+  "single_pass_cod_check": {
+    "architecture": "single_pass_cod_stream",
+    "http_rounds": 1,
+    "delta_events_demuxed": 6,
+    "stdout_answer": "391",
+    "stderr_draft": "17*20=340; 17*3=51; 340+51=391; 391/17=23 ok",
+    "stream_separation_ok": true,
+    "o200k_accounting": {
+      "instructions_tokens": 28,
+      "tool_schema_tokens": 0,
+      "fixed_turn_overhead_tokens": 28,
+      "fixed_overhead_all_rounds_tokens": 28,
+      "prompt_tokens": 14,
+      "scratchpad_stderr_tokens": 27,
+      "raw_stream_output_tokens": 34,
+      "final_answer_stdout_tokens": 1,
+      "cumulative_wire_tokens": 76,
+      "scratchpad_to_answer_ratio": 27.0
+    }
+  },
+  "comparison": {
+    "http_rounds_reduction_pct": 50.0,
+    "fixed_overhead_per_round_reduction_pct": 88.62,
+    "fixed_overhead_total_rounds_reduction_pct": 94.31,
+    "scratchpad_tokens_reduction_pct": 60.87,
+    "cumulative_wire_tokens_reduction_pct": 89.37,
+    "tokens_saved_per_turn_wire": 639
+  }
+}

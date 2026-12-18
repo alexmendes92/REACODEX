@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.1.0.0
+// gpt-launcher-version: 2.5.0.0
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -58,6 +58,16 @@ function extractSetLocation(seg, baseCwd) {
   return path.isAbsolute(target) ? target : path.resolve(baseCwd || process.cwd(), target);
 }
 
+function countLinesFast(buf) {
+  if (!buf || buf.length === 0) return 0;
+  let lines = 1;
+  const end = buf[buf.length - 1] === 10 ? buf.length - 1 : buf.length;
+  for (let i = 0; i < end; i++) {
+    if (buf[i] === 10) lines++;
+  }
+  return lines;
+}
+
 function inspectSingleCommand(cmd, cwd) {
   if (!cmd || cmd.includes("cx-slim") || cmd.includes("cx-read") || cmd.includes("cx-ui")) return null;
 
@@ -88,8 +98,7 @@ function inspectSingleCommand(cmd, cwd) {
       try {
         const st = fs.statSync(candidate);
         if (st.isFile() && st.size <= 163840) {
-          const rawTxt = fs.readFileSync(candidate, "utf8").replace(/\r?\n$/, "");
-          const totalLines = rawTxt.length === 0 ? 0 : rawTxt.split(/\r?\n/).length;
+          const totalLines = countLinesFast(fs.readFileSync(candidate));
           if (totalLines <= 350 && st.size <= 18432) {
             return { type: "rewrite", cmd: `node "${READ_JS}" "${candidate}"` };
           }
@@ -100,6 +109,30 @@ function inspectSingleCommand(cmd, cwd) {
         }
       } catch (_) {}
     }
+  }
+
+  // 2b. Auto-rewrite 0-retry-turn: leitura bruta de .json volumoso (> 18 KiB, exceto lockfiles)
+  const rawJsonMatch = cmd.match(/^\s*(?:Get-Content|gc|cat|type)\s+(?:-(?:LiteralPath|Path)\s+)?['"]?([^'"|;\r\n]+?\.json)['"]?(?:\s+-Raw)?\s*$/i);
+  if (rawJsonMatch && !/(?:package-lock|pnpm-lock|yarn\.lock|bun\.lock|composer\.lock)\.json$/i.test(rawJsonMatch[1])) {
+    const jsonCandidate = path.isAbsolute(rawJsonMatch[1].trim()) ? rawJsonMatch[1].trim() : path.resolve(cwd || process.cwd(), rawJsonMatch[1].trim());
+    try {
+      const jst = fs.statSync(jsonCandidate);
+      if (jst.isFile() && jst.size > 18432) {
+        return { type: "rewrite", cmd: `node "${READ_JS}" --json-query "${jsonCandidate}"` };
+      }
+    } catch (_) {}
+  }
+
+  // 2c. Auto-rewrite 0-retry-turn: leitura bruta integral de codigo/markdown volumoso (> 18 KiB) -> cx-read.js (AST outline + dedup)
+  const rawLargeCodeMatch = cmd.match(/^\s*(?:Get-Content|gc|cat|type)\s+(?:-(?:LiteralPath|Path)\s+)?['"]?([^'"|;\r\n]+?\.(?:tsx|ts|jsx|js|mjs|cjs|css|scss|less|html|vue|svelte|astro|md|mdx|py|cs|rs|go))['"]?(?:\s+-Raw)?\s*$/i);
+  if (rawLargeCodeMatch && !/node_modules|package-lock|pnpm-lock|yarn\.lock|bun\.lock|\.min\./i.test(rawLargeCodeMatch[1])) {
+    const codeCandidate = path.isAbsolute(rawLargeCodeMatch[1].trim()) ? rawLargeCodeMatch[1].trim() : path.resolve(cwd || process.cwd(), rawLargeCodeMatch[1].trim());
+    try {
+      const cst = fs.statSync(codeCandidate);
+      if (cst.isFile() && cst.size > 18432) {
+        return { type: "rewrite", cmd: `node "${READ_JS}" "${codeCandidate}"` };
+      }
+    } catch (_) {}
   }
 
   // 3. Auto-rewrite 0-retry-turn: Get-ChildItem -Recurse sem -Depth nem Select-Object
@@ -150,6 +183,18 @@ function inspectCommand(rawCmd, cwd) {
       /\[(?:System\.)?Environment\]::GetEnvironmentVariables\s*\(/i.test(cmd) ||
       /\b(?:console\.log|print|pprint|JSON\.stringify|Object\.(?:keys|entries|values)|dir)\s*\(\s*(?:process\.env|os\.environ)\b/i.test(cmd)) {
     return { type: "block", reason: "GUARDRAIL SEGURANCA/TOKEN: despejo integral de Env: bloqueado. Consulte apenas $env:NOME." };
+  }
+
+  // 1b. Bloqueio estrito de protecao a Conta 1 / Zero-MCP: wizards 'setup' globais
+  if (/\b(?:leantoken|flameox|gitcontribute|internalcot|jacobian|rea-agents)\b[^\r\n;|&]*\bsetup\b/i.test(cmd)) {
+    return { type: "block", reason: "GUARDRAIL CONTA 1 / ZERO-MCP: wizards 'setup' modificam ~/.codex/config.toml global e sao proibidos no REACODEX." };
+  }
+
+  // 1c. Bloqueio estrito de protecao a Conta 1: escrita/mutacao direta em C:\Users\conta\.codex ou AppData\Roaming\Codex
+  const touchesConta1 = /(?:[cC]:[\\/]+Users[\\/]+conta|~|\$HOME|\$env:USERPROFILE)[\\/]+\.codex(?![-_]profiles)(?:[\\/]|['"\s;|&>]|$)|AppData[\\/]+Roaming[\\/]+Codex(?:[\\/]|['"\s;|&>]|$)/i.test(cmd);
+  const mutatesPath = /\b(?:Set-Content|Add-Content|Clear-Content|Out-File|Tee-Object|Remove-Item|Copy-Item|Move-Item|New-Item|Rename-Item|sc|ac|ri|rm|del|erase|cp|mv|ni|writeFileSync|writeFile|appendFileSync|write_text|write_bytes|unlink|rmtree|sqlite3)\b|>>?/i.test(cmd);
+  if (touchesConta1 && mutatesPath) {
+    return { type: "block", reason: "GUARDRAIL CONTA 1 INTOCADA: escrita ou mutacao direta em C:\\Users\\conta\\.codex ou AppData\\Roaming\\Codex bloqueada." };
   }
 
   if (/[\r\n]/.test(cmd)) return null;

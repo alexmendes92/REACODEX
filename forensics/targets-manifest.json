@@ -1,6 +1,6 @@
 {
   "project": "REACODEX",
-  "generated_at": "2026-12-17T03:25:00-03:00",
+  "generated_at": "2026-12-18T13:30:00-03:00",
   "rea_mcp_server": "rea-forensics-kit_rea",
   "ai_memory_scope": {
     "workspace": "default",
@@ -323,6 +323,51 @@
         "ev_ddaf4e697a984fd0ebc39953104101460093b26154069e847141f0e4242f1cc8",
         "ev_fae190cdd1b5e6a650c79ef1fe5f06a5fbffd8aca3943af5a8194ff02b0d8d0a",
         "ev_16094cdd7e9c77dc67831c0687dc43b25f0fb0d8b1569d909019a7d475ac81c4"
+      ]
+    },
+    {
+      "name": "gpt.exe v2.3.0.0 (.NET x86_64 Astra 6.3 Extra-Alto + Morluto Zero-MCP Suite)",
+      "path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+      "bytes": 263680,
+      "mvid": "d417477e-eb01-478f-b62f-86fc9d1d47ce",
+      "sha256": "670c056ad786f585f8ac1bdfce2715d1bcd435c4cabc22ff5b5e2004d27b31d2",
+      "rea_evidence_ids": [
+        "ev_d999469c012e7e4609255485f66d4b9c5eed874d75eb7b9ddd4937edec12f6d6",
+        "ev_e00e634e83d5ecd28c15c7030a2630430e759d35c8bfafa88509c7ad2a218e58"
+      ]
+    },
+    {
+      "name": "gpt.exe v2.4.0.0 (.NET x86_64 Astra 6.3 Extra-Alto + Morluto Zero-MCP v2.4 — Zero-Line-Prefix, --symbol, Delta-Read, Noise-Filtered --context, Stripped --json-query)",
+      "path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+      "deployed_copies": [
+        "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+        "C:\\Users\\conta\\Projetos\\REACODEX\\dist\\gpt.exe",
+        "C:\\Users\\conta\\AppData\\Local\\agy\\bin\\gpt.exe",
+        "C:\\Users\\conta\\Desktop\\gpt.exe"
+      ],
+      "bytes": 274944,
+      "mvid": "54b13eb9-9f8b-4d59-bb93-b46a7d7e8560",
+      "sha256": "b0b19c08525591e4093b5bd0760c281739c62d1dab43fc9195e0135247586d41",
+      "rea_evidence_ids": [
+        "ev_6555f878258df5feea887ffa6a87de633ab8904c0f41d4fa53eeb2463de2785f",
+        "ev_40ed1c6b3a48002889e702775b040bbb1668c4e81920d5e4bb1b5c6310f89a8a"
+      ]
+    },
+    {
+      "name": "gpt.exe v2.5.0.0 (.NET x86_64 Astra 6.3 Extra-Alto + Zero-Wait Sentinel, Warm Boot Fast-Path, AST-Cache SHA-256, V8 JSON Fast-Path, Anti-Dump >18KiB, --doctor, --clean-cache)",
+      "path": "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+      "deployed_copies": [
+        "C:\\Users\\conta\\Projetos\\REACODEX\\gpt.exe",
+        "C:\\Users\\conta\\Projetos\\REACODEX\\dist\\gpt.exe",
+        "C:\\Users\\conta\\AppData\\Local\\agy\\bin\\gpt.exe",
+        "C:\\Users\\conta\\Desktop\\gpt.exe"
+      ],
+      "bytes": 292352,
+      "mvid": "c9199a91-d3b2-42df-a77b-8dae083ebc88",
+      "sha256": "32ea38032218390f38e08f993801e5ca3c9f08ba0e9793c0abe304e034349d75",
+      "rea_evidence_ids": [
+        "ev_1ee257e90064ed9492f467a3fa03aa400be8eeeab920f14397c11555167a1171",
+        "ev_8807f70d2de13933d043e6f85b849e803b07bdb43d47039dfe420cd28378c6f0"
       ]
     },
     {
