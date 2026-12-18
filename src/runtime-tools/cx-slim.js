@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.0.0.0
+// gpt-launcher-version: 2.1.0.0
 "use strict";
 const { spawnSync } = require("child_process");
 const ANSI_RE = /\x1B\[[0-9;?]*[ -/]*[@-~]/g;
 const CLIXML_RE = /^#< CLIXML\r?\n<Objs[\s\S]*?<\/Objs>\s*/i;
-const DIAG_RE = /\b(?:error|erro|fail|failed|falha|exception|fatal|panic|warn|warning|critical|ts\d{4}:|syntaxerror|typeerror|referenceerror)\b/i;
-const STACK_RE = /^\s+(?:at\s+\S+|File\s+"[^"]+",\s+line\s+\d+|-->\s+\S+:\d+|\d+\s*\|\s+)/;
+const DIAG_RE = /(?:^diff --git\s|^@@\s+-\d+|\b(?:error(?:\[E\d+\])?|erro|fail|failed|falha|exception|fatal|panic|warn|warning|critical|traceback|ts\d{4}:|syntaxerror|typeerror|referenceerror|assertionerror)\b|^E\s{2,})/i;
+const STACK_RE = /^(?:\s+(?:at\s+\S+|File\s+"[^"]+",\s+line\s+\d+|-->\s+\S+:\d+|\d*\s*\|\s*.*|\^+|~+|in\s+\S+)|E\s{2,}.+|>\s+.+|---\s+\S+|\+\+\+\s+\S+)/;
 
 function unwrap(s) {
   const t = String(s || "").trim();
@@ -100,7 +100,7 @@ if (forceStdin || (!command && !process.stdin.isTTY)) {
   const env = Object.assign({}, process.env);
   delete env.CX_SLIM_RAW_ARGS;
   const isDirectCli = /^(?:git|npm|pnpm|yarn|bun|deno|npx|node|tsc|vite|next|astro|eslint|biome|playwright|pytest|py\.test|python|cargo|dotnet|rg)\b/i.test(command) &&
-                      !/[\$\r\n]/.test(command) &&
+                      !/[;'\$\r\n]/.test(command) &&
                       !/\b(?:Select-Object|Where-Object|ForEach-Object|Get-|Set-|Out-)\b/i.test(command);
   let res;
   if (isDirectCli) {

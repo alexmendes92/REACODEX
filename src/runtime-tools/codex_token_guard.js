@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.0.0.0
+// gpt-launcher-version: 2.1.0.0
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -36,7 +36,7 @@ function splitTopLevelSemicolons(s) {
     const ch = s[i];
     if (q) {
       cur += ch;
-      if (ch === q && s[i - 1] !== "`" && s[i - 1] !== "\\") q = null;
+      if (ch === q && (q === "'" || s[i - 1] !== "`")) q = null;
     } else if (ch === "'" || ch === "\"") {
       q = ch;
       cur += ch;
@@ -88,11 +88,14 @@ function inspectSingleCommand(cmd, cwd) {
       try {
         const st = fs.statSync(candidate);
         if (st.isFile() && st.size <= 163840) {
-          const totalLines = fs.readFileSync(candidate, "utf8").split(/\r?\n/).length;
-          if (totalLines <= 494) {
+          const rawTxt = fs.readFileSync(candidate, "utf8").replace(/\r?\n$/, "");
+          const totalLines = rawTxt.length === 0 ? 0 : rawTxt.split(/\r?\n/).length;
+          if (totalLines <= 350 && st.size <= 18432) {
             return { type: "rewrite", cmd: `node "${READ_JS}" "${candidate}"` };
           }
-          const endLine = Math.min(totalLines, startLine + Math.max(reqCount, 240) - 1);
+          const isMd = /\.(?:md|mdx)$/i.test(candidate);
+          const minWin = isMd ? 120 : 240;
+          const endLine = Math.min(totalLines, startLine + Math.max(reqCount, minWin) - 1);
           return { type: "rewrite", cmd: `node "${READ_JS}" "${candidate}:${startLine}-${endLine}"` };
         }
       } catch (_) {}
@@ -129,7 +132,7 @@ function inspectSingleCommand(cmd, cwd) {
       return { type: "rewrite", cmd: wrapSlim(cmd, 55) };
     }
     if (/^(?:pytest|py\.test|(?:npm|pnpm|yarn|bun)\s+(?:test|build|check|typecheck|lint|run\s+(?:build|check|typecheck|lint|test(?::\S+)?))|npx\s+(?:vitest|jest|tsc|next|vite|astro|eslint|biome|stylelint|playwright\s+test)|cargo\s+(?:test|check|build)|dotnet\s+(?:test|build))\b/i.test(cmd)) {
-      return { type: "rewrite", cmd: wrapSlim(cmd, 45) };
+      return { type: "rewrite", cmd: wrapSlim(cmd, 55) };
     }
   }
   return null;
@@ -140,10 +143,12 @@ function inspectCommand(rawCmd, cwd) {
   const cmd = rawCmd.trim();
   if (!cmd) return null;
 
-  // 1. Bloqueio estrito de seguranca: despejo integral de Env:/process.env/os.environ
-  if (/\b(?:Get-ChildItem|gci|dir|ls|Get-Item|gi)\s+(?:-LiteralPath\s+|-Path\s+)?['"]?env:/i.test(cmd) ||
-      /(?:^|[;|&\r\n])\s*(?:printenv|env)\s*(?:$|[;|>\r\n])/i.test(cmd) ||
-      /\b(?:console\.log|print|pprint)\s*\(\s*(?:process\.env|os\.environ)\s*\)/i.test(cmd)) {
+  // 1. Bloqueio estrito de seguranca: despejo integral de Env:/process.env/os.environ (incl. bypasses PS/.NET/Node/cmd)
+  if (/\b(?:Get-ChildItem|gci|dir|ls|Get-Item|gi)\b[^\r\n;|]*\b['"]?env:/i.test(cmd) ||
+      /(?:^|[;|&\r\n])\s*(?:printenv|env|set)\s*(?:$|[;|>\r\n])/i.test(cmd) ||
+      /\bcmd(?:\.exe)?\s+\/c\s+["']?set\s*["']?(?:$|[;|&\r\n])/i.test(cmd) ||
+      /\[(?:System\.)?Environment\]::GetEnvironmentVariables\s*\(/i.test(cmd) ||
+      /\b(?:console\.log|print|pprint|JSON\.stringify|Object\.(?:keys|entries|values)|dir)\s*\(\s*(?:process\.env|os\.environ)\b/i.test(cmd)) {
     return { type: "block", reason: "GUARDRAIL SEGURANCA/TOKEN: despejo integral de Env: bloqueado. Consulte apenas $env:NOME." };
   }
 
@@ -183,7 +188,7 @@ try {
   if (!raw || !raw.trim()) allow();
   const payload = JSON.parse(raw);
   const tn = String((payload && payload.tool_name) || "");
-  if (tn && !/^(?:Bash|exec_command|shell|powershell)$/i.test(tn)) allow();
+  if (tn && !/^(?:Bash|exec_command|shell|shell_command|powershell)$/i.test(tn)) allow();
   const ti = (payload && payload.tool_input) || {};
   const inKey = typeof ti.command === "string" ? "command" : (typeof ti.cmd === "string" ? "cmd" : "command");
   const act = inspectCommand(typeof ti[inKey] === "string" ? ti[inKey] : "", payload && payload.cwd);

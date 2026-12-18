@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gpt-launcher-version: 2.0.0.0
+// gpt-launcher-version: 2.1.0.0
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -304,7 +304,7 @@ async function launchChromium(pw) {
   }));
 
   await browser.close();
-  process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+  process.stdout.write(JSON.stringify(report) + "\n");
 })().catch((err) => {
   process.stderr.write("cx-ui error: " + (err && err.message ? err.message : String(err)) + "\n");
   process.exit(1);
