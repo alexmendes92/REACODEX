@@ -15,15 +15,15 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Instancia isolada GPT-6.3-Astra (xhigh / Extra Alto) com >90% reducao de tokens, suite UX/UI/Frontend zero-MCP, Eco-RAM (-1.48 GiB) e cota 1x")]
 [assembly: AssemblyCompany("REACODEX Local Tools")]
 [assembly: AssemblyProduct("REACODEX Personalized Launcher — Astra 6.3 Extra-Alto UX/UI Edition (gpt.exe)")]
-[assembly: AssemblyVersion("2.1.0.0")]
-[assembly: AssemblyFileVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyFileVersion("2.2.0.0")]
 
 namespace GptMultiLauncher
 {
     internal static class Program
     {
-        private const string CurrentVersionNumber = "2.1.0.0";
-        private const string LauncherVersionStamp = "gpt-launcher-version: 2.1.0.0";
+        private const string CurrentVersionNumber = "2.2.0.0";
+        private const string LauncherVersionStamp = "gpt-launcher-version: 2.2.0.0";
         private const string DefaultModelSlug = "gpt-6.3-astra";
         private const string DefaultReasoningEffort = "xhigh";
 
@@ -291,7 +291,7 @@ namespace GptMultiLauncher
             {
                 string helpText =
                     "Uso: gpt.exe [opcoes] [argumentos extras]\r\n\r\n" +
-                    "Edicao Personalizada REACODEX v2.1 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend (>90% reducao de tokens):\r\n" +
+                    "Edicao Personalizada REACODEX v2.2 — GPT-6.3-Astra Extra Alto + UX/UI/Frontend (>90% reducao de tokens, 0 wait-loop):\r\n" +
                     "  (sem argumentos)       Abre instancia isolada (perfil: conta2, modelo: gpt-6.3-astra, effort: xhigh / Extra alto, compact 48k/80%, tool 6000, cota 1x, Eco-RAM)\r\n" +
                     "  <numero>               Atalho rapido de perfil isolado (ex.: 'gpt 3' -> conta3; Conta 1 jamais e tocada)\r\n" +
                     "  -p, --profile <nome>   Define o nome do perfil isolado (ex.: ux, trabalho, conta3)\r\n" +
@@ -308,7 +308,7 @@ namespace GptMultiLauncher
                     "  --fast-priority        Permite service_tier=\"priority\" (atencao: queima 2x a cota Plus/Pro!)\r\n" +
                     "  --no-sentinel          Desativa sentinela pos-boot de 15s contra re-inflacao do Electron\r\n" +
                     "  --dry-run, --info      Provisiona/reconcilia o perfil e imprime diagnostico completo sem abrir UI\r\n";
-                EmitMessage(helpText, "REACODEX GPT Launcher v2.1 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.OpenStandardOutput() != Stream.Null);
+                EmitMessage(helpText, "REACODEX GPT Launcher v2.2 (Astra 6.3 Extra-Alto UX/UI)", MessageBoxIcon.Information, dryRun || Console.OpenStandardOutput() != Stream.Null);
                 return 0;
             }
 
@@ -1334,7 +1334,7 @@ namespace GptMultiLauncher
                 existing = Regex.Replace(existing, @"(?m)^[ \t]*defer_async_user_messaging[ \t]*=[^\r\n]+\r?\n?", "");
 
                 existing = EnsureAndForceSectionRawKey(existing, "[features.code_mode]", "enabled", "true");
-                existing = ForceSectionRawKey(existing, "[features.code_mode]", "default_exec_yield_time_ms", "30000");
+                existing = ForceSectionRawKey(existing, "[features.code_mode]", "default_exec_yield_time_ms", "120000");
                 existing = ForceSectionRawKey(existing, "[features.code_mode]", "excluded_tool_namespaces", "[\"clock\"]");
 
                 existing = EnsureAndForceSectionRawKey(existing, "[features.send_message_to_user_async]", "root_agent", "false");
@@ -1377,7 +1377,7 @@ namespace GptMultiLauncher
                 existing = ForceSectionRawKey(existing, "[features]", "code_mode_host", "true");
                 existing = ForceSectionRawKey(existing, "[features]", "code_mode_host_output_truncation", "true");
                 existing = EnsureAndForceSectionRawKey(existing, "[features.code_mode]", "enabled", "true");
-                existing = ForceSectionRawKey(existing, "[features.code_mode]", "default_exec_yield_time_ms", "30000");
+                existing = ForceSectionRawKey(existing, "[features.code_mode]", "default_exec_yield_time_ms", "120000");
 
                 foreach (string plug in DeepModeBundledPlugins)
                 {
@@ -1579,7 +1579,7 @@ namespace GptMultiLauncher
             int targetCompactPct = litePreset ? 75 : 80;
             string prewarmLiteral = litePreset ? "false" : "true";
             var sb = new StringBuilder();
-            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.1.0.0 (" + LauncherVersionStamp + ")");
+            sb.AppendLine("# Configuracao isolada gerada por gpt.exe v2.2.0.0 (" + LauncherVersionStamp + ")");
             sb.AppendLine("model = \"" + effectiveModel + "\"");
             sb.AppendLine("model_reasoning_effort = \"" + effectiveEffort + "\"");
             sb.AppendLine("plan_mode_reasoning_effort = \"" + effectiveEffort + "\"");
@@ -1677,7 +1677,7 @@ namespace GptMultiLauncher
             sb.AppendLine();
             sb.AppendLine("[features.code_mode]");
             sb.AppendLine("enabled = true");
-            sb.AppendLine("default_exec_yield_time_ms = 30000");
+            sb.AppendLine("default_exec_yield_time_ms = 120000");
             sb.AppendLine("excluded_tool_namespaces = [\"clock\"]");
             sb.AppendLine();
             sb.AppendLine("[features.async_compaction]");
@@ -1778,18 +1778,20 @@ namespace GptMultiLauncher
             string slimJsPath = Path.Combine(toolsDir, "cx-slim.js");
             string guardPath = Path.Combine(toolsDir, "codex_token_guard.js");
 
-            // 1. model_instructions.md v2.1 (slim500 ~520 toks): GPT-6.3-Astra Extra-Alto + Chain-of-Draft V8 + Suite UX/UI/Frontend (0 MCP bloat)
+            // 1. model_instructions.md v2.2 (slim ~620 toks): Velocidade + Profundidade xhigh + Anti-wait-loop + Cap rigido 4500t
             string instrPath = Path.Combine(codexHome, "model_instructions.md");
             if (NeedsManagedUpdate(instrPath))
             {
                 string instrContent =
                     "<!-- " + LauncherVersionStamp + " -->\n" +
                     "Codex (GPT-6.3-Astra Extra-Alto) — Arquiteto UX/UI, Design Systems e Engenheiro Frontend Reativo (Windows/PowerShell).\n" +
-                    "- PT-BR direto: decisões aplicadas, validação responsiva/WCAG e limitações. Zero preâmbulo ou dump de logs.\n" +
-                    "- Chain-of-Draft V8 (`<=2–3` turnos `functions.exec`, `store`/`load` em RAM a 0 toks; proibido fatiar `Get-Content | Select-Object -Skip/-First`):\n" +
-                    "  1. Turno 1 (`exec`): `rg -n`, tokens (`node \"" + readJsPath + "\" --tokens <src>`), leitura (`node \"" + readJsPath + "\" <arq>` ou `--css-for <Comp> <css>`), edição (`await tools.apply_patch(...)`).\n" +
-                    "  2. Verificação (`login:false`, `max_output_tokens<=6000`, `yield_time_ms>=30000`): `node \"" + readJsPath + "\" --ux-scan <src>`, build/test via `cx-slim` e auditoria visual.\n" +
-                    "- UX/UI & Frontend: 1 CTA primário/dobra, ritmo `4px/8px`, zero poluição; WCAG 2.2 AA (`>=4.5:1` texto, `>=3:1` UI, alvos `>=44px` CTAs / `>=24px` piso, `390x844` + `1440x900` sem overflow, `:focus-visible`, `prefers-reduced-motion`); reuse tokens (`--*`/Tailwind/DTCG) com estados `default/hover/focus-visible/active/disabled/loading/empty/error`.\n" +
+                    "- PT-BR direto: decisões profundas, validação responsiva/WCAG e limitações. Zero preâmbulo ou dump de logs.\n" +
+                    "- Velocidade + Profundidade + Economia V8 (`functions.exec`, `<=2–3` turnos, `store`/`load` em RAM a 0 toks):\n" +
+                    "  1. **PROIBIDO** chamar `yield_control()` (gera loops `wait` de 45k toks!) e **PROIBIDO** `// @exec: max_output_tokens > 4500` ou `exec_command.max_output_tokens > 4500`. Filtre/sintetize em JS na RAM V8 e emita via `text()` só o essencial (`<=3500` toks). Use `// @exec: {\"yield_time_ms\":120000,\"max_output_tokens\":4500}` em builds/Playwright.\n" +
+                    "  2. **Paralelize I/O com `Promise.all([...])`** dentro da célula V8 (`rg -n`, `node \"" + readJsPath + "\" --tokens|--css-for <Comp> <css>|<arq>`, `--ux-scan`). Proibido fatiar com `Get-Content | Select-Object -Skip/-First`.\n" +
+                    "  3. **Edição rápida e profunda:** concentre `xhigh` em causa raiz, invariantes, acessibilidade e bordas; mantenha células `exec` enxutas (`<150` linhas) usando diffs cirúrgicos `await tools.apply_patch(...)` (nunca gere scripts monolíticos de 400+ linhas reescrevendo arquivos inteiros).\n" +
+                    "  4. **Verificação (`login:false`, `yield_time_ms:120000`):** rode `--ux-scan`, build/test via `cx-slim` e auditoria visual em paralelo.\n" +
+                    "- UX/UI & Frontend: 1 CTA primário/dobra, ritmo `4px/8px`; WCAG 2.2 AA (`>=4.5:1` texto, `>=3:1` UI, alvos `>=44px` CTAs / `>=24px` piso, `390x844` + `1440x900` sem overflow, `:focus-visible`, `prefers-reduced-motion`); reuse tokens (`--*`/Tailwind/DTCG) com estados `default/hover/focus-visible/active/disabled/loading/empty/error`.\n" +
                     "- Visual (0 MCP): `node \"" + uiJsPath + "\" <url>` (`--dark`/`--tablet`/`--click`/`--hover`/`--focus`) + `tools.view_image({path,detail:\"high\"})`.\n" +
                     "- Memória CLI (0 MCP): `" + aiMemExe + "` (`search|recent|read-page|write-page|call`).\n";
                 File.WriteAllText(instrPath, instrContent, utf8NoBom);
@@ -1953,7 +1955,7 @@ namespace GptMultiLauncher
                     "guardian_approval = false\r\n\r\n" +
                     "[features.code_mode]\r\n" +
                     "enabled = true\r\n" +
-                    "default_exec_yield_time_ms = 30000\r\n" +
+                    "default_exec_yield_time_ms = 120000\r\n" +
                     "excluded_tool_namespaces = [\"clock\"]\r\n\r\n" +
                     "[features.async_compaction]\r\n" +
                     "enabled = true\r\n" +
@@ -2002,7 +2004,7 @@ namespace GptMultiLauncher
                     "guardian_approval = false\r\n\r\n" +
                     "[features.code_mode]\r\n" +
                     "enabled = true\r\n" +
-                    "default_exec_yield_time_ms = 30000\r\n" +
+                    "default_exec_yield_time_ms = 120000\r\n" +
                     "excluded_tool_namespaces = [\"clock\"]\r\n\r\n" +
                     "[features.async_compaction]\r\n" +
                     "enabled = true\r\n" +
@@ -2051,7 +2053,7 @@ namespace GptMultiLauncher
                     "guardian_approval = false\r\n\r\n" +
                     "[features.code_mode]\r\n" +
                     "enabled = true\r\n" +
-                    "default_exec_yield_time_ms = 30000\r\n" +
+                    "default_exec_yield_time_ms = 120000\r\n" +
                     "excluded_tool_namespaces = [\"clock\"]\r\n\r\n" +
                     "[features.async_compaction]\r\n" +
                     "enabled = true\r\n" +
